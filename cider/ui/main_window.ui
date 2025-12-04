@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>841</width>
+    <height>835</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>CIDER</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout_4">
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_3">
+      <item>
+       <widget class="QWidget" name="full_menu_widget" native="true">
+        <property name="styleSheet">
+         <string notr="true">	/* style for widget */
+	#full_menu_widget {
+		background-color: #313a46;
+	}
+
+	/* style for QPushButton */
+	#full_menu_widget QPushButton {
+		border:none;
+		border-radius: 3px;
+		text-align: left;
+		padding: 8px 0 8px 15px;
+		color: #788596;
+	}
+
+	#full_menu_widget QPushButton:hover {
+		background-color: rgba( 86, 101, 115, 0.5);
+	}
+
+	#full_menu_widget QPushButton:checked {
+		color: #fff;
+	}
+
+	/* style for logo image */
+	#title_logo {
+		padding: 5px;
+		color: #fff;
+	}
+
+	/* style for APP title */
+	#title {
+		padding-right: 10px;
+		color: #fff;
+	}</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+        </layout>
+       </widget>
+      </item>
+      <item alignment="Qt::AlignmentFlag::AlignLeft">
+       <widget class="QListWidget" name="side_menu">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="MinimumExpanding" vsizetype="Expanding">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QListWidget::item {
+    height: 50px;
+}
+
+QLabel {
+    qproperty-alignment: AlignCenter;
+}
+
+QPushButton {
+    padding: 20px;
+    font-size: 18px;
+}</string>
+        </property>
+        <property name="currentRow">
+         <number>-1</number>
+        </property>
+        <item>
+         <property name="text">
+          <string>Machine Components</string>
+         </property>
+         <property name="textAlignment">
+          <set>AlignCenter</set>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Machine Configuration</string>
+         </property>
+         <property name="textAlignment">
+          <set>AlignCenter</set>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Generate USB Rules</string>
+         </property>
+         <property name="textAlignment">
+          <set>AlignCenter</set>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Manage Saved Settings</string>
+         </property>
+         <property name="textAlignment">
+          <set>AlignCenter</set>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Defect File Creator</string>
+         </property>
+         <property name="textAlignment">
+          <set>AlignCenter</set>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="main_content_widget" native="true">
+        <layout class="QVBoxLayout" name="verticalLayout_3">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QWidget" name="top_menu_widget" native="true"/>
+         </item>
+         <item>
+          <widget class="QStackedWidget" name="stacked_widget">
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+           <widget class="MachineComponentEditorView" name="machine_component_editor"/>
+           <widget class="MachineConfigurationEditorView" name="machine_config_editor"/>
+           <widget class="UdevRulesCreatorView" name="udev_rules_creator"/>
+           <widget class="SaveManagerView" name="save_manager"/>
+           <widget class="DefectFileCreatorView" name="defect_file_creator"/>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QWidget" name="widget" native="true"/>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menu_bar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>841</width>
+     <height>24</height>
+    </rect>
+   </property>
+  </widget>
+  <action name="documenation_button">
+   <property name="text">
+    <string>Documentation</string>
+   </property>
+  </action>
+  <action name="about_action">
+   <property name="text">
+    <string>About</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MachineComponentEditorView</class>
+   <extends>QWidget</extends>
+   <header>cider.view.machine_component_editor</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>UdevRulesCreatorView</class>
+   <extends>QWidget</extends>
+   <header>cider.view.udev_rules_creator.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>SaveManagerView</class>
+   <extends>QWidget</extends>
+   <header>cider.view.save_manager.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>MachineConfigurationEditorView</class>
+   <extends>QWidget</extends>
+   <header>cider.view.machine_configuration_editor.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>DefectFileCreatorView</class>
+   <extends>QWidget</extends>
+   <header>cider.view.defect_file_creator.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>side_menu</sender>
+   <signal>currentRowChanged(int)</signal>
+   <receiver>stacked_widget</receiver>
+   <slot>setCurrentIndex(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>218</x>
+     <y>190</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>399</x>
+     <y>156</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

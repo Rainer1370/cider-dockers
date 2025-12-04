@@ -1,0 +1,278 @@
+# This is an example Starter pipeline configuration
+# Use a skeleton to build, test and deploy using manual and parallel steps
+# -----
+# You can specify a custom docker image from Docker Hub as your build environment.
+
+image: atlassian/default-image:2
+
+definitions:
+  # Get the latest version of docker-compose from github
+  # Source: https://stackoverflow.com/questions/72744395/how-to-use-docker-compose-v2-in-bitbucket-pipelines
+  yaml-anchors:
+    - &setup-docker-compose-latest-script >-
+      wget --no-verbose --no-clobber https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 --output-document ~/.docker/cli-plugins/docker-compose
+      || true
+      ; chmod a+x ~/.docker/cli-plugins/docker-compose
+      && ln --symbolic --force ~/.docker/cli-plugins/docker-compose /usr/local/bin/docker-compose
+
+  script: &initialize-environment >-
+    echo "Need to re-link the updated compose executable each time because we can't cache /usr/local/bin" &&
+    ln --symbolic --force ~/.docker/cli-plugins/docker-compose /usr/local/bin/docker-compose &&
+    echo "" &&
+
+    echo "Install GNU parallel to run tests in parallel" &&
+    apt-get update -y &&
+    apt-get install parallel -y &&
+    echo "" &&
+
+    echo "Move the existing user on UID/GID 1000 to 1001 so we can create the sigray user with GID 1000 (to mimic our real systems)" &&
+    export existing_user=$(cat /etc/passwd | grep 1000 | awk -F":" '{print $1}') &&
+    usermod -u 1001 $existing_user &&
+    groupmod -g 1001 $existing_user &&
+    echo "" &&
+
+    echo "Initialize the system by generating the data folders and sigray user" &&
+    export CIDER_REPO=$BITBUCKET_CLONE_DIR &&
+    echo $BITBUCKET_APP_PASSWORD > bitbucket_app_password.txt
+    
+    ./scripts/initialize_system.sh -t &&
+    echo "" &&
+
+    echo "Setting the time zone to match the host machine" &&
+    echo "Current date" &&
+    date &&
+    export TZ=America/Los_Angeles &&
+    echo "New date" &&
+    date
+
+  caches:
+    docker-cliplugins: ~/.docker/cli-plugins
+    git-modules: .git/modules
+    poetry: ~/.cache/pypoetry
+    pyenv: ~/.pyenv
+  services:
+    docker:
+      image: docker:dind
+      memory: 4096
+
+pipelines:
+  default:
+    # Create caches
+    - parallel:
+        - step:
+            name: "Install docker-compose"
+            caches:
+              - docker-cliplugins
+            script:
+              - *setup-docker-compose-latest-script
+              - docker-compose version
+
+        - step:
+            name: "Initialize and update all submodules"
+            caches:
+              - git-modules
+            script:
+              - git submodule update --init --recursive
+
+        - step:
+            name: Set up poetry environment
+            caches:
+              - poetry
+              - pyenv
+            script:
+              # Remove existing pyenv installation
+              - rm -rf /root/.pyenv
+
+              - curl https://pyenv.run | bash
+              - echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
+              - echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
+              - echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bashrc
+              - source ~/.bashrc
+              - pyenv install 3.12
+              - pyenv global 3.12
+              - curl -sSL https://install.python-poetry.org | python3 -
+              - poetry install
+
+    - parallel:
+        # Python tests
+        - step:
+            name: Python Unit tests
+            runs-on:
+              - self.hosted
+              - linux
+            services:
+              - docker
+            caches:
+              - docker-cliplugins
+              - docker
+              - git-modules
+              - poetry
+              - pyenv
+            size: 4x
+            script:
+              # Install dependencies
+              - *initialize-environment
+
+              # Run tests
+              - poetry shell
+              - python -m pytest -n 4 --cov=cider --cov-report term --cov-report xml test --ignore=test/test_docker_manager.py
+            artifacts:
+              - coverage.xml
+
+        - step:
+            name: Code Coverage
+            caches:
+              - poetry
+              - pyenv
+            script:
+              - diff-cover coverage.xml --compare-branch origin/master --fail-under=75
+
+        - step:
+            name: "Test helper scripts"
+            runs-on:
+              - self.hosted
+              - linux
+            services:
+              - docker
+            caches:
+              - docker-cliplugins
+              - docker
+              - git-modules
+            size: 4x
+            script:
+              - *initialize-environment
+              - ./run_test.sh helper_scripts --jobs 4 --no-parallelize-within-files --filter-tags !test_env
+
+        # Run in a separate step since building the test_env will take a while
+        - step:
+            name: "Test initializing a system in the test_env container"
+            runs-on:
+              - self.hosted
+              - linux
+            services:
+              - docker
+            caches:
+              - docker-cliplugins
+              - docker
+              - git-modules
+            size: 4x
+            script:
+              - *initialize-environment
+              - rm -rf start_scripts
+              - rm -rf test/output
+              - rm settings/selected_machine.config
+
+              - ./run_test.sh initialize-system
+
+    # Test components
+    - parallel:
+        - step:
+            name: "Test andor services"
+            runs-on:
+              - self.hosted
+              - linux
+            services:
+              - docker
+            caches:
+              - docker-cliplugins
+              - docker
+              - git-modules
+            size: 4x
+            script:
+              - *initialize-environment
+
+              # Run tests
+              - ./run_test.sh andor --jobs 4
+
+        - step:
+            name: "Test shadobox services"
+            runs-on:
+              - self.hosted
+              - linux
+            services:
+              - docker
+            caches:
+              - docker-cliplugins
+              - docker
+              - git-modules
+            size: 4x
+            script:
+              - *initialize-environment
+
+              # Run tests
+              - ./run_test.sh test-shadobox --jobs 4
+
+        - step:
+            name: "Test pxm1 services"
+            runs-on:
+              - self.hosted
+              - linux
+            services:
+              - docker
+            caches:
+              - docker-cliplugins
+              - docker
+              - git-modules
+            size: 4x
+            script:
+              - *initialize-environment
+              - ./run_test.sh pxm1 --jobs 4
+
+        - step:
+            name: "Test remaining device components"
+            runs-on:
+              - self.hosted
+              - linux
+            services:
+              - docker
+            caches:
+              - docker-cliplugins
+              - docker
+              - git-modules
+            size: 4x
+            script:
+              - *initialize-environment
+
+              # Initialize as gen2 system so that meer data folders are generated
+              - ./scripts/initialize_system.sh -t mx-4123
+
+              - ./run_test.sh archiver
+              - ./run_test.sh manta
+              - ./run_test.sh meer
+
+        - step:
+            name: "Test GUI-related and misc services"
+            runs-on:
+              - self.hosted
+              - linux
+            services:
+              - docker
+            caches:
+              - docker-cliplugins
+              - docker
+              - git-modules
+            size: 4x
+            script:
+              - *initialize-environment
+
+              # Install xvfb to run gui tests on headless pipeline
+              - apt-get install -y xvfb
+              - xvfb-run --server-args="-screen 0, 1920x1080x24" ./run_test.sh gui
+
+    - step:
+        name: "Test machines"
+        runs-on:
+          - self.hosted
+          - linux
+        services:
+          - docker
+        caches:
+          - docker-cliplugins
+          - docker
+          - git-modules
+        size: 4x
+        script:
+          - *initialize-environment
+
+          # Run tests that are not tagged hardware
+          - ./run_test.sh machine --filter-tags '!hardware'

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/adteledyne" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/adtucsen" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/apx1" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/mcdaq" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/meer-tcp" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/plc" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/pxm1_gen2" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/tomoscan" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/ximea" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/xrf1" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/iocs/xspress3" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/test/bats" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/test/test_helper/bats-assert" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/test/test_helper/bats-support" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/wiki" vcs="Git" />
+  </component>
+</project>

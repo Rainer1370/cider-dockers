@@ -1,0 +1,19 @@
+services:
+  shadobox-old:
+    container_name: shadobox-old
+    image: sigray/shadobox:$TAG
+    extends:
+      file: $CIDER_REPO/components/shadobox/common-services.yml
+      service: shadobox-common
+
+    # Build arguments
+    build:
+      context: $CIDER_REPO/components/shadobox/common
+      dockerfile: $CIDER_REPO/components/shadobox/Dockerfile.Shadobox
+      target: shadobox-base
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+        EPICS_CA_SERVER_PORT: $SHADOBOX_PORT
+        breakpt: 58
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD

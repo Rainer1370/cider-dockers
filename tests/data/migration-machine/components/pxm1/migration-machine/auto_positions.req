@@ -1,0 +1,9 @@
+# Galil positions
+file "DMCPositions.req" P=DMC01:
+file "DMCPositions.req" P=DMC02:
+file "DMCPositions.req" P=DMC03:
+file "DMCPositions.req" P=DMC04:
+
+# Other motor positions
+$(P)m1.DVAL
+$(P)m2.DVAL

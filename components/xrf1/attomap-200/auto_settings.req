@@ -1,0 +1,28 @@
+file standardScans_settings.req P=xrf1:
+file saveData_settings.req P=xrf1:
+file "savegalilsettings.req" IOC=xrf1:, P1=DMC01:
+file "savegalilsettings.req" IOC=xrf1:, P1=DMC02:
+xrf1:pseudo:inclineangle.VAL
+xrf1:pseudo:yoffset.VAL
+xrf1:pseudo:zoffset.VAL
+xrf1:pseudo:sampleheightoffset.VAL
+
+#optics db loads
+file "optics.req" P=xrf1:, R=currentoptic:
+file "optics.req" P=xrf1:, R=optic1:
+file "optics.req" P=xrf1:, R=optic2:
+file "optics.req" P=xrf1:, R=optic3:
+file "optics.req" P=xrf1:, R=optic4:
+file "optics.req" P=xrf1:, R=optic5:
+file "optics.req" P=xrf1:, R=optic6:
+file "optics.req" P=xrf1:, R=optic7:
+file "optics.req" P=xrf1:, R=optic8:
+file "optics.req" P=xrf1:, R=currentfilter:
+file "optics.req" P=xrf1:, R=filter1:
+file "optics.req" P=xrf1:, R=filter2:
+file "optics.req" P=xrf1:, R=filter3:
+file "optics.req" P=xrf1:, R=filter4:
+file "optics.req" P=xrf1:, R=filter5:
+
+# camera offset pvs
+file "camera.req" P=xrf1:

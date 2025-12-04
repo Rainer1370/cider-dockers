@@ -1,0 +1,9 @@
+services:
+  # Creates the base image for the epics variations and should never be running
+  epics:
+    container_name: epics
+    image: sigray/epics:$REMOTE_TAG-7.0.4.1
+    build:
+      dockerfile: $CIDER_REPO/components/epics/Dockerfile.epics.7.0.4.1
+      context: $CIDER_REPO/components/epics/common
+      target: epics

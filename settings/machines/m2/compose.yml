@@ -1,0 +1,35 @@
+services:
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  sigray-iocs:
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-iocs
+
+  basler:
+    container_name: basler
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: basler
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm
+
+  spinview:
+    container_name: spinview
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: spinview
+
+  pxm1:
+    container_name: pxm1
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: pxm1

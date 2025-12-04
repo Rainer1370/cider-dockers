@@ -1,0 +1,14 @@
+services:
+  medm-old:
+    container_name: medm-old
+    image: sigray/medm:$TAG
+    extends:
+      file: $CIDER_REPO/components/medm/common-services.yml
+      service: medm-common
+    build:
+      context: $CIDER_REPO/components/medm/common
+      dockerfile: $CIDER_REPO/components/medm/Dockerfile.MEDM_StripTool
+      target: medm-base
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID

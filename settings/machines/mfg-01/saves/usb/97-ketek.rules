@@ -1,0 +1,3 @@
+KERNEL=="*", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ACTION=="add", ATTR{idVendor}=="20bd", MODE="666", TAG="ketek_dev", RUN+="/usr/local/bin/cy_renumerate.sh A", SYMLINK+="ketek"
+KERNEL=="*", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ACTION=="remove", TAG=="ketek_dev", RUN+="/usr/local/bin/cy_renumerate.sh R", SYMLINK+="ketek"
+

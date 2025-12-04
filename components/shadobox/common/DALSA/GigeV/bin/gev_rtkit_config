@@ -1,0 +1,91 @@
+#!/bin/bash
+#
+# Configure rtkit to handle more cameras and threads
+# (If the default settings are not enough)
+#
+#==================================================
+# Adjustable configuration parameters.
+# (Can be edited but these should be more than enough)
+#
+# Realtime priority for threads to use with SCHED_RR
+PRIORITY=50
+# RLIMIT_RTIME - maximum microseconds before a blocking call
+RTTIME=5000000
+# Threads/processes per user maximum
+MAXTHREADS=256
+# Burst request params (burst interval (sec), actions/request per interval
+REQINTERVAL=5
+REQMAX=256
+#
+#================================================
+#
+# Check for rtkit.
+#
+RTKIT_EXEC="/usr/libexec/rtkit-daemon"
+if [ ! -x $RTKIT_EXEC ] ; then
+   echo "Rtkit daemon not found at : $RTKIT_EXEC"
+   exit 1
+fi
+# Output options.
+if [ $# -eq 0 ] ; then
+    echo "Set new configuration for rtkit "
+    echo "Usage : "
+    echo "    $0     : Shows what rtkit parameters will be set"
+    echo "    $0 set : Sets the parameters"
+    echo "    ------    "
+    echo " "
+    echo "The following updated parameters are available for the rtkit-daemon to use"
+    echo "    RT priority for threads = $PRIORITY "
+    echo "    RLIMIT_RTTIME max setting = $RTTIME "
+    echo "    Max Threads = $MAXTHREADS "
+    echo "    Burst request interval = $REQINTERVAL seconds"
+    echo "    Max burst actions per interval = $REQMAX requests"
+    echo " "
+    echo "Use \"$0 set \" to update the configuration"
+    echo "Edit this file (i.e. $0) to alter the configuration"
+    echo " "
+    echo " For Help - see :  "
+    echo "    $RTKIT_EXEC --help "
+    exit 1
+fi
+
+#
+if [ $UID != 0 ] ; then
+   echo "You have to be the superuser to run this program!"
+   echo "Either use sudo (preferred) or switch to root user"
+   exit 1
+fi
+
+if [ "$1" == "set" ]; then
+    #
+    CONFIG_FILE=/lib/systemd/system/rtkit-daemon.service
+    CMDLINE_1=" --max-realtime-priority=$PRIORITY --our-realtime-priority=$(($PRIORITY+1)) --rttime-usec-max=$RTTIME "
+    CMDLINE_2=" --threads-per-user-max=$MAXTHREADS --processes-per-user-max=$MAXTHREADS "
+    CMDLINE_3=" --actions-burst-sec=$REQINTERVAL --actions-per-burst-max=$REQMAX "
+    EXECSTART_NEW="$RTKIT_EXEC $CMDLINE_1 $CMDLINE_2 $CMDLINE_3"
+    echo "$EXECSTART_NEW"   
+    BACKUP_FILE="$CONFIG_FILE.orig.`date \"+%Y%m%d_%H%M%S\"`"
+    # Make a backup for original file.
+    # Write the new content to temporay file
+    # Move the temporay file to original file. 
+    (set -x
+    cp -p "$CONFIG_FILE" "$BACKUP_FILE" && \
+    awk -F '[ \t]*=[ \t]*' '$1=="ExecStart" { print "ExecStart='"$EXECSTART_NEW"'" ; next } { print }' "$CONFIG_FILE" >"$CONFIG_FILE~" && \
+    mv "$CONFIG_FILE~" "$CONFIG_FILE")
+    ret_code=$?
+    if [ $ret_code == 0 ]; then
+        echo "Backup file copied to $BACKUP_FILE"
+        echo "== Modification of $CONFIG_FILE succeeded. =="
+        (set -x
+        systemctl daemon-reload
+        systemctl restart rtkit-daemon)
+        exit 0
+    else
+        echo "** An error has occurred to modify $CONFIG_FILE (permissions? disk space?) **"
+        exit 1
+    fi
+else
+    echo "  $0 - Unexpected parameter - either <enter> or \"set\" is required "
+    exit 1
+fi
+#

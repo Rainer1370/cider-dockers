@@ -1,0 +1,78 @@
+FROM ubuntu:18.04 AS epics
+
+# Set EPICS environment variables
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PATH=${PATH}:/opt/epics/base/bin/linux-x86_64:/opt/epics/synApps/support/utils:/opt/epics/extensions/bin/linux-x86_64
+
+# Run some updates, install EPICS dependencies, make an epics directory
+RUN apt-get update && apt-get install -y \
+    autoconf \
+    build-essential \
+    cmake \
+    git \
+    libnet1-dev \
+    libpcap0.8-dev \
+    libreadline-dev \
+    libtool \
+    libxext-dev \
+    libusb-dev \
+    libusb-1.0-0-dev \
+    libx11-dev \
+    pkg-config \
+    re2c \
+    screen \
+    tzdata \
+    vim \
+    telnet \
+    wget && \
+    mkdir -p /opt/epics
+
+# Compile EPICS base
+WORKDIR /opt/epics
+RUN wget https://epics.anl.gov/download/base/base-3.15.6.tar.gz && \
+    tar xvzf base-3.15.6.tar.gz && \
+    ln -sf base-3.15.6 base
+WORKDIR /opt/epics/base
+RUN make clean && make -j
+WORKDIR /opt/epics
+
+ARG SIGRAY_GID=1000
+RUN addgroup --gid $SIGRAY_GID sigray && \
+    adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+# Defining a default port so that non-compose build scripts will still work
+ARG EPICS_CA_SERVER_PORT=8112
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Compile synApps from frozen file
+COPY assemble_synApps.sh /opt/epics
+RUN /bin/bash assemble_synApps.sh
+WORKDIR /opt/epics/synApps/support
+RUN make release && make -j
+
+# Clone IOC and compile
+RUN mkdir -p /opt/epics/synApps/iocs/ 
+WORKDIR /opt/epics/synApps/iocs/ 
+ARG beakpoint=ABCDEGFH
+RUN git clone https://kmatusik:VkyDnW2CVZV2YkHetSyg@bitbucket.org/sigray/meerioc.git meer
+WORKDIR meer
+RUN make clean && make -j
+
+# Install procserv
+WORKDIR /opt/
+RUN git clone https://github.com/ralphlange/procServ.git
+WORKDIR /opt/procServ/
+RUN autoreconf -i && ./configure --disable-doc && make && make install
+
+# Finally, go to the IOC startup directory
+WORKDIR /opt/epics/synApps/iocs/meer/iocBoot/iocmeer
+
+# Finally, make a directory where the images will be saved and change its privileges
+RUN mkdir -p autosave
+
+# Change ownership of the IOC's folder so that user sigray can write to it 
+RUN chown -R sigray:sigray /opt/epics/synApps/iocs
+
+#log in as sigray
+USER sigray

@@ -1,0 +1,42 @@
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eno2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether 10:7c:61:5f:c8:b3 brd ff:ff:ff:ff:ff:ff
+    altname enp5s0
+    inet 192.168.3.169/22 brd 192.168.3.255 scope global dynamic noprefixroute eno2
+       valid_lft 84722sec preferred_lft 84722sec
+    inet6 fe80::c623:98e7:f8fe:319b/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+3: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9216 qdisc mq state UP group default qlen 1000
+    link/ether 10:7c:61:5f:c8:b4 brd ff:ff:ff:ff:ff:ff
+    altname enp4s0
+    inet 10.0.0.20/24 brd 10.0.0.255 scope global noprefixroute eno1
+       valid_lft forever preferred_lft forever
+    inet 10.0.1.20/24 brd 10.0.1.255 scope global noprefixroute eno1
+       valid_lft forever preferred_lft forever
+    inet 10.0.2.20/24 brd 10.0.2.255 scope global noprefixroute eno1
+       valid_lft forever preferred_lft forever
+    inet 10.0.3.20/24 brd 10.0.3.255 scope global noprefixroute eno1
+       valid_lft forever preferred_lft forever
+4: wlp0s20f3: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
+    link/ether 2a:96:84:dd:44:68 brd ff:ff:ff:ff:ff:ff permaddr e8:c8:29:56:91:22
+5: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 02:42:90:dc:23:f6 brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::42:90ff:fedc:23f6/64 scope link 
+       valid_lft forever preferred_lft forever
+19: veth69d5f35@if18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default 
+    link/ether ea:58:ed:92:a5:ce brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::e858:edff:fe92:a5ce/64 scope link 
+       valid_lft forever preferred_lft forever
+26: br-c07bb44f1200: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default 
+    link/ether 02:42:84:08:3a:16 brd ff:ff:ff:ff:ff:ff
+    inet 172.19.0.1/16 brd 172.19.255.255 scope global br-c07bb44f1200
+       valid_lft forever preferred_lft forever
+    inet6 fe80::42:84ff:fe08:3a16/64 scope link 
+       valid_lft forever preferred_lft forever

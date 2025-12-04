@@ -1,0 +1,190 @@
+ARG REMOTE_TAG
+
+FROM ubuntu:18.04 AS epics
+
+# Set EPICS environment variables
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PATH=${PATH}:/opt/epics/base/bin/linux-x86_64:/opt/epics/synApps/support/utils:/opt/epics/extensions/bin/linux-x86_64
+
+# Run some updates, install EPICS dependencies, make an epics directory
+RUN apt-get update && apt-get install -y \
+    autoconf \
+    build-essential \
+    cmake \
+    git \
+    iputils-ping \
+    libnet1-dev \
+    libpcap0.8-dev \
+    libreadline-dev \
+    libtool \
+    libxext-dev \
+    libusb-dev \
+    libusb-1.0-0-dev \
+    libx11-dev \
+    net-tools \
+    pkg-config \
+    re2c \
+    screen \
+    telnet \
+    tzdata \
+    usbutils \
+    vim \
+    wget && \
+    mkdir -p /opt/epics
+
+# Install procServ to run the IOC in the background with telnet connection
+WORKDIR /opt
+RUN wget https://github.com/ralphlange/procServ/releases/download/v2.8.0/procServ-2.8.0.tar.gz && \
+    tar xvf procServ-2.8.0.tar.gz
+WORKDIR /opt/procServ-2.8.0
+RUN sh configure --enable-access-from-anywhere && \
+    make && make install && \
+    cd ..; rm -rf procServ-2.8.0*
+
+# Compile EPICS base
+WORKDIR /opt/epics
+RUN wget https://epics.anl.gov/download/base/base-3.15.6.tar.gz && \
+    tar xvzf base-3.15.6.tar.gz && \
+    ln -sf base-3.15.6 base
+WORKDIR /opt/epics/base
+RUN make clean && make -j
+WORKDIR /opt/epics
+
+ARG SIGRAY_GID=1000
+RUN addgroup --gid $SIGRAY_GID sigray && \
+    adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+
+FROM epics AS pxm1-base
+
+ARG EPICS_CA_SERVER_PORT=8100
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Compile synApps from frozen file
+COPY assemble_synApps.sh /opt/epics
+RUN /bin/bash assemble_synApps.sh
+WORKDIR /opt/epics/synApps/support/motor-master/modules/motorAcsMotion
+RUN git pull origin master
+WORKDIR /opt/epics/synApps/support
+RUN make release && make -j
+
+#Install python3, and associated libraries for tomoscan
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip && \
+    pip3 install --upgrade pip && \
+    pip3 install pyepics \
+    numpy \
+    pvapy \
+    paramiko \
+    h5py \
+    pymsgbox \
+    scikit-image \
+    tiffile
+
+#Install tomoscan module
+ARG beakpoint=ABCDE
+WORKDIR /opt/epics/synApps/support
+RUN git clone https://kmatusik:VkyDnW2CVZV2YkHetSyg@bitbucket.org/sigray/tomoscan.git
+WORKDIR tomoscan
+
+COPY tomoScan.substitutions iocBoot/iocTomoScan_prisma
+COPY st.cmd.tomoscan iocBoot/iocTomoScan_prisma/st.cmd
+COPY start_tomoscan_prisma.py iocBoot/iocTomoScan_prisma
+RUN sed -i 's:EPICS_BASE=/opt/epics/base-3.15.6:EPICS_BASE=/opt/epics/base:' configure/RELEASE && \
+    make clean && make -j
+RUN mkdir -p /opt/epics/synApps/support/tomoscan/iocBoot/iocTomoScan_prisma/autosave
+
+# Add the script for starting all the IOCs to clean up our command
+COPY start_iocs.sh /opt/epics
+COPY meer_usb.iocsh /opt/epics
+
+
+FROM sigray/pxm1:$REMOTE_TAG-base AS pxm1-variation
+
+# # Only copy this file if it exists
+COPY postprocess_flat_and_dark.py* tomoscan/
+RUN python3 setup.py install
+
+# Replace motorPIGCS2 with a different branch
+# NOTE: I don't think this branch exists anymore in https://github.com/epics-motor/motorPIGCS2
+ARG USE_MOTORPIGCS2
+RUN if [ $USE_MOTORPIGCS2 = true ]; then \
+    cd /opt/epics/synApps/support/motor-master/modules && \
+    rm -rf motorPIGCS2 && \
+    git clone --branch E-754 https://kmatusik:VkyDnW2CVZV2YkHetSyg@bitbucket.org/kmatusik/motorpigcs2.git motorPIGCS2 && \
+    cd ../ && \
+    make clean && make -j; \
+    fi
+
+# Clone IOC and compile
+RUN mkdir -p /opt/epics/synApps/iocs/ 
+WORKDIR /opt/epics/synApps/iocs/ 
+
+ARG breakpt
+ARG IOC_REPO
+ARG BITBUCKET_APP_PASSWORD
+RUN git clone https://sigraydeployment:$BITBUCKET_APP_PASSWORD@bitbucket.org/sigray/${IOC_REPO}.git pxm1
+WORKDIR pxm1
+
+# Add new srps.txt file for dual source switching if it exists
+COPY srps.txt* /opt/epics
+ARG OVERWRITE_SRPS
+RUN if [ $OVERWRITE_SRPS = true ]; then \
+    mv /opt/epics/srps.txt /opt/epics/synApps/iocs/pxm1/pxm1App/src; \
+    fi
+
+# Replace hard-coded motor PVs in srps with environment variables
+RUN if [ $(ls pxm1App/src/srps.st) != "" ]; then \
+    sed -i -E 's/AnodeX=([^",]+)/AnodeX=$(ANODE_X)/' iocBoot/iocpxm1/srps.cmd && \
+    sed -i -E 's/AnodeZ=([^",]+)/AnodeZ=$(ANODE_Z)/' iocBoot/iocpxm1/srps.cmd && \
+    sed -i -E 's/seq \&srps/seq \&srps, "AnodeXPV=$(ANODE_X), AnodeZPV=$(ANODE_Z)"/' iocBoot/iocpxm1/srps.cmd; \
+    fi
+
+RUN make clean && make -j
+
+# Finally, go to the IOC startup directory
+WORKDIR /opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1
+
+# TODO: Move this into the IOC
+COPY post.cfg* .
+RUN cp /opt/epics/meer_usb.iocsh /opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1
+
+# Make the IOCs be owned by user sigray
+RUN chown -R sigray:sigray /opt/epics/synApps/support/tomoscan && \
+    chown -R sigray:sigray /opt/epics/synApps/iocs
+
+# Log in as sigray
+USER sigray
+
+
+FROM pxm1-variation AS pxm1-merck-stage
+
+# Don't include PI controller because the mcs2 IOC will drive it
+RUN sed -i 's/< SPiiPlus.cmd/#< SPiiPlus.cmd/' st.cmd
+
+# Add new PVs to autosave
+# COPY extra_auto_positions.req .
+# RUN cat extra_auto_positions.req >> auto_positions.req
+# COPY extra_auto_settings.req .
+# RUN cat extra_auto_settings.req >> auto_settings.req
+
+WORKDIR /opt/epics/synApps/iocs
+
+ARG breakpt
+ARG BITBUCKET_APP_PASSWORD
+RUN git clone https://sigraydeployment:$BITBUCKET_APP_PASSWORD@bitbucket.org/sigray/iocmcs2.git mcs2
+
+WORKDIR /opt/epics/synApps/iocs/mcs2
+RUN make
+
+# Overwrite pxm1-base's start_iocs.sh so we can include starting mcs2
+COPY start_iocs.sh /opt/epics
+
+USER root
+RUN chown -R sigray:sigray /opt/epics/synApps/iocs
+
+USER sigray
+
+WORKDIR /opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1

@@ -1,0 +1,43 @@
+#For devIocStats
+epicsEnvSet("ENGINEER", "engineer")
+epicsEnvSet("LOCATION", "location")
+epicsEnvSet("GROUP",    "group")
+
+# search path for database files
+epicsEnvSet("EPICS_DB_INCLUDE_PATH", "$(DEVIOCSTATS)/db")
+
+# Specify largest array CA will transport
+# Note for N doubles, need N*8 bytes+some overhead
+epicsEnvSet("EPICS_CA_MAX_ARRAY_BYTES", 25000000)
+
+### caputRecorder
+iocshLoad("$(CAPUTRECORDER)/iocsh/caputRecorder.iocsh", "PREFIX=$(PREFIX)")
+
+### Scan-support software
+iocshLoad("$(SSCAN)/iocsh/sscan.iocsh", "PREFIX=$(PREFIX), MAX_PTS=10000, REQ_FILE=saveData.req")
+iocshLoad("$(AUTOSAVE)/iocsh/configMenu.iocsh", "PREFIX=$(PREFIX),CONFIG=scan1")
+
+### Stuff for user programming ###
+iocshLoad("$(CALC)/iocsh/userCalc.iocsh", "PREFIX=$(PREFIX), ARRAY_SIZE=8000")
+
+# Load 10 more of all the user calcs, N=1 creates usercalcs 10-19
+iocshLoad("$(CALC)/iocsh/userCalc_extra.iocsh", "PREFIX=$(PREFIX), N=1, ARRAY_SIZE=8000")
+
+# Load 20 userScripts
+dbLoadRecords("$(LUA)/luaApp/Db/luascripts10.db", "P=$(PREFIX), R=set1:")
+dbLoadRecords("$(LUA)/luaApp/Db/luascripts10.db", "P=$(PREFIX), R=set2:")
+
+# string sequence (sseq) records
+iocshLoad("$(CALC)/iocsh/sseq.iocsh", "PREFIX=$(PREFIX), INSTANCE=ES:")
+
+# interpolation
+dbLoadRecords("$(CALC)/calcApp/Db/interp.db", "P=$(PREFIX),N=2000")
+dbLoadRecords("$(CALC)/calcApp/Db/interpNew.db", "P=$(PREFIX),Q=1,N=2000")
+
+# busy record
+dbLoadRecords("$(BUSY)/busyApp/Db/busyRecord.db", "P=$(PREFIX),R=mybusy1")
+dbLoadRecords("$(BUSY)/busyApp/Db/busyRecord.db", "P=$(PREFIX),R=mybusy2")
+
+# centroid
+dbLoadTemplate("msi/centroid.msi")
+

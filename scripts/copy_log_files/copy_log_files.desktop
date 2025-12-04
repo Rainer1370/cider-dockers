@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=true
+StartupNotify=true
+Icon=utilities-terminal
+Name=Copy Log Files
+Exec=/data1/copy_log_files.sh

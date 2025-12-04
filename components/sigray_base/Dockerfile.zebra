@@ -1,0 +1,36 @@
+ARG SIGRAY_BASE_TAG
+
+FROM sigray/base:$SIGRAY_BASE_TAG AS variation
+
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+ARG SIGRAY_GID
+RUN addgroup --gid $SIGRAY_GID sigray && \
+    adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+# Update the dependencies' paths in the TOP release file
+WORKDIR /opt/epics/synApps/support/
+RUN sed -i '/GALIL/s/$/\nZEBRA=\$(SUPPORT)\/zebra-master/' configure/RELEASE && \
+    make release
+
+# Update the same dependencies in the inner IOC folder's release file (make release didn't update this for some reason)
+WORKDIR zebra-master
+RUN sed -i 's/SUPPORT =.*/SUPPORT = \/opt\/epics\/synApps\/support/' iocs/test/configure/RELEASE && \
+    sed -i 's/asyn\/4-21/asyn-R4-44-2/' iocs/test/configure/RELEASE && \
+    sed -i 's/busy.*/busy-R1-7-4/' iocs/test/configure/RELEASE && \
+    sed -i 's/motor.*/motor-R7-3-1/' iocs/test/configure/RELEASE && \
+    sed -i 's/zebra.*/zebra-master/' iocs/test/configure/RELEASE && \
+    sed -i 's/EPICS_BASE.*/EPICS_BASE = \/opt\/epics\/base/' iocs/test/configure/RELEASE && \
+    make
+
+# Adding Zebra as the USB alias
+RUN grep -lr "ttyUSB0" . | xargs sed -i 's/ttyUSB0/zebra/g'
+
+# Allow us to run the GUI
+RUN ln /lib/x86_64-linux-gnu/libreadline.so.8.1 /lib/x86_64-linux-gnu/libreadline.so.6
+
+# Prevent host file permission issues by making the IOC folder be owned by user sigray and logging in a>
+RUN chown -R sigray:sigray /opt/epics/synApps/support/zebra-master
+USER sigray

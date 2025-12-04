@@ -1,0 +1,18 @@
+services:
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  qd-calibrate:
+    extends:
+      file: ../../../components/qd_calibrate/compose.yml
+      service: qd-calibrate
+
+  # Used for tests since it's a very small image
+  busybox:
+    container_name: busybox
+    image: busybox:1.37.0
+    # Keep running until we tell it to stop
+    command: [ "tail", "-f", "/dev/null" ]

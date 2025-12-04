@@ -1,0 +1,25 @@
+file "$(MOTOR)/db/asyn_motor.db"
+{
+pattern
+  {M,        DTYP,   ADDR,        DESC,          EGU,      DIR,  VELO,  VBAS,  ACCL,  BDST,  BVEL,  BACC,  MRES,  PREC,  DHLM,  DLLM,  INIT}
+  # Real motors
+  {"A",  "asynMotor", 1,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"B",  "asynMotor", 2,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"C",  "asynMotor", 3,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"D",  "asynMotor", 4,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"E",  "asynMotor", 5,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"F",  "asynMotor", 6,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"G",  "asynMotor", 7,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"H",  "asynMotor", 8,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  # Coordinate system (CS) motors
+  #DMC0 real motors in CSAxis require backlash correction then NTM must be NO
+  #DMC0 only CSAxis requires backlash correction NTM can be any value
+  {"I",  "asynMotor", 9,      "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"J",  "asynMotor", 10,      "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"K",  "asynMotor", 11,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"L",  "asynMotor", 12,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"M",  "asynMotor", 13,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"N",  "asynMotor", 14,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"O",  "asynMotor", 15,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+  {"P",  "asynMotor", 16,     "motor $(ADDR)",  degrees,  Pos,  1,     .1,    .2,    0,     1,     .2,    0.01,  5,     100,   -100,  ""}
+}

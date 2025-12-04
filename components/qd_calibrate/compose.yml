@@ -1,0 +1,23 @@
+services:
+  # Creates the base image for the andor variations and should never be running
+  qd-calibrate:
+    container_name: qd-calibrate
+    image: sigray/qd_calibrate:$REMOTE_TAG
+    extends:
+      file: $CIDER_REPO/components/qd_calibrate/common-services.yml
+      service: qd-calibrate-common
+    build:
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+        EPICS_CA_SERVER_PORT: $QD_CALIBRATE_PORT
+    environment:
+      # Ports
+      QD_CALIBRATE_PORT: $QD_CALIBRATE_PORT
+      QD_CALIBRATE_TL_PORT: $QD_CALIBRATE_TL_PORT
+        
+    # Don't start this with other services unless we're using the tools profile
+    profiles:
+      - tools
+      

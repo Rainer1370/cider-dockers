@@ -1,0 +1,68 @@
+└─$ grep "def " dmc_motors.py
+  def __init__(self, parent=None, args=None, macros=None):
+  def ui_filename(self):
+  def ui_filepath(self):
+  def absolute(self, macros):
+  def tweak(self, macros):
+  def ShowMore(self, args, macros):
+  def lmpolarity(self, macros):
+  def setlmpolarity(self, device, polarity=None):
+  def eventFilter(self, obj, event):
+  def showtwkval(self, ch):
+  def toggleLineEditWidget(self, widget):
+
+  def load_names(self, macros):
+  def load_names(self, macros):
+  def shio(self, args, macros):
+  #def shmsg(self, args, macros):
+
+  # def save_autosave(self, args, macros):
+  def load_autosave(self, args, macros):
+  def save_settings_all(self, args, macros):
+  def save_settings(self, args, macros):
+  def get_widget(self, args=None, macros=None, pvname=None):
+  def load_subset(self, args=None, macros=None):
+  def read_subset(self, args=None, macros=None):
+  def pv_diff(self, widget, val, dbv):
+  def apply_changes(self, args=None, macros=None):
+
+Things that need to be done clearly:
+Save     : Save current values from the Gui to database (parameters column).
+           
+Save_all : Read and Save autosave values to database (autosave column).
+
+Load     : Disable all widgets channel access PVs.
+           Load in the GUI latest subset (parameters) values saved in the database.
+           Show differences in the GUI fields.
+
+Load_all : Disable all widgets channel access PVs.
+           Load in the GUI latest autosave values saved in the database.
+           Show differences in the GUI fields.
+           Show table widget with the additional parameters with the differences.
+
+Calendar : Disable all widgets channel access PVs.
+           Load specific values from selected date.
+           Show differences in the GUI fields.
+           Show table widget with the additional parameters with the differences.
+
+Apply    : Ask confirmation to USER (N/y).
+           Send loaded values to channel access "k.send_value(database_value)".
+           Restore all widgets channel access PVs.
+           Reset differences colors.
+
+
+
+
+#  def toggleInfoWidget(self):
+  def __init__(self, args=None, macros=None):
+  def ui_filename(self):
+  def ui_filepath(self):
+  def setOutput(self):
+  #def galilInput(self):
+  def galilOutput(self):
+
+  def __init__(self, args=None, macros=None):
+  def ui_filename(self):
+  def ui_filepath(self):
+  def galilScreens(self):
+

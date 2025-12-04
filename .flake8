@@ -1,0 +1,17 @@
+[flake8]
+# To follow black
+max-line-length = 88
+exclude =
+    cider/ui
+    iocs
+    components/medm/common/pydm
+    components/qd_calibrate/common/xspress3-autocalib-master
+    components/shadobox/common/DALSA
+    test/bats
+    dist
+    # These files are auto-generated, so we can't fix their linter issues
+    cider/ui
+    # TODO: Remove this when these files are moved into the pxm1 IOC
+    components/pxm1/**/postprocess_flat_and_dark.py
+    components/pxm1/**/start_tomoscan_prisma.py
+    settings

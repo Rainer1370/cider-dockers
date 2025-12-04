@@ -1,0 +1,1 @@
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="20bd", ATTRS{idProduct}=="0020", OWNER="sigray", MODE="0666", SYMLINK+="usb/microDXP"

@@ -1,0 +1,42 @@
+services:
+  # abstract service of common configurations that should never be run
+  shadobox-common:
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+
+    # Build arguments
+    build:
+      dockerfile: $CIDER_REPO/components/shadobox/Dockerfile.Shadobox
+      # target: shadobox-variation
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+
+    # Run arguments
+    privileged: true
+    network_mode: "host"
+    ports:
+      - $SHADOBOX_PORT:$SHADOBOX_PORT
+      - $SHADOBOX_PORT:$SHADOBOX_PORT/udp
+      - $SHADOBOX_TL_PORT:$SHADOBOX_TL_PORT
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    volumes:
+      # TODO: Remove /data1:/data1 when all samba mounts are named /data instead
+      - /data:/data1
+      - /data1:/data1
+      - $IOC_DATA/shadobox/autosave:/opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne/autosave
+      - $IOC_DATA/shadobox/log:/opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne/log
+      - $IOC_DATA/shadobox/iocInfo:/opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne/iocInfo
+      # Runtime settings
+      - $CIDER_REPO/settings/common/hdf5/shadobox/$SHADOBOX_VARIATION/Shadobox_XRM_Attributes.xml:/opt/epics/Shadobox_XRM_Attributes.xml
+      - $CIDER_REPO/settings/common/hdf5/shadobox/$SHADOBOX_VARIATION/Shadobox_XRM_Structure.xml:/opt/epics/Shadobox_XRM_Structure.xml
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/shadobox/camera_properties.db:/opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne/teledyneApp/Db/camera_properties.db
+      - $CIDER_REPO/components/sigray_base/runtime/start_shadobox.sh:/opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne/start_shadobox.sh
+    command:
+      [
+        "bash",
+        "-c",
+        "./start_shadobox.sh"
+      ]

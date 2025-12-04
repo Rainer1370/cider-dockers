@@ -1,0 +1,15 @@
+dbLoadTemplate("msi/motorSim.msi", "P=$(PREFIX=DMC01:), PORT=$(GALILCONT=Galil1)")
+
+motorSimCreateController("$(GALILCONT)", 8)
+#asynSetTraceIOMask("$(GALILCONT)", 0, HEX)
+#asynSetTraceMask("($GALILCONT)", 0, ERROR|FLOW|DRIVER)
+
+# motorSimConfigAxis(port, axis, lowLimit, highLimit, home, start)
+motorSimConfigAxis("$(GALILCONT)" 0, 20000, -20000,  500, 0)
+motorSimConfigAxis("$(GALILCONT)" 1, 20000, -20000, 1500, 0)
+motorSimConfigAxis("$(GALILCONT)" 2, 20000, -20000, 2500, 0)
+motorSimConfigAxis("$(GALILCONT)" 3, 20000, -20000, 3000, 0)
+motorSimConfigAxis("$(GALILCONT)" 4, 20000, -20000,  500, 0)
+motorSimConfigAxis("$(GALILCONT)" 5, 20000, -20000, 1500, 0)
+motorSimConfigAxis("$(GALILCONT)" 6, 20000, -20000, 2500, 0)
+motorSimConfigAxis("$(GALILCONT)" 7, 20000, -20000, 3000, 0)

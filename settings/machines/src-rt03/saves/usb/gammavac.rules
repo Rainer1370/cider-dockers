@@ -1,0 +1,2 @@
+# Generating a udev rule gammavac with serial 0001 on /dev/ttyUSB0
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{serial}=="0001", GROUP="sigray", SYMLINK+="gammavac"

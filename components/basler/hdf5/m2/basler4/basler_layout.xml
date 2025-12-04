@@ -1,0 +1,28 @@
+<?xml version="1.0" standalone="no" ?>
+<hdf5_layout  auto_ndattr_default="false">
+  <global name="detector_data_destination" ndattribute="DataDestination"></global>
+  <group name="entry">
+    <group name="data">
+      <dataset name="data" source="detector" det_default="true">
+
+	<attribute name="SaveDest" source="ndattribute" ndattribute="SaveDest"></attribute>
+	<attribute name="MotorZ_RBV" source="ndattribute" ndattribute="MotorZ_RBV"> </attribute>
+	<attribute name="MotorZ_2_RBV" source="ndattribute" ndattribute="MotorZ_2_RBV"> </attribute>
+	<attribute name="MotorZ_RBVdiff" source="ndattribute" ndattribute="MotorZ_RBVdiff"> </attribute>
+		<attribute name="MotorZ_DRBV" source="ndattribute" ndattribute="MotorZ_DRBV"> </attribute>
+	<attribute name="MotorZ_2_DRBV" source="ndattribute" ndattribute="MotorZ_2_DRBV"> </attribute>
+	<attribute name="MotorZ_DRBVdiff" source="ndattribute" ndattribute="MotorZ_DRBVdiff"> </attribute>
+
+
+      </dataset>
+
+    </group>
+
+
+  </group>
+
+
+
+
+</hdf5_layout>
+

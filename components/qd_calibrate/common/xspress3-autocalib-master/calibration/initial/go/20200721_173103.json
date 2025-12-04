@@ -1,0 +1,1 @@
+{"0": {"centre": 33671, "gcmd": "xspress3 adc-board set-gain 0 0 1 2 3", "range": 63203.0, "gain": 0.7, "offset": 29376, "ocmd": "xspress3 adc-board set-offset 0 0 1 29376"}, "1": {"centre": 32258, "gcmd": "xspress3 adc-board set-gain 0 1 1 1 5", "range": 57209.0, "gain": 0.67, "offset": 29214, "ocmd": "xspress3 adc-board set-offset 0 1 1 29214"}}

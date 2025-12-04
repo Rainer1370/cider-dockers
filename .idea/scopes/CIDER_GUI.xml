@@ -1,0 +1,3 @@
+<component name="DependencyValidationManager">
+  <scope name="CIDER GUI" pattern="(file[cider-dockers]:cider//*||file[cider-dockers]:test//*)&amp;&amp;!file[cider-dockers]:cider/ui/*&amp;&amp;!file[cider-dockers]:cider/ui//*||file[cider-dockers]:tests//*" />
+</component>

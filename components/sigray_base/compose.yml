@@ -1,0 +1,884 @@
+volumes:
+  mysql-data:
+
+services:
+  # Creates the base image for the epics variations and should never be running
+  sigray-base:
+    container_name: sigray_base
+    image: sigray/base:$SIGRAY_BASE_TAG
+    build:
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.base
+      context: $CIDER_REPO/components/sigray_base/common
+      target: base
+      network: host
+      args:
+        SIGRAY_BASE_TAG: $SIGRAY_BASE_TAG
+        EPICS_BASE: $EPICS_BASE
+    volumes:
+      - /dev:/dev
+
+  sigray-iocs:
+    container_name: sigray_iocs
+    image: sigray/iocs:$SIGRAY_BASE_TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+
+    # Build settings
+    build:
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.iocs
+      args:
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+    working_dir: /opt/epics
+    depends_on:
+      - sigray-base
+
+  # TODO: Move to using start_iocs.sh when we expose a way for users to restart the procServ IOCs; for now, we'll allow them to restart dockers that use the same sigray-iocs image
+  apx1:
+    container_name: apx1
+    image: sigray/iocs/apx1:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/apx1/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.apx1
+      args:
+        EPICS_CA_SERVER_PORT: $PXM1_PORT
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+    environment:
+      DEV_NAME: DMC
+      # Ports
+      PXM1_PORT: $PXM1_PORT
+      MOTION_TL_PORT: $MOTION_TL_PORT
+      # For start_apx1.sh
+      START_SIMMOT: $START_SIMMOT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/apx1/autosave:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/autosave
+      - $IOC_DATA/apx1/iocInfo:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/iocInfo
+      # Simulated apx1
+      - $CIDER_REPO/components/apx1/common/st_simulated_apx1.cmd:/opt/epics/synApps/support/motor-R7-3-1/modules/motorMotorSim/iocs/motorSimIOC/iocBoot/iocMotorSim/st_simulated_apx1.cmd
+      - $IOC_DATA/apx1_simulated/autosave:/opt/epics/synApps/support/motor-R7-3-1/modules/motorMotorSim/iocs/motorSimIOC/iocBoot/iocMotorSim/autosave
+      - $IOC_DATA/apx1_simulated/iocInfo:/opt/epics/synApps/support/motor-R7-3-1/modules/motorMotorSim/iocs/motorSimIOC/iocBoot/iocMotorSim/iocInfo
+      # Variation settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/apx1/st.cmd:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/st.cmd
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/apx1/post.cfg:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/post.cfg
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/apx1/auto_positions.req:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/auto_positions.req
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/apx1/auto_settings.req:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/auto_settings.req
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_apx1.sh"
+      ]
+    healthcheck:
+      test: "echo -e '\x1dclose\x0d' | telnet localhost $MOTION_TL_PORT"
+      interval: 5s
+      timeout: 5s
+      retries: 1
+
+  basler:
+    container_name: basler
+    image: sigray/iocs/basler:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/basler/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.aravis
+      args:
+        EPICS_CA_SERVER_PORT: $BASLER1_PORT
+        DETECTOR_NAME: Basler
+    environment:
+      # For bind mounts and start_iocs.sh
+      NUM_BASLERS: $NUM_BASLERS
+      # For start_iocs.sh
+      BASLER1_IP: $BASLER1_IP
+      BASLER2_IP: $BASLER2_IP
+      BASLER3_IP: $BASLER3_IP
+      BASLER4_IP: $BASLER4_IP
+      BASLER1_TL_PORT: $BASLER1_TL_PORT
+      BASLER2_TL_PORT: $BASLER2_TL_PORT
+      BASLER3_TL_PORT: $BASLER3_TL_PORT
+      BASLER4_TL_PORT: $BASLER4_TL_PORT
+      BASLER1_PORT: $BASLER1_PORT
+      BASLER2_PORT: $BASLER2_PORT
+      BASLER3_PORT: $BASLER3_PORT
+      BASLER4_PORT: $BASLER4_PORT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/basler/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/autosave
+      - $IOC_DATA/basler/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/iocInfo
+      # Variation settings
+      - $CIDER_REPO/components/basler/hdf5:/opt/epics/hdf5
+      - $CIDER_REPO/components/basler/common/start_iocs.sh:/opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/start_iocs.sh
+      - $CIDER_REPO/components/basler/common/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/autosave_req
+      # For generating feature files
+      - $CIDER_REPO/components/aravis/generated_files:/opt/epics/synApps/support/areaDetector-R3-14/ADGenICam/generated_files
+    working_dir: /opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/
+    command:
+      [
+        "bash",
+        "-c",
+        "./start_iocs.sh; /bin/bash;"
+      ]
+
+  flir:
+    container_name: flir
+    image: sigray/iocs/flir:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/aravis/flir
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.aravis
+      args:
+        EPICS_CA_SERVER_PORT: $FLIR1_PORT
+        DETECTOR_NAME: Flir
+    environment:
+      IOC_PREFIX: FLIR1
+      PORT_NAME: FLIR
+      CAMERA_ID: $FLIR1_SERIAL
+      FLIR_VARIATION: $FLIR_VARIATION
+      # Ports
+      FLIR1_PORT: $FLIR1_PORT
+      FLIR2_PORT: $FLIR2_PORT
+      FLIR3_PORT: $FLIR3_PORT
+      FLIR4_PORT: $FLIR4_PORT
+      # Telnet ports
+      FLIR1_TL_PORT: $FLIR1_TL_PORT
+      FLIR2_TL_PORT: $FLIR2_TL_PORT
+      FLIR3_TL_PORT: $FLIR3_TL_PORT
+      FLIR4_TL_PORT: $FLIR4_TL_PORT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/flir/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/autosave
+      - $IOC_DATA/flir/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/iocInfo
+      - $CIDER_REPO/components/aravis/flir/st.cmd:/opt/epics/synApps/support/areaDetector-R3-14/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/st.cmd
+      - $CIDER_REPO/components/aravis/flir/st.cmd.base:/opt/epics/synApps/support/areaDetector-R3-14/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/st.cmd.base
+      - $CIDER_REPO/components/aravis/flir/flir_settings.req:/opt/epics/synApps/support/areaDetector-R3-14/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/flir_settings.req
+      - $CIDER_REPO/components/aravis/flir/hdf5:/opt/epics/hdf5
+      # For generating feature files
+      - $CIDER_REPO/components/aravis/generated_files:/opt/epics/synApps/support/areaDetector-R3-14/ADGenICam/generated_files
+      # Variation settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/flir/auto_settings.req:/opt/epics/synApps/support/areaDetector-R3-14/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/auto_settings.req
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/flir/start_iocs.sh:/opt/epics/synApps/support/areaDetector-R3-14/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/start_iocs.sh
+    command:
+      [
+        "bash",
+        "-c",
+        "./start_iocs.sh; /bin/bash;"
+      ]
+
+  labjack:
+    container_name: labjack
+    image: sigray/iocs/labjack:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/labjack/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.labjack
+      args:
+        LABJACK_IP: $LABJACK_IP
+    environment:
+      # For st.cmd
+      LABJACK_IP: $LABJACK_IP
+      # Ports
+      LABJACK_PORT: $LABJACK_PORT
+      LABJACK_TL_PORT: $LABJACK_TL_PORT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/labjack/autosave:/opt/epics/synApps/iocs/LabJack-master/iocBoot/iocLabJack_T7/autosave
+      - $IOC_DATA/labjack/iocInfo:/opt/epics/synApps/iocs/LabJack-master/iocBoot/iocLabJack_T7/iocInfo
+    working_dir: /opt/epics/synApps/support/LabJack-master/iocBoot/iocLabJack_T7
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_labjack.sh; /bin/bash"
+      ]
+
+  manta-align:
+    container_name: manta-align
+    image: sigray/iocs/manta:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/manta/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.manta
+      args:
+        EPICS_CA_SERVER_PORT: $MANTA_ALIGN_PORT
+    environment:
+      # For start_manta.sh
+      MANTA_ALIGN_PORT: $MANTA_ALIGN_PORT
+      MANTA_ALIGN_TL_PORT: $MANTA_ALIGN_TL_PORT
+      # For st.cmd and st.cmd.base
+      CAMERA_ID: $MANTA_ALIGN_IP
+      NELEMENTS: 8947712
+      IOC_PREFIX: MANTA1
+    volumes:
+      - $IOC_DATA/manta/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADVimba/iocs/vimbaIOC/iocBoot/iocVimba/autosave
+      - $IOC_DATA/manta/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADVimba/iocs/vimbaIOC/iocBoot/iocVimba/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_manta.sh; /bin/bash"
+      ]
+
+  manta-safety:
+    container_name: manta_safety
+    # Reuse the manta align docker image
+    image: sigray/iocs/manta:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/manta/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.manta
+      args:
+        EPICS_CA_SERVER_PORT: $MANTA_SAFETY_PORT
+    environment:
+      # For start_manta.sh
+      MANTA_SAFETY_PORT: $MANTA_SAFETY_PORT
+      MANTA_SAFETY_TL_PORT: $MANTA_SAFETY_TL_PORT
+      # For st.cmd and st.cmd.base
+      CAMERA_ID: $MANTA_SAFETY_IP
+      NELEMENTS: 26843136
+      IOC_PREFIX: MANTA2
+    volumes:
+      - $IOC_DATA/manta_safety/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADVimba/iocs/vimbaIOC/iocBoot/iocVimba/autosave
+      - $IOC_DATA/manta_safety/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADVimba/iocs/vimbaIOC/iocBoot/iocVimba/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_manta_safety.sh; /bin/bash"
+      ]
+
+  meer-usb:
+    container_name: meer-usb
+    image: sigray/iocs/meer:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/meer/tcp
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.meer
+      args:
+        EPICS_CA_SERVER_PORT: $MEER_PORT
+        PRD_NAME: meer-tcp
+        # Figure out how this is used at runtime
+        PRD_GROUP: $PRD_GROUP
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+    environment:
+      # For start_meer.sh
+      MEER_PORT: $MEER_PORT
+      MEER_TL_PORT: $MEER_TL_PORT
+      MEER_FIRMWARE_VARIATION: $MEER_FIRMWARE_VARIATION
+      # For bind mounts
+      PRD_GROUP: $PRD_GROUP
+      # For st.cmd
+      HOSTSHORT: $HOSTSHORT # Determines PV prefix (e.g. $HOSTSHORT:MEER:meer0:Ch1:DeviceTemp_RBV)
+    volumes:
+      - $IOC_DATA/meer/autosave:/opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp/autosave
+      - $IOC_DATA/meer/iocInfo:/opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp/iocInfo
+      # Runtime settings
+      - $CIDER_REPO/components/meer/tcp/conf:/opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp/conf
+      - $CIDER_REPO/components/meer/tcp/st.cmd:/opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp/st.cmd
+      - $CIDER_REPO/components/meer/tcp/st.cmd.usb:/opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp/st.cmd.usb
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_meer_usb.sh; /bin/bash"
+      ]
+
+  meer-tcp:
+    container_name: meer-tcp
+    extends: meer-usb
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_meer.sh; /bin/bash"
+      ]
+
+
+  mcdaq:
+    container_name: mcdaq
+    image: sigray/iocs/mcdaq:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/mcdaq/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.mcdaq
+      args:
+        SIGRAY_BASE_TAG: $SIGRAY_BASE_TAG
+        PRD_NAME: mcdaq
+        PRD_GROUP: $PRD_GROUP
+        BASE_DIR: /opt/epics/synApps/support
+        prefix: $HOSTSHORT
+        BRD_NUM: 1
+    environment:
+      MCDAQ_E1608_IP: $MCDAQ_E1608_IP
+      MCDAQ_ETC_IP: $MCDAQ_ETC_IP
+      # Ports
+      MCDAQ_E1608_PORT: $MCDAQ_E1608_PORT
+      MCDAQ_ETC_PORT: $MCDAQ_ETC_PORT
+      # Telnet Ports
+      MCDAQ_E1608_TL_PORT: $MCDAQ_E1608_TL_PORT
+      MCDAQ_ETC_TL_PORT: $MCDAQ_ETC_TL_PORT
+      # For start_mcdaq.sh
+      HOSTSHORT: $HOSTSHORT
+      HAS_MCDAQ_ETC: $HAS_MCDAQ_ETC
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/mcdaq-e1608/autosave:/opt/epics/synApps/support/measComp-R4-3/iocBoot/iocE1608/autosave
+      - $IOC_DATA/mcdaq-e1608/iocInfo:/opt/epics/synApps/support/measComp-R4-3/iocBoot/iocE1608/iocInfo
+      - $IOC_DATA/mcdaq-etc/autosave:/opt/epics/synApps/support/measComp-R4-3/iocBoot/iocETC/autosave
+      - $IOC_DATA/mcdaq-etc/iocInfo:/opt/epics/synApps/support/measComp-R4-3/iocBoot/iocETC/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_mcdaq.sh; /bin/bash"
+      ]
+
+  medm:
+    container_name: medm
+    image: sigray/iocs/medm:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/medm/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.medm
+      target: variation
+    environment:
+      HOSTSHORT: $HOSTSHORT
+    volumes:
+      # Runtime settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/medm/start_medm_screens.sh:/opt/epics/start_medm_screens.sh
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/medm/all_adl:/opt/epics/extra_adl
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_medm.sh; /bin/bash"
+      ]
+
+  photonic:
+    container_name: photonic
+    image: sigray/iocs/photonic:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+        context: $CIDER_REPO/components/photonic/common
+        dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.aravis
+        args:
+          EPICS_CA_SERVER_PORT: $PHOTONIC_PORT
+          DETECTOR_NAME: Photonic
+          HDF5_XML_PREFIX: PS_XRM
+    environment:
+        # Ports
+        PHOTONIC_PORT:  $PHOTONIC_PORT
+        PHOTONIC_TL_PORT: $PHOTONIC_TL_PORT
+        # For bind mounts and post.cfg paths
+        PHOTONIC_VARIATION: $PHOTONIC_VARIATION
+        PHOTONIC_SERIAL: $PHOTONIC_SERIAL
+        # For st.cmd
+        IOC_PREFIX: PHOTONIC1
+        PORT_NAME: PHOTONIC
+        DETECTOR_IP: $PHOTONIC_IP
+        # For camera_properties.db
+        SRC_SAM_MTR: $SRC_SAM_MTR
+        SAM_DET_MTR: $SAM_DET_MTR
+        CMOS_X: $CMOS_X
+        FLAT_PANEL_X: $FLAT_PANEL_X
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/photonic/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/autosave
+      - $IOC_DATA/photonic/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/iocInfo
+      - $CIDER_REPO/settings/common/hdf5/photonic:/opt/epics/hdf5
+      - $CIDER_REPO/components/photonic/common/post.cfg:/opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/post.cfg
+      - $CIDER_REPO/components/photonic/common/st.cmd:/opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/st.cmd
+      - $CIDER_REPO/components/photonic/common/scan_patch.db:/opt/epics/synApps/support/areaDetector-R3-14/ADAravis/aravisApp/Db/scan_patch.db
+      # For generating feature files
+      - $CIDER_REPO/components/aravis/generated_files:/opt/epics/synApps/support/areaDetector-R3-14/ADGenICam/generated_files
+      # Variation files
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/photonic/camera_properties.db:/opt/epics/synApps/support/areaDetector-R3-14/ADAravis/aravisApp/Db/camera_properties.db
+      - $CIDER_REPO/settings/common/defect_files/photonic:/opt/epics/defect_files
+    working_dir: /opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_photonic.sh; /bin/bash"
+      ]
+
+  photonic-adpsl:
+    container_name: photonic-adpsl
+    image: sigray/iocs/photonic/adpsl:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/iocs
+      additional_contexts:
+        local_iocs: /home/epics/R3.15.6/synApps_6_1/support/areaDetector-R3-7
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.photonic
+    environment:
+      # Ports
+      PHOTONIC_PORT: $PHOTONIC_PORT
+      PHOTONIC_TL_PORT: $PHOTONIC_TL_PORT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/photonic/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADPSL/iocs/pslIOC/iocBoot/iocPSL/autosave
+      - $IOC_DATA/photonic/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADPSL/iocs/pslIOC/iocBoot/iocPSL/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_photonic_adpsl.sh; /bin/bash"
+      ]
+
+  plc:
+    container_name: plc
+    image: sigray/iocs/plc:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/plc
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.plc
+    environment:
+        HOSTSHORT: $HOSTSHORT
+        PLC_IP: $PLC_IP
+        # Ports
+        PLC_PORT: $PLC_PORT
+        PLC_TL_PORT: $PLC_TL_PORT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/plc/autosave:/opt/epics/synApps/iocs/plc/iocBoot/iocplc/autosave
+      - $IOC_DATA/plc/iocInfo:/opt/epics/synApps/iocs/plc/iocBoot/iocplc/iocInfo
+      - $CIDER_REPO/components/plc/common/st.cmd:/opt/epics/synApps/iocs/plc/iocBoot/iocplc/st.cmd
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_plc.sh; /bin/bash"
+      ]
+
+
+
+  pxm1:
+    container_name: pxm1
+    image: sigray/iocs/pxm1:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/pxm1/gen2
+      additional_contexts:
+        common: $CIDER_REPO/components/pxm1/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.pxm1
+      args:
+        IOC_REPO: pxm1_gen2
+        OVERWRITE_SRPS: true
+        EPICS_CA_SERVER_PORT: $PXM1_PORT
+    environment:
+      # Ports
+      PXM1_PORT: $PXM1_PORT
+      MOTION_TL_PORT: $MOTION_TL_PORT
+      DEV_NAME: DMC
+      # For Variation Settings
+      PXM1_GEN2_VARIATION: $PXM1_GEN2_VARIATION
+      # For st.cmd
+      PXM1_PREFIX: $PXM1_PREFIX
+      # For srps and gamma.cmd
+      ANODE_X: $ANODE_X
+      ANODE_Z: $ANODE_Z
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/pxm1/autosave:/opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1/autosave
+      - $IOC_DATA/pxm1/iocInfo:/opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1/iocInfo
+      - $IOC_DATA/tomoscan/autosave:/opt/epics/synApps/support/tomoscan/iocBoot/iocTomoScan_prisma/autosave
+      - $IOC_DATA/tomoscan/iocInfo:/opt/epics/synApps/support/tomoscan/iocBoot/iocTomoScan_prisma/iocInfo
+      # Variation settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/pxm1/st.cmd:/opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1/st.cmd
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/pxm1/srps.txt:/opt/epics/synApps/iocs/pxm1/pxm1App/src/srps.txt
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/pxm1/auto_positions.req:/opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1/auto_positions.req
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/pxm1/auto_settings.req:/opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1/auto_settings.req
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_pxm1.sh"
+      ]
+    healthcheck:
+      test: "echo -e '\x1dclose\x0d' | telnet localhost $MOTION_TL_PORT"
+      interval: 5s
+      timeout: 5s
+      retries: 1
+
+
+  qd:
+    container_name: qd
+    image: sigray/iocs/qd:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/iocs
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.qd
+    environment:
+      START_SIM_QD: $START_SIM_QD
+      # Ports
+      QD_PORT: $QD_PORT
+      QD_TL_PORT: $QD_TL_PORT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/qd/autosave:/opt/epics/synApps/support/areaDetector-R3-14/xspress3/iocs/xspress3IOC/iocBoot/iocDualMini_4Channel/autosave
+      - $IOC_DATA/qd/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/xspress3/iocs/xspress3IOC/iocBoot/iocDualMini_4Channel/iocInfo
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/qd/hdfdefs:/opt/epics/synApps/support/areaDetector-R3-14/xspress3/hdfdefs
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/qd/settings:/opt/epics/synApps/support/areaDetector-R3-14/xspress3/settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/qd/st.cmd:/opt/epics/synApps/support/areaDetector-R3-14/xspress3/iocs/xspress3IOC/iocBoot/iocDualMini_4Channel/st.cmd
+    working_dir: /opt/epics/synApps/support/areaDetector-R3-14/xspress3/iocs/xspress3IOC/iocBoot/iocDualMini_4Channel
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_qd.sh; /bin/bash"
+      ]
+
+  shadobox:
+    container_name: shadobox
+    image: sigray/iocs/shadobox:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+        context: $CIDER_REPO/components/shadobox/common
+        dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.shadobox
+        args:
+            EPICS_CA_SERVER_PORT: $SHADOBOX_PORT
+            BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+    environment:
+      # Ports
+      SHADOBOX_PORT: $SHADOBOX_PORT
+      SHADOBOX_TL_PORT: $SHADOBOX_TL_PORT
+      # For bind mounts
+      SHADOBOX_VARIATION: $SHADOBOX_VARIATION
+      # For st.cmd
+      SBOX_SN: $SBOX_SN
+      # For camera_properties.iocsh
+      SRC_SAM_MTR: $SRC_SAM_MTR
+      SAM_DET_MTR: $SAM_DET_MTR
+      ANDOR_X: $ANDOR_X
+      # For start_shadobox.sh
+      START_SIMDET: $START_SIMDET
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/shadobox/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne/autosave
+      - $IOC_DATA/shadobox/log:/opt/epics/synApps/support/areaDetector-R3-14/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne/log
+      - $IOC_DATA/shadobox/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne/iocInfo
+      - $CIDER_REPO/settings/common/defect_files/shadobox:/opt/epics/synApps/support/areaDetector-R3-14/ADTeledyne/teledyneSupport/defect_correction_data/defect_files
+      # Simulated shadobox
+      - $CIDER_REPO/components/shadobox/common/st_simulated_shadobox.cmd:/opt/epics/synApps/support/areaDetector-R3-14/ADSimDetector/iocs/simDetectorIOC/iocBoot/iocSimDetector/st_simulated_shadobox.cmd
+      - $IOC_DATA/shadobox_simulated/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADSimDetector/iocs/simDetectorIOC/iocBoot/iocSimDetector/autosave
+      - $IOC_DATA/shadobox_simulated/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADSimDetector/iocs/simDetectorIOC/iocBoot/iocSimDetector/iocInfo
+      # Variation settings
+      - $CIDER_REPO/settings/common/hdf5/shadobox/$SHADOBOX_VARIATION/Shadobox_XRM_Attributes.xml:/opt/epics/Shadobox_XRM_Attributes.xml
+      - $CIDER_REPO/settings/common/hdf5/shadobox/$SHADOBOX_VARIATION/Shadobox_XRM_Structure.xml:/opt/epics/Shadobox_XRM_Structure.xml
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/shadobox/camera_properties.db:/opt/epics/synApps/support/areaDetector-R3-14/ADTeledyne/teledyneApp/Db/camera_properties.db
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_shadobox.sh"
+      ]
+
+  spinview:
+    container_name: spinview
+    image: sigray/spinview:4.2.0.88
+
+    # Allow us to attach and run commands in the container
+    # tty: true
+    # stdin_open: true
+
+    # Build arguments
+    build:
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.spinview
+      args:
+        SIGRAY_BASE_TAG: $SIGRAY_BASE_TAG
+
+    # Run arguments
+    privileged: true
+    network_mode: "host"
+    environment:
+      DISPLAY: $DISPLAY
+    volumes:
+      # Allow us to open GUI applications
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /root/.Xauthority:/root/.Xauthority:rw
+    depends_on:
+      - sigray-base
+    command: [ "bash", "-c", "/opt/spinnaker/bin/SpinView_QT" ]
+
+    # Don't start this with other services unless we're using the tools profile
+    profiles:
+      - tools
+
+  tucsen:
+    container_name: tucsen
+    image: sigray/iocs/tucsen:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/tucsen/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.tucsen
+    environment:
+      START_TUCSEN_DEMO: $START_TUCSEN_DEMO
+      NUM_TUCSENS: $NUM_TUCSENS
+      # Ports
+      TUCSEN1_PORT: $TUCSEN1_PORT
+      TUCSEN2_PORT: $TUCSEN2_PORT
+      TUCSEN3_PORT: $TUCSEN3_PORT
+      TUCSEN4_PORT: $TUCSEN4_PORT
+      # Telnet ports
+      TUCSEN1_TL_PORT: $TUCSEN1_TL_PORT
+      TUCSEN2_TL_PORT: $TUCSEN2_TL_PORT
+      TUCSEN3_TL_PORT: $TUCSEN3_TL_PORT
+      TUCSEN4_TL_PORT: $TUCSEN4_TL_PORT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/tucsen/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/iocs/tucsenIOC/iocBoot/iocTucsen/autosave
+      - $IOC_DATA/tucsen/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/iocs/tucsenIOC/iocBoot/iocTucsen/iocInfo
+      - $CIDER_REPO/settings/common/defect_files/tucsen:/opt/epics/defect_files
+      - $CIDER_REPO/settings/common/hdf5/tucsen:/opt/epics/hdf5
+      # Variation settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/tucsen/camera_properties.db:/opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/tucsenApp/Db/camera_properties.db
+    working_dir: /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/iocs/tucsenIOC/iocBoot/iocTucsen
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_tucsen.sh; /bin/bash"
+      ]
+
+  ximea:
+    container_name: ximea
+    image: sigray/iocs/ximea:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/ximea
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.ximea
+      args:
+        EPICS_CA_SERVER_PORT: $XIMEA_PORT
+    environment:
+      # For camera_properties.db
+      CMOS_X: $CMOS_X
+      SRC_SAM_MTR: $SRC_SAM_MTR
+      SAM_DET_MTR: $SAM_DET_MTR
+      # For bind mounts and defect files
+      XIMEA_VARIATION: $XIMEA_VARIATION
+      XIMEA_SERIAL: $XIMEA_SERIAL
+      # Ports
+      XIMEA_PORT: $XIMEA_PORT
+      XIMEA_TL_PORT: $XIMEA_TL_PORT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/ximea/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADTestDetector/iocs/testDetectorIOC/iocBoot/iocTestDetector/autosave
+      - $IOC_DATA/ximea/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADTestDetector/iocs/testDetectorIOC/iocBoot/iocTestDetector/iocInfo
+      # Variation
+      - $CIDER_REPO/settings/common/defect_files/ximea:/opt/epics/defect_files
+      - $CIDER_REPO/settings/common/hdf5/ximea:/opt/epics/hdf5
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/ximea/camera_properties.db:/opt/epics/synApps/support/areaDetector-R3-14/ADTestDetector/testDetectorApp/Db/camera_properties.db
+    working_dir: /opt/epics/synApps/support/areaDetector-R3-14/ADTestDetector/iocs/testDetectorIOC/iocBoot/iocTestDetector
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_ximea.sh; /bin/bash"
+      ]
+
+  xrf1-attomap-310:
+    container_name: xrf1
+    image: sigray/iocs/xrf1/attomap-310:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/xrf1/attomap-310
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.xrf1
+    environment:
+        NUM_OPTICS: $NUM_OPTICS
+        SOURCE_Z_DIRECTION: $SOURCE_Z_DIRECTION
+        # Ports
+        PXM1_PORT: $PXM1_PORT
+        MOTION_TL_PORT: $MOTION_TL_PORT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/xrf1/autosave:/opt/epics/synApps/iocs/xrf1/iocBoot/iocxrf1/autosave
+      - $IOC_DATA/xrf1/iocInfo:/opt/epics/synApps/iocs/xrf1/iocBoot/iocxrf1/iocInfo
+      # Variation settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/xrf1/st.cmd:/opt/epics/synApps/iocs/xrf1/iocBoot/iocxrf1/st.cmd
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/xrf1/auto_settings.req:/opt/epics/synApps/iocs/xrf1/iocBoot/iocxrf1/auto_settings.req
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_xrf1.sh; /bin/bash"
+      ]
+
+  xrf1-attomap-200:
+    container_name: xrf1-attomap-200
+    image: sigray/iocs/xrf1/attomap-200:$TAG
+    extends: xrf1-attomap-310
+    build:
+      context: $CIDER_REPO/components/xrf1/attomap-200
+
+  zebra:
+    container_name: zebra
+    image: sigray/iocs/zebra:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/zebra
+      additional_contexts:
+        iocs: $CIDER_REPO/iocs
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.zebra
+    environment:
+        # Ports
+        ZEBRA_PORT: $ZEBRA_PORT
+        ZEBRA_TL_PORT: $ZEBRA_TL_PORT
+    volumes:
+      # Runtime settings
+      - $IOC_DATA/zebra/autosave:/opt/epics/synApps/support/zebra-master/iocs/test/iocBoot/iocTest/autosave
+      - $IOC_DATA/zebra/iocInfo:/opt/epics/synApps/support/zebra-master/iocs/test/iocBoot/iocTest/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "/opt/epics/start_iocs/start_zebra.sh; /bin/bash"
+      ]
+
+  eiger:
+    container_name: eiger
+    image: sigray/iocs/eiger:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/eiger/common
+      additional_contexts:
+        iocs: $CIDER_REPO/iocs
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.eiger
+    environment:
+      EIGER_IP: $EIGER_IP
+      EIGER_SERIAL: $EIGER_SERIAL
+      # For camera_properties.iocsh
+      SRC_SAM_MTR: $SRC_SAM_MTR
+      SAM_DET_MTR: $SAM_DET_MTR
+      ANDOR_X: $ANDOR_X
+      # Ports
+      EIGER_PORT: $EIGER_PORT
+      EIGER_TL_PORT: $EIGER_TL_PORT
+    volumes:
+    - $IOC_DATA/eiger/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADEiger/iocs/eigerIOC/iocBoot/iocEiger2/autosave
+    - $IOC_DATA/eiger/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADEiger/iocs/eigerIOC/iocBoot/iocEiger2/iocInfo
+    - $CIDER_REPO/settings/common/hdf5/eiger:/opt/epics/hdf5
+    - $CIDER_REPO/settings/common/defect_files/eiger:/opt/epics/defect_files
+    - $CIDER_REPO/components/eiger/common/post.cfg:/opt/epics/synApps/support/areaDetector-R3-14/ADEiger/iocs/eigerIOC/iocBoot/iocEiger2/post.cfg
+    - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/eiger/camera_properties.db:/opt/epics/synApps/support/areaDetector-R3-14/ADEiger/eigerApp/Db/camera_properties.db
+
+    command:
+    - bash
+    - -c
+    - /opt/epics/start_iocs/start_eiger.sh; /bin/bash
+
+  andor-gen1:
+    container_name: andor-gen1
+    image: sigray/iocs/andor:$TAG-gen1
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/andor/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.andor
+      args:
+        EPICS_CA_SERVER_PORT: $ANDOR_PORT
+        IS_GEN2: false
+    volumes:
+      - $IOC_DATA/andor/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADAndor/iocs/andorIOC/iocBoot/iocAndor/autosave
+      - $IOC_DATA/andor/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADAndor/iocs/andorIOC/iocBoot/iocAndor/iocInfo
+      # Runtime settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/andor/Andor_XRM_Attributes.xml:/opt/epics/Andor_XRM_Attributes.xml
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/andor/Andor_XRM_Structure.xml:/opt/epics/Andor_XRM_Structure.xml
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/andor/camera_properties.db:/opt/epics/synApps/support/areaDetector-R3-14/ADAndor/andorApp/Db/camera_properties.db
+    command:
+      - bash
+      - -c
+      - /opt/epics/start_iocs/start_andor.sh; /bin/bash
+
+  andor-gen2:
+    container_name: andor-gen2
+    image: sigray/iocs/andor:$TAG-gen2
+    extends:
+      service: andor-gen1
+    build:
+      context: $CIDER_REPO/components/andor/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.andor
+      args:
+        EPICS_CA_SERVER_PORT: $ANDOR_PORT
+        IS_GEN2: true
+
+  andor-cmos:
+    container_name: andor-cmos
+    image: sigray/iocs/andor:$TAG-cmos
+    extends:
+      service: andor-gen1
+    build:
+      context: $CIDER_REPO/components/andor/cmos
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.andor3
+      args:
+        EPICS_CA_SERVER_PORT: $ANDOR_PORT
+        IS_GEN2: true
+    volumes:
+      - $IOC_DATA/andor3/autosave:/opt/epics/synApps/support/areaDetector-R3-14/ADAndor3/iocs/andor3IOC/iocBoot/iocAndor3/autosave
+      - $IOC_DATA/andor3/iocInfo:/opt/epics/synApps/support/areaDetector-R3-14/ADAndor3/iocs/andor3IOC/iocBoot/iocAndor3/iocInfo
+      # Runtime settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/andor/camera_properties.db:/opt/epics/synApps/support/areaDetector-R3-14/ADAndor3/andor3App/Db/camera_properties.db
+    command:
+      - bash
+      - -c
+      - /opt/epics/start_iocs/start_andor3.sh; /bin/bash
+
+  archiver:
+    container_name: archiver
+    image: sigray/iocs/archiver:$TAG
+    extends:
+      file: $CIDER_REPO/components/sigray_base/common-services.yml
+      service: common-base-container
+    build:
+      context: $CIDER_REPO/components/archiver/common
+      dockerfile: $CIDER_REPO/components/sigray_base/Dockerfile.archiver
+      args:
+        IOC_DATA: $IOC_DATA
+    volumes:
+      - $IOC_DATA/archiver:/$IOC_DATA/archiver
+      - mysql-data:/var/lib/mysql
+    command:
+      - bash
+      - -c
+      - /opt/epics/start_iocs/start_archiver.sh; /bin/bash

@@ -1,0 +1,64 @@
+services:
+  # Creates the base image for the andor variations and should never be running
+  andor-base:
+    container_name: andor-base
+    image: sigray/andor:$REMOTE_TAG-base
+    build:
+      context: $CIDER_REPO/components/andor/common
+      dockerfile: $CIDER_REPO/components/andor/Dockerfile.Andor
+      target: andor-base
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+        EPICS_CA_SERVER_PORT: $ANDOR_PORT
+        breakpt: 1
+
+  andor-gen1:
+    container_name: andor-gen1
+    image: sigray/andor:$TAG-gen1
+    extends:
+      file: $CIDER_REPO/components/andor/common-services.yml
+      service: andor-common
+    build:
+      context: $CIDER_REPO/components/andor/gen1
+      args:
+        IS_GEN2: false
+
+  andor-gen2:
+    container_name: andor-gen2
+    image: sigray/andor:$TAG-gen2
+    extends:
+      file: $CIDER_REPO/components/andor/common-services.yml
+      service: andor-common
+    build:
+      target: andor-variation
+      args:
+        IS_GEN2: true
+
+  andor-cmos:
+    container_name: andor-cmos
+    image: sigray/andor:$TAG-cmos
+    extends:
+      file: $CIDER_REPO/components/andor/common-services.yml
+      service: andor-common
+
+    # Build arguments
+    build:
+      context: $CIDER_REPO/components/andor/cmos
+      dockerfile: $CIDER_REPO/components/andor/Dockerfile.Andor3
+      args:
+        IS_GEN2: true
+        IOC_REPO: ADAndor3
+
+    # Run arguments
+    environment:
+      LD_LIBRARY_PATH: ":/opt/epics/synApps/support/areaDetector-master/ADAndor3/andor3Support/sdk/andor/x86_64"
+    volumes:
+      - $IOC_DATA/andor3/autosave:/opt/epics/synApps/support/areaDetector-master/ADAndor3/iocs/andor3IOC/iocBoot/iocAndor3/autosave
+      - $IOC_DATA/andor3/iocInfo:/opt/epics/synApps/support/areaDetector-master/ADAndor3/iocs/andor3IOC/iocBoot/iocAndor3/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD andor $ANDOR_TL_PORT ../../bin/linux-x86_64/andor3App st.cmd; /bin/bash"
+      ]

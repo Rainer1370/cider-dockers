@@ -1,0 +1,63 @@
+services:
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  sigray-iocs:
+    container_name: sigray_iocs
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-iocs
+
+  apx1:
+    container_name: apx1
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: apx1
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm
+
+  shadobox:
+    container_name: shadobox
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: shadobox
+    depends_on:
+      apx1:
+        condition: service_healthy
+
+  manta-safety:
+    container_name: manta_safety
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: manta-safety
+
+  manta:
+    container_name: manta
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: manta-align
+
+  meer:
+    container_name: meer
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: meer-usb
+
+  flir:
+    container_name: flir
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: flir
+
+  spinview:
+    container_name: spinview
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: spinview

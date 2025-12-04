@@ -1,0 +1,114 @@
+ARG REMOTE_TAG
+
+FROM ubuntu:18.04 AS epics
+
+# Set EPICS environment variables
+ENV PATH=${PATH}:/opt/epics/base/bin/linux-x86_64:/opt/epics/synApps/support/utils:/opt/epics/extensions/bin/linux-x86_64
+ENV EPICS_DISPLAY_PATH=/opt/epics/synApps/support/areaDetector-R3-12-1/ADVimba/vimbaApp/op/adl
+
+# Run some updates and install EPICS dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    apt-utils \
+    screen \
+    git \
+    iputils-ping \
+    vim \
+    cmake \
+    autoconf \
+    libtool \
+    pkg-config \
+    wget \
+    libreadline-dev \
+    re2c \
+    libx11-dev \
+    libusb-dev \
+    libusb-1.0-0 \
+    libusb-1.0-0-dev \
+    usbutils
+
+# Install procServ to run the IOC in the background with telnet connection
+WORKDIR /opt
+RUN wget https://github.com/ralphlange/procServ/releases/download/v2.8.0/procServ-2.8.0.tar.gz && \
+    tar xvf procServ-2.8.0.tar.gz
+WORKDIR /opt/procServ-2.8.0
+RUN sh configure --enable-access-from-anywhere && \
+    make && make install && \
+    cd ..; rm -rf procServ-2.8.0*
+
+# Compile EPICS base
+RUN mkdir -p /opt/epics
+WORKDIR /opt/epics
+RUN wget https://epics.anl.gov/download/base/base-3.15.6.tar.gz
+RUN tar xvzf base-3.15.6.tar.gz
+RUN ln -sf base-3.15.6 base
+WORKDIR /opt/epics/base
+RUN make clean 
+RUN make -j
+WORKDIR /opt/epics
+
+ARG SIGRAY_GID=1000
+RUN addgroup --gid $SIGRAY_GID sigray
+RUN adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+FROM epics AS tucsen-base
+
+# Defining a default port so that non-compose build scripts will still work
+ARG EPICS_CA_SERVER_PORT=8164
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Compile synApps from frozen file
+COPY assemble_synapps.sh /opt/epics
+RUN /bin/bash assemble_synapps.sh
+WORKDIR /opt/epics/synApps/support
+RUN make -j
+
+RUN apt-get update && apt-get install -y usbutils
+
+# Clone Tucsen IOC from BitBucket
+ARG BITBUCKET_APP_PASSWORD
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1
+RUN git clone https://sigraydeployment:$BITBUCKET_APP_PASSWORD@bitbucket.org/sigray/adtucsen.git ADTucsen
+
+# Add SDK tarball and install
+RUN mkdir -p /opt/epics/synApps/support/areaDetector-R3-12-1/ADTucsen/tucsenSupport/sdk_2024
+ADD sdk_2024/ubuntu18.04_20240628.tar.gz /opt/epics/synApps/support/areaDetector-R3-12-1/ADTucsen/tucsenSupport/sdk_2024
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTucsen/tucsenSupport/sdk_2024/ubuntu18.04_20240628/sdk
+RUN ./install.sh
+# Fix some issues with sdk_2024 failing to compile
+RUN cp libphxapi-x86_64.so /usr/lib # Fixes failure in ADTucsen
+RUN sed -i 's/WORD Representation/DWORD Representation/' ../TUCamSample/sdk/inc/TUDefine.h # Fixes failure in tucsenSupport
+
+# Update support with the new SDK's header files, install them, and recompile the source code
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTucsen/tucsenSupport
+RUN cp sdk_2024/ubuntu18.04_20240628/TUCamSample/sdk/inc/* .
+RUN make
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTucsen/tucsenApp
+RUN make clean && make
+
+# Compile the IOC
+# WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTucsen
+# RUN make clean && make -j
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTucsen/iocs
+RUN make clean && make -j
+
+# Go to bin folder and run 'make' to compile Tucsen executable
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTucsen/iocs/tucsenIOC
+RUN make
+
+# FROM sigray/tucsen:$REMOTE_TAG-base AS tucsen-variation
+
+# Go back to IOC folder and copy over common plugins file & comment out anything referring to JPEG plugin
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTucsen/iocs/tucsenIOC/iocBoot/iocTucsen
+RUN cp ../../../../../ADCore/iocBoot/EXAMPLE_commonPlugins.cmd ./commonPlugins_Tucsen.cmd && \
+    sed -i 's/NDFileJPEGConfigure/#NDFileJPEGConfigure/' commonPlugins_Tucsen.cmd && \
+    sed -i 's/dbLoadRecords("NDFileJPEG.template"/#dbLoadRecords("NDFileJPEG.template"/' commonPlugins_Tucsen.cmd && \
+    sed -i 's/file "NDFileJPEG_settings.req"/#file "NDFileJPEG_settings.req"/' commonPlugin_settings.req && \
+    # Uncomment loading of sseq record for acquisition sequence
+    sed -i 's/#dbLoadRecords("$(CALC)/dbLoadRecords("$(CALC)/' commonPlugins_Tucsen.cmd && \
+    sed -i 's/#set_requestfile_path("$(CALC)/set_requestfile_path("$(CALC)/' commonPlugins_Tucsen.cmd
+
+# Finally, make a directory where the images will be saved and change its privileges
+RUN chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-R3-12-1/ADTucsen
+USER sigray

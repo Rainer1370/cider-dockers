@@ -1,0 +1,29 @@
+services:
+  sigray-base:
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  sigray-iocs:
+    container_name: sigray_iocs
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-iocs
+
+  apx1:
+    container_name: apx1
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: apx1
+
+  pxm1:
+    container_name: pxm1
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: pxm1
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm

@@ -1,0 +1,113 @@
+<?xml version="1.0" standalone="no" ?>
+<!-- Attributes -->
+<Attributes
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../../ADCore/XML_schema/NDAttributes.xsd"
+    >
+<!-- In the order as they appear in Structures file -->
+    <Attribute name="SaveDest"                    type="EPICS_PV"     source="TELE1:cam1:FrameType"          dbrtype="DBR_STRING"    description="Data save destination"/>
+    <Attribute name="g1_x"                        type="EPICS_PV"     source="DMC03:D.RBV"                   dbrtype="DBR_DOUBLE"    description="g1_x"/>
+    <Attribute name="g1_x_offset"                 type="EPICS_PV"     source="DMC03:D.OFF"                   dbrtype="DBR_DOUBLE"    description="g1_x_offset"/>    
+    <Attribute name="g1_y"                        type="EPICS_PV"     source="DMC03:E.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_y"/>
+    <Attribute name="g1_y_offset"                 type="EPICS_PV"     source="DMC03:E.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_y_offset"/>    
+    <Attribute name="g1_z"                        type="EPICS_PV"     source="DMC01:C.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_z"/>
+    <Attribute name="g1_z_offset"                 type="EPICS_PV"     source="DMC01:C.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_z_offset"/>   
+    <Attribute name="g1_pitch"                    type="EPICS_PV"     source="DMC02:A.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_pitch"/>
+    <Attribute name="g1_pitch_offset"             type="EPICS_PV"     source="DMC02:A.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_pitch_offset"/>    
+    <Attribute name="g1_yaw"                      type="EPICS_PV"     source="DMC02:B.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_yaw"/>
+    <Attribute name="g1_yaw_offset"               type="EPICS_PV"     source="DMC02:B.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_yaw_offset"/>
+    <Attribute name="g1_roll"                     type="EPICS_PV"     source="DMC02:C.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_roll"/>
+    <Attribute name="g1_roll_offset"              type="EPICS_PV"     source="DMC02:C.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_roll_offset"/>
+    <Attribute name="g2_x"                        type="EPICS_PV"     source="DMC03:F.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_x"/>
+    <Attribute name="g2_x_offset"                 type="EPICS_PV"     source="DMC03:F.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_x_offset"/>    
+    <Attribute name="g2_y"                        type="EPICS_PV"     source="DMC03:G.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_y"/>
+    <Attribute name="g2_y_offset"                 type="EPICS_PV"     source="DMC03:G.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_y_offset"/>    
+    <Attribute name="g2_z"                        type="EPICS_PV"     source="DMC01:D.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_z"/>
+    <Attribute name="g2_z_offset"                 type="EPICS_PV"     source="DMC01:D.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_z_offset"/>   
+    <Attribute name="g2_pitch"                    type="EPICS_PV"     source="DMC02:D.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_pitch"/>
+    <Attribute name="g2_pitch_offset"             type="EPICS_PV"     source="DMC02:D.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_pitch_offset"/>    
+    <Attribute name="g2_yaw"                      type="EPICS_PV"     source="DMC02:E.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_yaw"/>
+    <Attribute name="g2_yaw_offset"               type="EPICS_PV"     source="DMC02:E.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_yaw_offset"/>
+    <Attribute name="g2_roll"                     type="EPICS_PV"     source="DMC02:F.RBV"                    dbrtype="DBR_DOUBLE"    description="g1_roll"/>
+    <Attribute name="g2_roll_offset"              type="EPICS_PV"     source="DMC02:F.OFF"                    dbrtype="DBR_DOUBLE"    description="g1_roll_offset"/>
+    <Attribute name="large_sample_x"              type="EPICS_PV"     source="DMC02:G.RBV"                    dbrtype="DBR_DOUBLE"    description="large_sample_x"/>
+    <Attribute name="large_sample_x_offset"              type="EPICS_PV"     source="DMC02:G.OFF"             dbrtype="DBR_DOUBLE"    description="large_sample_x_offset"/>
+    <!--Attribute name="pinhole_x"                   type="EPICS_PV"     source="DMC03:G.RBV"                    dbrtype="DBR_DOUBLE"    description="pinhole_x"/-->
+    <!--Attribute name="pinhole_x_offset"            type="EPICS_PV"     source="DMC03:G.OFF"                    dbrtype="DBR_DOUBLE"    description="pinhole_x_offset"/-->    
+    <!--Attribute name="pinhole_y"                   type="EPICS_PV"     source="DMC03:H.RBV"                    dbrtype="DBR_DOUBLE"    description="pinhole_y"/-->
+    <!--Attribute name="pinhole_y_offset"            type="EPICS_PV"     source="DMC03:H.OFF"                    dbrtype="DBR_DOUBLE"    description="pinhole_y_offset"/--> 
+    <!--Attribute name="hslit_gap"                   type="EPICS_PV"     source="DMC03:C.RBV"                    dbrtype="DBR_DOUBLE"    description="hslit_gap"/-->
+    <!--Attribute name="hslit_gap_offset"            type="EPICS_PV"     source="DMC03:C.OFF"                    dbrtype="DBR_DOUBLE"    description="hslit_gap_offset"/-->
+    <!--Attribute name="hslit_position"              type="EPICS_PV"     source="DMC03:D.RBV"                    dbrtype="DBR_DOUBLE"    description="hslit_position"/-->
+    <!--Attribute name="hslit_position_offset"       type="EPICS_PV"     source="DMC03:D.OFF"                    dbrtype="DBR_DOUBLE"    description="hslit_position_offset"/-->
+    <!--Attribute name="vslit_gap"                   type="EPICS_PV"     source="DMC03:E.RBV"                    dbrtype="DBR_DOUBLE"    description="vslit_gap"/-->
+    <!--Attribute name="vslit_gap_offset"            type="EPICS_PV"     source="DMC03:E.OFF"                    dbrtype="DBR_DOUBLE"    description="vslit_gap_offset"/-->    
+    <!--Attribute name="vslit_position"              type="EPICS_PV"     source="DMC03:F.RBV"                    dbrtype="DBR_DOUBLE"    description="vslit_position"/-->
+    <!--Attribute name="vslit_position_offset"       type="EPICS_PV"     source="DMC03:F.OFF"                    dbrtype="DBR_DOUBLE"    description="vslit_position_offset"/--> 
+    
+<!-- Detector specific parameters -->
+    <!--<Attribute name="actual_pixel_size_x"       type="EPICS_PV"     source=""                       dbrtype="DBR_DOUBLE"    description="actual_pixel_size_x"/>-->
+    <!--<Attribute name="actual_pixel_size_x_units" type="EPICS_PV"     source=""                       dbrtype="DBR_STRING"    description="actual_pixel_size_x_units"/>-->
+    <!--<Attribute name="actual_pixel_size_y"       type="EPICS_PV"     source=""                       dbrtype="DBR_DOUBLE"    description="actual_pixel_size_y"/>-->
+    <!--<Attribute name="actual_pixel_size_y_units" type="EPICS_PV"     source=""                       dbrtype="DBR_STRING"    description="actual_pixel_size_y_units"/>-->
+    <Attribute name="binning_x"                 type="EPICS_PV"     source="TELE1:cam1:BinX_RBV"            dbrtype="DBR_INT"       description="binning_x"/>
+    <Attribute name="binning_y"                 type="EPICS_PV"     source="TELE1:cam1:BinY_RBV"            dbrtype="DBR_INT"       description="binning_y"/>
+    <Attribute name="dimension_x"               type="EPICS_PV"     source="TELE1:cam1:SizeX_RBV"           dbrtype="DBR_DOUBLE"    description="dimension_x"/>
+    <Attribute name="dimension_y"               type="EPICS_PV"     source="TELE1:cam1:SizeY_RBV"           dbrtype="DBR_DOUBLE"    description="dimension_y"/>
+    <Attribute name="exposure_time"             type="EPICS_PV"     source="TELE1:cam1:AcquireTime_RBV"     dbrtype="DBR_DOUBLE"    description="exposure_time"/>
+    <Attribute name="manufacturer"              type="EPICS_PV"     source="TELE1:cam1:Manufacturer_RBV"    dbrtype="DBR_STRING"    description="manufacturer"/>
+    <Attribute name="operating_temperature"     type="EPICS_PV"     source="TELE1:cam1:TemperatureActual"   dbrtype="DBR_DOUBLE"    description="operating_temperature"/>
+    <!--<Attribute name="pixel_size_x"              type="EPICS_PV"     source=""                               dbrtype="DBR_DOUBLE"    description="actual_pixel_size_x"/>-->
+    <!--<Attribute name="pixel_size_x_units"        type="EPICS_PV"     source=""                               dbrtype="DBR_STRING"    description="actual_pixel_size_x_units"/>-->
+    <!--<Attribute name="pixel_size_y"              type="EPICS_PV"     source=""                               dbrtype="DBR_DOUBLE"    description="actual_pixel_size_y"/>-->
+    <!--<Attribute name="pixel_size_y_units"        type="EPICS_PV"     source=""                               dbrtype="DBR_STRING"    description="actual_pixel_size_y_units"/>-->
+    <Attribute name="detector1_x"               type="EPICS_PV"     source="DMC01:E.RBV"                     dbrtype="DBR_DOUBLE"    description="detector1_x"/>
+    <Attribute name="detector1_x_offset"        type="EPICS_PV"     source="DMC01:E.OFF"                     dbrtype="DBR_DOUBLE"    description="detector1_x_offset"/>    
+    <Attribute name="detector1_y"               type="EPICS_PV"     source="DMC01:F.RBV"                     dbrtype="DBR_DOUBLE"    description="detector1_y"/>
+    <Attribute name="detector1_y_offset"        type="EPICS_PV"     source="DMC01:F.OFF"                     dbrtype="DBR_DOUBLE"    description="detector1_y_offset"/>
+    <Attribute name="detector1_z"               type="EPICS_PV"     source="DMC01:G.RBV"                     dbrtype="DBR_DOUBLE"    description="detector1_z"/>
+    <Attribute name="detector1_z_offset"        type="EPICS_PV"     source="DMC01:G.OFF"                     dbrtype="DBR_DOUBLE"    description="detector1_z_offset"/>
+    <!--Attribute name="detector1_focus"           type="EPICS_PV"     source="DMC01:H.RBV"                     dbrtype="DBR_DOUBLE"    description="detector1_focus"/-->
+    <!--Attribute name="detector1_focus_offset"    type="EPICS_PV"     source="DMC01:H.OFF"                     dbrtype="DBR_DOUBLE"    description="detector1_focus_offset"/-->        
+
+    <Attribute name="sample_x"                  type="EPICS_PV"     source="DMC03:A.RBV"                     dbrtype="DBR_DOUBLE"    description="sample_x"/>
+    <Attribute name="sample_x_offset"           type="EPICS_PV"     source="DMC03:A.OFF"                     dbrtype="DBR_DOUBLE"    description="sample_x_offset"/>    
+    <Attribute name="sample_y"                  type="EPICS_PV"     source="DMC03:B.RBV"                     dbrtype="DBR_DOUBLE"    description="sample_y"/>
+    <Attribute name="sample_y_offset"           type="EPICS_PV"     source="DMC03:B.OFF"                     dbrtype="DBR_DOUBLE"    description="sample_y_offset"/>   
+    <Attribute name="sample_z"                  type="EPICS_PV"     source="DMC03:C.RBV"                     dbrtype="DBR_DOUBLE"    description="sample_z"/>
+    <Attribute name="sample_z_offset"           type="EPICS_PV"     source="DMC03:C.OFF"                     dbrtype="DBR_DOUBLE"    description="sample_z_offset"/>  
+    <!--Attribute name="sample_theta"              type="EPICS_PV"     source="pxm1:m10.RBV"                    dbrtype="DBR_DOUBLE"    description="sample_theta"/-->
+    <!--Attribute name="sample_theta_offset"       type="EPICS_PV"     source="pxm1:m10.OFF"                    dbrtype="DBR_DOUBLE"    description="sample_theta_offset"/-->
+   
+    <!-- Source specific parameters -->
+    <Attribute name="source_x"                  type="EPICS_PV"     source="DMC01:A.RBV"                     dbrtype="DBR_DOUBLE"    description="source_x"/>
+    <Attribute name="source_z"                  type="EPICS_PV"     source="DMC01:B.RBV"                     dbrtype="DBR_DOUBLE"    description="source_z"/>
+    <Attribute name="source_x_offset"           type="EPICS_PV"     source="DMC01:A.OFF"                     dbrtype="DBR_DOUBLE"    description="source_x_offset"/>
+    <Attribute name="source_z_offset"           type="EPICS_PV"     source="DMC01:B.OFF"                     dbrtype="DBR_DOUBLE"    description="source_z_offset"/> 
+    <!--Attribute name="source_pitch"              type="EPICS_PV"     source="DMC02:G.RBV"                     dbrtype="DBR_DOUBLE"    description="source_pitch"/-->
+    <!--Attribute name="source_pitch_offset"       type="EPICS_PV"     source="DMC02:G.OFF"                     dbrtype="DBR_DOUBLE"    description="source_pitch_offset"/-->
+    <!--Attribute name="source_yaw"                type="EPICS_PV"     source="DMC02:H.RBV"                     dbrtype="DBR_DOUBLE"    description="source_yaw"/-->
+    <!--Attribute name="source_yaw_offset"         type="EPICS_PV"     source="DMC02:H.OFF"                     dbrtype="DBR_DOUBLE"    description="source_yaw_offset"/-->
+    <!--Attribute name="egun_x"                	type="EPICS_PV"     source="DMC03:B.RBV"                     dbrtype="DBR_DOUBLE"    description="egun_x"/-->
+    <!--Attribute name="egun_x_offset"         	type="EPICS_PV"     source="DMC03:B.OFF"                     dbrtype="DBR_DOUBLE"    description="egun_x_offset"/-->    
+    <!--Attribute name="egun_z"                	type="EPICS_PV"     source="DMC03:A.RBV"                     dbrtype="DBR_DOUBLE"    description="egun_z"/-->
+    <!--Attribute name="egun_z_offset"         	type="EPICS_PV"     source="DMC03:A.OFF"                     dbrtype="DBR_DOUBLE"    description="egun_z_offset"/-->   
+
+    <!-- Process group -->
+    <Attribute name="mode"                      type="EPICS_PV"     source="TELE1:HDF1:FileName"           dbrtype="DBR_STRING"    description="mode"/>
+    <Attribute name="image_exposure_time"       type="EPICS_PV"     source="TELE1:cam1:AcquireTime"        dbrtype="DBR_DOUBLE"    description="image_exposure_time"/>
+    <Attribute name="image_is_complete"         type="EPICS_PV"     source="TELE1:cam1:Acquire"            dbrtype="DBR_INT"       description="image_is_complete"/>
+    <!--<Attribute name="sample_image_shift_x"      type="EPICS_PV"     source="TELE1:cam1:AcquireTime"        dbrtype="DBR_DOUBLE"    description="sample_image_shift_x"/>-->
+    <!--<Attribute name="sample_image_shift_y"      type="EPICS_PV"     source="TELE1:cam1:AcquireTime"        dbrtype="DBR_DOUBLE"    description="sample_image_shift_y"/>-->
+    <!--<Attribute name="angular_step"              type="EPICS_PV"     source="pxm1:scan1.P1SI"            dbrtype="DBR_DOUBLE"    description="angular_step"/>-->
+    <!--<Attribute name="number_of_projections"     type="EPICS_PV"     source="pxm1:scan1.NPTS"    	    dbrtype="DBR_LONG"       description="number_of_projections"/>-->
+    <!--<Attribute name="rotation_start_angle"      type="EPICS_PV"     source="pxm1:scan1.P1SP"            dbrtype="DBR_DOUBLE"    description="rotation_start_angle"/>-->
+    <!--<Attribute name="rotation_end_angle"        type="EPICS_PV"     source="pxm1:scan1.P1EP"            dbrtype="DBR_DOUBLE"    description="rotation_end_angle"/>-->
+  </Attributes>
+
+
+
+
+
+
+

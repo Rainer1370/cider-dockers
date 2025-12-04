@@ -1,0 +1,36 @@
+services:
+  qd-calibrate-common:
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+
+    # Build arguments
+    build:
+      context: $CIDER_REPO/components/qd_calibrate/common
+      dockerfile: $CIDER_REPO/components/qd_calibrate/Dockerfile
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        breakpt: 1
+      network: host
+
+    # Run arguments
+    ports:
+      - $QD_CALIBRATE_PORT:$QD_CALIBRATE_PORT
+      - $QD_CALIBRATE_PORT:$QD_CALIBRATE_PORT/udp
+      - $QD_CALIBRATE_TL_PORT:$QD_CALIBRATE_TL_PORT
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    volumes:
+      - $IOC_DATA/qd_calibrate/iocInfo:/opt/xspress3-autocalib-master/iocInfo
+      # Improved calibration for low energy
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/qd_calibrate/config.cmd:/opt/xspress3-autocalib-master/calibration/initial/config.cmd
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/qd_calibrate/config.json:/opt/xspress3-autocalib-master/calibration/initial/config.json
+
+    shm_size: 8G
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD qd $QD_CALIBRATE_TL_PORT python remote.py; /bin/bash"
+      ]

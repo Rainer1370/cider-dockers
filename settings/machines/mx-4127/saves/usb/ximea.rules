@@ -1,0 +1,2 @@
+# Ximea
+SUBSYSTEM=="usb", ATTRS{idVendor}=="20f7", MODE:="0666", TAG+="uaccess", TAG+="udev-acl"

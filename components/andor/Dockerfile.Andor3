@@ -1,0 +1,115 @@
+ARG REMOTE_TAG
+FROM sigray/andor:$REMOTE_TAG-base AS andor-variation
+
+# Clone Andor IOC and compile
+ARG IOC_REPO
+ARG breakpt=breakABCDE
+WORKDIR /opt/epics/synApps/support/areaDetector-master
+RUN git clone https://github.com/areaDetector/$IOC_REPO.git
+WORKDIR $IOC_REPO
+RUN git checkout SDK3.15
+RUN make clean && make
+
+# Add SDK tarball and install dependencies (pip for installing the sdk package and usbutils for lsusb and to be able to view andor)
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    usbutils
+
+RUN mkdir /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/andor3Support/sdk
+COPY andor-sdk3-3.13.30034.0.tgz /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/andor3Support/sdk
+WORKDIR /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/andor3Support/sdk
+RUN tar xvzf andor-sdk3-3.13.30034.0.tgz
+WORKDIR /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/andor3Support/sdk/andor
+RUN /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/andor3Support/sdk/andor/install_andor auto
+
+
+WORKDIR /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/andor3Support
+
+# Copy new sdk dependencies into andor3Support,and modify one of the symbolic link to use the new sdk
+RUN cp -r sdk/andor/x86_64/* os/linux-x86_64
+# RUN sed -i 's/3.13.30034.0/3.15.30092.2/' Makefile
+RUN cp sdk/andor/inc/atcore.h .
+
+WORKDIR sdk/andor/x86_64
+RUN ln -sf libatcore.so.3.15.30092.2 libatcore.so.3
+RUN ln -s libatdevregcam.so.3.15.30092.2 libatdevregcam.so
+RUN ln -s libatusb_libusb10.so.3.15.30092.2 libatusb_libusb10.so
+
+
+WORKDIR /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/andor3Support/sdk/andor
+
+# Compile listdevices for tests
+RUN cd examples/listdevices && make
+
+# Copy frame type req file and append to the auto settings
+# COPY frame_type.req /opt/epics/synApps/support/areaDetector-master/ADAndor/andor3App/Db
+# RUN echo "file \"frame_type.req\", P=\$(P)" >> /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/iocs/andor3IOC/iocBoot/iocAndor3/auto_settings.req
+
+# Add camera_properties.db to the IOC
+COPY camera_properties.db /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/andor3App/Db
+COPY camera_properties.iocsh /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/iocs/andor3IOC/iocBoot/iocAndor3
+
+# # Copy image correction files over based on camera SN
+ARG cam_sn
+ARG IS_GEN2
+ARG checkpt
+
+# Add  the file if it exists
+ADD defect_correction_data*  /opt/epics/synApps/support/areaDetector-master/ADAndor/andorSupport/defect_correction_data
+# RUN if [ ! -z $cam_sn ]; then \
+#     cd /opt/epics/synApps/support/areaDetector-master/ADAndor/andorSupport/defect_correction_data && \
+#     python3 defect_map_format.py ${cam_sn}/${cam_sn}_Pixel_Map && \
+#     cp ${cam_sn}/${cam_sn}_Pixel_Map.json This_Pixel_Map.json; \
+#     fi
+
+# Make some changes to the st.cmd file
+WORKDIR /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/iocs/andor3IOC/iocBoot/iocAndor3
+RUN sed -i 's/epicsEnvSet("PREFIX", "13ANDOR3:")/epicsEnvSet("PREFIX", "ANDOR1:")/' st.cmd && \
+    sed -i 's/"XSIZE",  "2592"/"XSIZE", "2048"/g' st.cmd && \
+    sed -i 's/"YSIZE",  "2160"/"YSIZE", "2048"/g' st.cmd && \
+    sed -i 's/NELEMENTS=5600000/NELEMENTS=12582912/g' st.cmd && \
+    # Try to increase maxBuffer to huge number to prevent it from filling up the detector RAM and hanging (according to ADAndor docs)
+    sed -i 's/andor3Config("$(PORT)", $(CAMERA), 0/andor3Config("$(PORT)", $(CAMERA), 100000/' st.cmd
+
+
+RUN if [ $IS_GEN2 = true ]; then \
+    sed -i 's:$(ADCORE)/iocBoot/commonPlugins.cmd:./commonPlugins_Andor.cmd:' st.cmd; \
+    else \
+    sed -i 's:$(ADCORE)/iocBoot/commonPlugins.cmd:./commonPlugins_Andor.cmd\r\n< camera_properties.iocsh:' st.cmd; \
+    fi
+
+# Copy over common plugins file & uncomment loading of sseq record for acquisition sequence
+RUN cp ../../../../../ADCore/iocBoot/EXAMPLE_commonPlugins.cmd ./commonPlugins_Andor.cmd && \
+    sed -i 's:#dbLoadRecords("$(CALC):dbLoadRecords("$(CALC):' commonPlugins_Andor.cmd && \
+    sed -i 's:#set_requestfile_path("$(CALC):set_requestfile_path("$(CALC):' commonPlugins_Andor.cmd && \
+    # Comment out lines containing PVA since we don't have the module
+    sed -i '/PVA/s/^/#/' commonPlugins_Andor.cmd
+    # # Comment out Shamrock PV names in auto_settings.req file 
+    # sed -i 's/file "shamrock_settings.req"/#&/' auto_settings.req && \
+    
+
+# Change Makefile to have the correct arch and rerun to compile envPaths file
+RUN sed -i 's/ARCH = windows-x64/#&/' Makefile && \
+    sed -i '/linux-x86_64/s/#//' Makefile
+
+RUN if [ $IS_GEN2 = true ]; then \
+    sed -i '/^iocInit*/i <camera_properties.iocsh' st.cmd; \
+    fi
+RUN make clean && make -j
+
+# Go to bin folder and run 'make' to compile Andor executable
+WORKDIR ../../
+RUN make
+
+# Add system-specific attributes and structures files for HDF5 layout
+COPY Andor_XRM_Attributes.xml /opt/epics
+COPY Andor_XRM_Structure.xml /opt/epics
+
+# Finally, make a directory where the images will be saved and change its privileges
+RUN mkdir -p /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/iocs/andor3IOC/iocBoot/iocAndor3/autosave
+RUN chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-master/$IOC_REPO
+
+USER sigray
+
+# Finally, go back to IOC directory
+WORKDIR /opt/epics/synApps/support/areaDetector-master/$IOC_REPO/iocs/andor3IOC/iocBoot/iocAndor3

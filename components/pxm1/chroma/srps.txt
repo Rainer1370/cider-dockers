@@ -1,0 +1,6 @@
+# Material	      AnodeX(um)	AnodeZ(um)	MaxVoltage(kV)	MaxPower(W) G1(-V)  G3(kV)
+Rhodium		      4800 	    4150	    45		        50	        50	    410		
+Molybdenum        3550 	    4150	    45		        50	        50	    420
+Copper		      2400	    4150	    35		        20	        50	    350
+Chromium          6200	    4150        25		        30	        30	    120
+Molybdenum(100w)  3550      4150        50              100         2       16700

@@ -1,0 +1,36 @@
+services:
+  labjack-common:
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+    
+    # Build arguments
+    build:
+      dockerfile: $CIDER_REPO/components/labjack/Dockerfile
+      target: labjack-variation
+      context: $CIDER_REPO/components/labjack/common
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        LABJACK_IP: $LABJACK_IP
+
+    # Run arguments     
+    privileged: true
+    network_mode: "host"
+    ports:
+      - $LABJACK_PORT:$LABJACK_PORT
+      - $LABJACK_PORT:$LABJACK_PORT/udp
+      - $LABJACK_TL_PORT:$LABJACK_TL_PORT
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    volumes:
+      - $IOC_DATA/labjack/autosave:/opt/epics/synApps/iocs/LabJack/iocBoot/iocLabJack_T7/autosave
+      - $IOC_DATA/labjack/iocInfo:/opt/epics/synApps/iocs/LabJack/iocBoot/iocLabJack_T7/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD labjack $LABJACK_TL_PORT ../../bin/linux-x86_64/LabJackApp st.cmd; /bin/bash"
+      ]
+    depends_on:
+      - labjack-base

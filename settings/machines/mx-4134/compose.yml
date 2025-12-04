@@ -1,0 +1,48 @@
+services:
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  sigray-iocs:
+    container_name: sigray_iocs
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-iocs
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm
+
+  shadobox:
+    container_name: shadobox
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: shadobox
+
+  pxm1:
+    container_name: pxm1
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: pxm1
+
+  photonic:
+    container_name: photonic
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: photonic
+
+  manta:
+    container_name: manta
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: manta-align
+
+  meer:
+    container_name: meer
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: meer-usb

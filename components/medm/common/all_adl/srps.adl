@@ -1,0 +1,695 @@
+
+file {
+	name="/opt/epics/dockers/cider-dockers/components/medm/common/all_adl/srps.adl"
+	version=030117
+}
+display {
+	object {
+		x=2609
+		y=407
+		width=750
+		height=400
+	}
+	clr=14
+	bclr=4
+	cmap=""
+	gridSpacing=5
+	gridOn=0
+	snapToGrid=0
+}
+"color map" {
+	ncolors=65
+	colors {
+		ffffff,
+		ececec,
+		dadada,
+		c8c8c8,
+		bbbbbb,
+		aeaeae,
+		9e9e9e,
+		919191,
+		858585,
+		787878,
+		696969,
+		5a5a5a,
+		464646,
+		2d2d2d,
+		000000,
+		00d800,
+		1ebb00,
+		339900,
+		2d7f00,
+		216c00,
+		fd0000,
+		de1309,
+		be190b,
+		a01207,
+		820400,
+		5893ff,
+		597ee1,
+		4b6ec7,
+		3a5eab,
+		27548d,
+		fbf34a,
+		f9da3c,
+		eeb62b,
+		e19015,
+		cd6100,
+		ffb0ff,
+		d67fe2,
+		ae4ebc,
+		8b1a96,
+		610a75,
+		a4aaff,
+		8793e2,
+		6a73c1,
+		4d52a4,
+		343386,
+		c7bb6d,
+		b79d5c,
+		a47e3c,
+		7d5627,
+		58340f,
+		99ffff,
+		73dfff,
+		4ea5f9,
+		2a63e4,
+		0a00b8,
+		ebf1b5,
+		d4db9d,
+		bbc187,
+		a6a462,
+		8b8239,
+		73ff6b,
+		52da3b,
+		3cb420,
+		289315,
+		1a7309,
+	}
+}
+composite {
+	object {
+		x=228
+		y=6
+		width=187
+		height=37
+	}
+	"composite name"=""
+	children {
+		rectangle {
+			object {
+				x=228
+				y=6
+				width=187
+				height=37
+			}
+			"basic attribute" {
+				clr=8
+			}
+		}
+		text {
+			object {
+				x=237
+				y=10
+				width=168
+				height=29
+			}
+			"basic attribute" {
+				clr=14
+			}
+			textix="Sigray Power Supply"
+			align="horiz. centered"
+		}
+	}
+}
+text {
+	object {
+		x=50
+		y=58
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Voltage (kV)"
+}
+"text entry" {
+	object {
+		x=155
+		y=58
+		width=60
+		height=23
+	}
+	control {
+		chan="pxm1:srps:Voltage.VAL"
+		clr=14
+		bclr=5
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=323
+		y=56
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:Voltage_RBV.VAL"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=50
+		y=85
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Current (mA)"
+}
+"text entry" {
+	object {
+		x=155
+		y=85
+		width=60
+		height=23
+	}
+	control {
+		chan="pxm1:srps:Current.VAL"
+		clr=14
+		bclr=5
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=323
+		y=83
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:Current_RBV.VAL"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=50
+		y=112
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Power (W)"
+}
+"text update" {
+	object {
+		x=323
+		y=110
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:Power_RBV.VAL"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=426
+		y=83
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Max Current (mA)"
+}
+"text update" {
+	object {
+		x=531
+		y=83
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:MaxCurrent_RBV.VAL"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=426
+		y=110
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Max Power (W)"
+}
+"text update" {
+	object {
+		x=531
+		y=110
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:MaxPower_RBV.VAL"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=50
+		y=139
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="G1 (-V)"
+}
+"text entry" {
+	object {
+		x=155
+		y=139
+		width=60
+		height=23
+	}
+	control {
+		chan="pxm1:srps:G1.VAL"
+		clr=14
+		bclr=5
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=323
+		y=137
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:G1_RBV.VAL"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=50
+		y=166
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="G2 (V)"
+}
+"text update" {
+	object {
+		x=323
+		y=164
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:G2_RBV.VAL"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=50
+		y=193
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="G3 (V)"
+}
+"text entry" {
+	object {
+		x=155
+		y=193
+		width=60
+		height=23
+	}
+	control {
+		chan="pxm1:srps:G3.VAL"
+		clr=14
+		bclr=5
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=323
+		y=191
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:G3_RBV.VAL"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=50
+		y=220
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Filament (V)"
+}
+"text update" {
+	object {
+		x=323
+		y=218
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:GPS1:F:fil_get"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+"message button" {
+	object {
+		x=565
+		y=306
+		width=70
+		height=30
+	}
+	control {
+		chan="pxm1:srps:State.VAL"
+		clr=14
+		bclr=51
+	}
+	label="X-ray On"
+	press_msg="1"
+	release_msg="1"
+}
+"message button" {
+	object {
+		x=640
+		y=306
+		width=70
+		height=30
+	}
+	control {
+		chan="pxm1:srps:State.VAL"
+		clr=14
+		bclr=51
+	}
+	label="X-ray Off"
+	press_msg="0"
+	release_msg="0"
+}
+text {
+	object {
+		x=53
+		y=249
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Material"
+}
+"text update" {
+	object {
+		x=326
+		y=247
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:Material_RBV.VAL"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+rectangle {
+	object {
+		x=155
+		y=166
+		width=60
+		height=23
+	}
+	"basic attribute" {
+		clr=4
+	}
+	"dynamic attribute" {
+		chan="pxm1:srps:voltage.VAL"
+	}
+}
+rectangle {
+	object {
+		x=155
+		y=220
+		width=60
+		height=23
+	}
+	"basic attribute" {
+		clr=4
+	}
+	"dynamic attribute" {
+		chan="pxm1:srps:voltage.VAL"
+	}
+}
+rectangle {
+	object {
+		x=542
+		y=213
+		width=181
+		height=138
+	}
+	"basic attribute" {
+		clr=14
+		fill="outline"
+	}
+}
+text {
+	object {
+		x=581
+		y=220
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="On/Off"
+	align="horiz. centered"
+}
+rectangle {
+	object {
+		x=155
+		y=112
+		width=60
+		height=23
+	}
+	"basic attribute" {
+		clr=4
+	}
+	"dynamic attribute" {
+		chan="pxm1:srps:voltage.VAL"
+	}
+}
+composite {
+	object {
+		x=611
+		y=244
+		width=45
+		height=45
+	}
+	"composite name"=""
+	children {
+		oval {
+			object {
+				x=611
+				y=244
+				width=45
+				height=45
+			}
+			"basic attribute" {
+				clr=15
+			}
+			"dynamic attribute" {
+				vis="calc"
+				calc="A==1"
+				chan="pxm1:srps:State_RBV.VAL"
+			}
+		}
+		oval {
+			object {
+				x=611
+				y=244
+				width=45
+				height=45
+			}
+			"basic attribute" {
+				clr=20
+			}
+			"dynamic attribute" {
+				vis="calc"
+				calc="A==0"
+				chan="pxm1:srps:State_RBV.VAL"
+			}
+		}
+	}
+}
+text {
+	object {
+		x=321
+		y=327
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Source Busy"
+	align="horiz. centered"
+}
+"text update" {
+	object {
+		x=428
+		y=327
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:Busy_RBV.VAL"
+		clr=54
+		bclr=11
+	}
+	clrmod="alarm"
+	limits {
+	}
+}
+text {
+	object {
+		x=424
+		y=59
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Max Voltage (kV)"
+}
+"text update" {
+	object {
+		x=529
+		y=59
+		width=99
+		height=23
+	}
+	monitor {
+		chan="pxm1:srps:MaxVoltage_RBV.VAL"
+		clr=54
+		bclr=5
+	}
+	limits {
+	}
+}
+"text entry" {
+	object {
+		x=155
+		y=111
+		width=60
+		height=23
+	}
+	control {
+		chan="pxm1:srps:Power.VAL"
+		clr=14
+		bclr=5
+	}
+	limits {
+	}
+}
+"choice button" {
+	object {
+		x=142
+		y=240
+		width=100
+		height=60
+	}
+	control {
+		chan="pxm1:srps:Material.VAL"
+		clr=14
+		bclr=5
+	}
+}
+"text update" {
+	object {
+		x=446
+		y=11
+		width=234
+		height=24
+	}
+	monitor {
+		chan="pxm1:srps:Message_RBV.VAL"
+		clr=14
+		bclr=4
+	}
+	limits {
+	}
+}

@@ -1,0 +1,27 @@
+ARG SIGRAY_BASE_TAG
+
+
+FROM sigray/base:$SIGRAY_BASE_TAG AS variation
+
+ARG SIGRAY_GID=1000
+RUN addgroup --gid $SIGRAY_GID sigray
+RUN adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/epics/synApps/support/measComp-R4-3/libuldaq-1.2.1/lib
+WORKDIR /opt/epics/synApps/support/measComp-R4-3
+RUN make -j
+
+RUN chown -R sigray:sigray /opt/epics/synApps/support/measComp-R4-3
+
+WORKDIR /opt/epics/synApps/support/measComp-R4-3/iocBoot
+
+# Make the IP addresses configurable
+RUN sed -i 's/10.54.160.218/\$(MCDAQ_ETC_IP)/' iocETC/st.cmd && \
+    sed -i 's/gse-e1608-4:54211/\$(MCDAQ_E1608_IP)/' iocE1608/st.cmd && \
+    # Use the hostshort prefix 
+    sed -i 's/E1608:/\$(HOSTSHORT):E1608:/' iocE1608/st.cmd && \
+    sed -i 's/ETC:/\$(HOSTSHORT):ETC:/' iocETC/st.cmd && \
+    sed -i 's/E1608:/\$(P)/' iocE1608/auto_settings.req && \
+    sed -i 's/ETC:/\$(P)/' iocETC/auto_settings.req
+
+USER sigray

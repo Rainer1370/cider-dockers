@@ -1,0 +1,2 @@
+# Generating a udev rule gamma with serial AK060K81 on /dev/ttyUSB4
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="AK060K81", GROUP="sigray", SYMLINK+="GAMMA01"

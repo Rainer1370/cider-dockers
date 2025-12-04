@@ -1,0 +1,19 @@
+ARG SIGRAY_BASE_TAG
+
+
+FROM sigray/base:$SIGRAY_BASE_TAG
+
+WORKDIR /opt/epics
+RUN wget https://flir.netx.net/file/asset/71711/original/attachment
+RUN tar -xvf attachment
+WORKDIR /opt/epics/spinnaker-4.2.0.88-amd64
+# Allow us to install without any prompts
+RUN sed -i '/read confirm/s/^/#/' install_spinnaker.sh
+RUN sed -i '/sudo sh configure_spinnaker.sh/s/^/#/' install_spinnaker.sh
+RUN (echo 'q' ; echo 'y' ) | ./install_spinnaker.sh
+
+# Define paths for genicam environment variables
+# source /etc/profile.d/setup_spinnaker_gentl_64.sh 64
+ENV SPINNAKER_GENTL64_CTI=/opt/spinnaker/lib/spinnaker-gentl/Spinnaker_GenTL.cti
+ENV GENICAM_GENTL64_PATH=/opt/spinnaker/lib/spinnaker-gentl:$GENICAM_GENTL64_PATH
+

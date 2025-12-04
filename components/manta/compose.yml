@@ -1,0 +1,51 @@
+services:
+  manta-base:
+    container_name: manta-base
+    image: sigray/manta:$REMOTE_TAG-base
+    build:
+      context: $CIDER_REPO/components/manta/common
+      dockerfile: $CIDER_REPO/components/manta/Dockerfile.Manta_IOC
+      target: manta-base
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+
+  manta-align:
+    container_name: manta-align
+    image: sigray/manta:$TAG-align
+    extends:
+      file: $CIDER_REPO/components/manta/common-services.yml
+      service: manta-common
+    build:
+      # TODO: Make this a run configuration by making a variable in st.cmd
+      args:
+        EPICS_CA_SERVER_PORT: $MANTA_ALIGN_PORT
+        CAMERA_ID: 10.0.2.105
+        NELEMENTS: 8947712
+        PREFIX: MANTA1
+
+  manta-safety:
+    container_name: manta_safety
+    image: sigray/manta:$TAG-safety
+    extends:
+      file: $CIDER_REPO/components/manta/common-services.yml
+      service: manta-common
+    build:
+      args:
+        EPICS_CA_SERVER_PORT: $MANTA_SAFETY_PORT
+        CAMERA_ID: 10.0.2.106
+        NELEMENTS: 26843136
+        PREFIX: MANTA2
+    ports:
+      - $MANTA_SAFETY_PORT:$MANTA_SAFETY_PORT
+      - $MANTA_SAFETY_PORT:$MANTA_SAFETY_PORT/udp
+      - $MANTA_SAFETY_TL_PORT:$MANTA_SAFETY_TL_PORT
+    volumes:
+      - $IOC_DATA/manta_safety/autosave:/opt/epics/synApps/support/areaDetector-master/ADVimba/iocs/vimbaIOC/iocBoot/iocVimba/autosave
+      - $IOC_DATA/manta_safety/iocInfo:/opt/epics/synApps/support/areaDetector-master/ADVimba/iocs/vimbaIOC/iocBoot/iocVimba/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD manta $MANTA_SAFETY_TL_PORT ../../bin/linux-x86_64/vimbaApp st.cmd; /bin/bash"
+      ]

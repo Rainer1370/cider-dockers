@@ -1,0 +1,8 @@
+services:
+  archiver:
+    container_name: archiver
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: archiver
+volumes:
+  mysql-data: null

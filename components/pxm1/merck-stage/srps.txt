@@ -1,0 +1,5 @@
+# Material	AnodeX	AnodeZ	MaxVoltage	MaxPower G1     G3
+Rh		6.0 	7.0	45		30	50	540		
+Mo		6.2 	7.0	45		30	50	540
+Cu		5.4	7.0	35		20	50	390
+Cr		4.4	7.0    	25		20	50	220

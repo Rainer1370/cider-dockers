@@ -1,0 +1,110 @@
+[tool.poetry]
+name = "cider"
+version = "0.1.0"
+description = "GUI for interfacing with CIDER dockers."
+authors = ["Hong Truong <htruong@sigray.com>"]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.12"
+PySide6 = "*"
+docker = "^7.0.0"
+python-dotenv = "^1.0.1"
+pyyaml = "^6.0.1"
+networkx = "^3.3"
+qdarkstyle = "^3.2.3"
+# Temporary fix until docker works
+# https://github.com/docker/docker-py/issues/3256
+requests = "<2.32"
+telnetlib3 = "^2.0.4"
+pytest-asyncio = "^0.23.7"
+pytest-dependency = "^0.6.0"
+pyudev = "^0.24.3"
+markdown = "^3.7"
+adl2pydm = "^0.0.4"
+pyepics = "^3.5.8"
+
+[tool.poetry.group.dev.dependencies]
+black = "^23.12.1"
+isort = "^5.13.2"
+flake8 = "^7.0.0"
+mypy = "^1.8.0"
+pytest = "^7.4.4"
+pytest-cov = "^4.1.0"
+pytest-xdist = "^3.5.0"
+pytest-dependency = "^0.6.0"
+pytest-qt = "^4.4.0"
+diff-cover = "^8.0.3"
+reloadium = "^1.4.1"
+pyinstaller = "^6.11.0"
+pillow = "^10.3.0"
+numpy = "^1.26.4"
+autoflake = "^2.3.1"
+bandit = "^1.7.9"
+pyvis = "0.3.1"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+extend-exclude = '''
+(
+    cider/ui
+    # Skip submodules and files that black cannot parse
+    | iocs
+    | components/medm/common/pydm
+    | components/qd_calibrate/common/xspress3-autocalib-master
+    | components/shadobox/common/DALSA
+    | bats
+    | settings
+
+)
+'''
+
+[tool.isort]
+profile = "black"
+extend_skip_glob = [
+    "cider/ui/**",
+    "iocs/**",
+    "components/medm/common/pydm/**",
+    "components/qd_calibrate/common/xspress3-autocalib-master/**",
+    "components/shadobox/common/DALSA/**",
+    "test/bats/**",
+    "iocData/**",
+    "settings/**"
+]
+
+[tool.autoflake]
+remove_all_unused_imports = true
+remove_unused_variables = true
+recursive = true
+# Same as isort's skip; you must specify relative paths with ./ for autoflake to see it
+exclude = [
+    "cider/ui",
+    "./iocs",
+    "./components/medm/common/pydm",
+    "./components/qd_calibrate/common/xspress3-autocalib-master",
+    "./components/shadobox/common/DALSA",
+    "./test/bats",
+    "./iocData",
+    "./settings"
+]
+
+[tool.bandit]
+exclude_dirs = [
+    "dist",
+    "iocs",
+    "components/medm/common/pydm",
+    "components/qd_calibrate/common/xspress3-autocalib-master",
+    "./iocData",
+    "settings"
+]
+skips = [
+    # Ignore asserts
+    "B101",
+    # Ignore telnet being insecure
+    # TODO: Figure out how to handle telnet
+    "B401",
+    # Ignore subprocess imports, since we require them
+    "B404"
+]

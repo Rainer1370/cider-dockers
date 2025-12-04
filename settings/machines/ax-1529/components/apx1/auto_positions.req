@@ -1,0 +1,4 @@
+apx1:m1:DVAL
+file "DMCPositions.req" P=DMC01:
+file "DMCPositions.req" P=DMC02:
+file "DMCPositions.req" P=DMC03:

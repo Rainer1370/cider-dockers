@@ -1,0 +1,11 @@
+# Generating a udev rule gamma with serial A9IJJ41D on /dev/ttyUSB0
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A9IJJ41D", GROUP="sigray", SYMLINK+="GAMMA01"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A50285BI", GROUP="sigray", SYMLINK+="GAMMA01"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="AK060K81", GROUP="sigray", SYMLINK+="GAMMA01"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A10Q1X4P", GROUP="sigray", SYMLINK+="GAMMA01"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A10Q1X47", GROUP="sigray", SYMLINK+="GAMMA01"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="AK060IB7", GROUP="sigray", SYMLINK+="GAMMA01"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A10Q1HTA", GROUP="sigray", SYMLINK+="GAMMA01"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A9AVNNYS", GROUP="sigray", SYMLINK+="GAMMA01"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A50285BI", GROUP="sigray", SYMLINK+="GAMMA01"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A10Q1HT8", GROUP="sigray", SYMLINK+="GAMMA01"

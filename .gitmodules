@@ -1,0 +1,49 @@
+# Bats test dependences
+[submodule "test/bats"]
+path = test/bats
+url = https://github.com/bats-core/bats-core.git
+[submodule "test/test_helper/bats-support"]
+path = test/test_helper/bats-support
+url = https://github.com/bats-core/bats-support.git
+[submodule "test/test_helper/bats-assert"]
+path = test/test_helper/bats-assert
+url = https://github.com/bats-core/bats-assert.git
+
+[submodule "wiki"]
+	path = wiki
+	url = git@bitbucket.org:sigray/cider-dockers.git/wiki
+
+# Dockerfile dependencies (EPICS IOCs, configs, etc)
+[submodule "iocs/xspress3"]
+	path = iocs/xspress3
+	url = git@bitbucket.org:sigray/xspress3-2-7.git
+[submodule "iocs/xrf1"]
+	path = iocs/xrf1
+	url = git@bitbucket.org:sigray/xrf1.git
+[submodule "iocs/ximea"]
+	path = iocs/ximea
+	url = git@bitbucket.org:sigray/ximea.git
+[submodule "iocs/pxm1_gen2"]
+	path = iocs/pxm1_gen2
+	url = git@bitbucket.org:sigray/pxm1_gen2.git
+[submodule "iocs/adtucsen"]
+	path = iocs/adtucsen
+	url = git@bitbucket.org:sigray/adtucsen.git
+[submodule "iocs/mcdaq"]
+	path = iocs/mcdaq
+	url = git@bitbucket.org:sigray/mcdaq.git
+[submodule "iocs/adteledyne"]
+	path = iocs/adteledyne
+	url = git@bitbucket.org:sigray/adteledyne.git
+[submodule "iocs/apx1"]
+	path = iocs/apx1
+	url = git@bitbucket.org:sigray/apx1.git
+[submodule "iocs/plc"]
+	path = iocs/plc
+	url = git@bitbucket.org:sigray/plc.git
+[submodule "iocs/tomoscan"]
+	path = iocs/tomoscan
+	url = git@bitbucket.org:sigray/tomoscan.git
+[submodule "iocs/meer-tcp"]
+	path = iocs/meer-tcp
+	url = git@bitbucket.org:sigray/meer-tcp.git

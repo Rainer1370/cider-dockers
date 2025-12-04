@@ -1,0 +1,5 @@
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="AL0555S1", GROUP="sigray", SYMLINK+="meer0"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A500BFFU", GROUP="sigray", SYMLINK+="meer1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A500BFFX", GROUP="sigray", SYMLINK+="meer2"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="AL0555ON", GROUP="sigray", SYMLINK+="meer3"
+

@@ -1,0 +1,33 @@
+services:
+  xrf1-base:
+    container_name: xrf1-base
+    image: sigray/xrf1:$REMOTE_TAG-base
+    # Build arguments
+    build:
+      context: $CIDER_REPO/components/xrf1/common
+      dockerfile: $CIDER_REPO/components/xrf1/Dockerfile.xrf1_ioc
+      target: xrf1-base
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+        EPICS_CA_SERVER_PORT: $PXM1_PORT
+        breakpt: 4
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+  
+  xrf1-attomap-200-old:
+    container_name: xrf1-attomap-200-old
+    image: sigray/xrf1:$TAG-attomap-200
+    extends:
+      file: $CIDER_REPO/components/xrf1/common-services.yml
+      service: xrf1-common
+    build:
+      context: $CIDER_REPO/components/xrf1/attomap-200
+
+  xrf1-attomap-310-old:
+    container_name: xrf1-attomap-310
+    image: sigray/xrf1:$TAG-attomap-310
+    extends:
+      file: $CIDER_REPO/components/xrf1/common-services.yml
+      service: xrf1-common
+    build:
+      context: $CIDER_REPO/components/xrf1/attomap-310

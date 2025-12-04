@@ -1,0 +1,16 @@
+            <li class="clearfix">
+                <label><%=qualifier%>
+                    <span class="small"><%=help%></span>
+                </label>
+                <% if (required) { %>
+                	<input type="text" name="<%=qualifier%>" />
+
+                <% } else { %>
+                	<input type="checkbox" name="<%=qualifier%>" value="1" />
+
+                	<% if (hasValue) { %>
+                		<input type="text" name="<%=qualifier%>-value" />
+					<% } %>                	
+
+                <% } %>
+            </li>

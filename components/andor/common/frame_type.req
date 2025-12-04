@@ -1,0 +1,4 @@
+$(P)cam1:FrameType.ZRST
+$(P)cam1:FrameType.ONST
+$(P)cam1:FrameType.TWST
+$(P)cam1:FrameType.THST

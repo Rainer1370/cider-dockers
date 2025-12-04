@@ -1,0 +1,1 @@
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a72", GROUP="sigray", MODE="0666", SYMLINK+="PIGCS2"

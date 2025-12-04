@@ -1,0 +1,19 @@
+# scan and SaveData settings
+file standardScans_settings.req P=apx1:
+file saveData_settings.req P=apx1:
+
+# Galil settings
+file "DMCSettings.req" P=DMC01:, IOC=apx1:
+file "DMCSettings.req" P=DMC02:, IOC=apx1:
+#file "DMCSettings.req" P=DMC03:, IOC=apx1:
+
+# PI or SpiiPlus motors
+file "motor_settings.req" P=apx1:, M=m1
+# file "motor_settings.req" P=apx1:, M=m2
+
+# R-theta virtual motors
+file "motor_settings.req" P=rt:, M=m1
+file "motor_settings.req" P=rt:, M=m2
+
+# R-theta Database
+file rtheta.req P=rt:, R=calcs:

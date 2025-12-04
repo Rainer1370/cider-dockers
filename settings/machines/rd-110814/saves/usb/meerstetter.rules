@@ -1,0 +1,4 @@
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A500BFFS", SYMLINK+="meer0" 
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="AL0555OA", SYMLINK+="meer1" 
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A500BFFM", SYMLINK+="meer2" 
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="A500BE2Z", SYMLINK+="meer3" 

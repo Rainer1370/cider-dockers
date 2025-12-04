@@ -1,0 +1,35 @@
+// Header
+// ---------------------------------------------------------
+header {
+    background: $header-background;
+    overflow: hidden;
+    border-bottom: 3px solid #fff;
+    /*background: inline-image('qd_transparent.png') no-repeat;*/
+    /*background-position: 200% 70%;*/
+    /*background-size: cover;*/
+    /*height: 400px;*/
+
+    &:before {
+    	content: 'Xspress';
+        font-weight: bold;
+    	top: 4px;
+    	left: 5px;
+    	position: relative;
+    	color: lighten($header-color,20%);
+    	/*text-shadow: 1px 1px 1px darken($header-color,20%);*/
+    }
+}
+
+
+
+// Header
+// ---------------------------------------------------------
+footer { 
+	/*text-align: right;*/
+    color: $footer-color;  
+    background: linear-gradient(top, $footer-background,lighten($footer-background, 20%));
+
+    a {
+        text-decoration: none;
+    }
+}

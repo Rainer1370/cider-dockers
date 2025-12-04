@@ -1,0 +1,11 @@
+# Commits that git blame should ignore--usually for ignoring formatting changes
+# Source: https://www.stefanjudis.com/today-i-learned/how-to-exclude-commits-from-git-blame/
+
+# Break comments into multi-lines in files where the lines were too long for flake8
+63800a09da1a426be26940f80c1b25e1f8854731
+
+# Runs the formatters on the entire codebase
+2ecef176a062a6b228c7b8efb3ae52455e762e01
+
+# Converted CRLF files to LF files for Linux
+f209623709bbe7d837d6684e30b84a45ee846915

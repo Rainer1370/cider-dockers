@@ -1,0 +1,26 @@
+ARG SIGRAY_BASE_TAG
+
+FROM sigray/base:$SIGRAY_BASE_TAG as variation
+
+# Create the sigray user
+ARG SIGRAY_GID
+RUN addgroup --gid $SIGRAY_GID sigray
+RUN adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+WORKDIR /opt/epics/extensions/src
+WORKDIR ../configure/os
+RUN sed -i 's:X11_LIB=/usr/lib64:X11_LIB=/usr/lib/x86_64-linux-gnu:g' CONFIG_SITE.linux-x86_64.linux-x86_64 && \
+    sed -i 's:X11_INC=/usr/include:X11_INC=/usr/include/X11:g' CONFIG_SITE.linux-x86_64.linux-x86_64 && \
+    sed -i 's:MOTIF_LIB=/usr/lib64:MOTIF_LIB=/usr/lib/x86_64-linux-gnu:g' CONFIG_SITE.linux-x86_64.linux-x86_64 && \
+    sed -i 's:MOTIF_INC=/usr/include:MOTIF_INC=/usr/include/X11:g' CONFIG_SITE.linux-x86_64.linux-x86_64
+WORKDIR ../../src/medm/medm
+RUN sed -i 's:USR_LIBS_Linux = Xm Xt Xp Xmu X11 Xext:#USR_LIBS_LINUX = Xm Xt Xp Xmu X11 Xext:g' Makefile && \
+    sed -i 's:#USR_LIBS_Linux = Xm Xt Xmu X11 Xext:USR_LIBS_LINUX = Xm Xt Xmu X11 Xext:g' Makefile
+WORKDIR /opt/epics/extensions
+RUN make clean && make #for some reason, using the j flag prevents compiling successfully
+
+# Copy adl and pydm files in
+WORKDIR /opt/epics
+COPY --chown=sigray:sigray . .
+
+USER sigray

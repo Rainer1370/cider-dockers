@@ -1,0 +1,43 @@
+services:
+  andor-common:
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+
+    # Build arguments
+    build:
+      context: $CIDER_REPO/components/andor/common
+      dockerfile: $CIDER_REPO/components/andor/Dockerfile.Andor
+      target: andor-variation
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        breakpt: 1
+        IOC_REPO: ADAndor
+        
+
+    # Run arguments
+    privileged: true
+    network_mode: "host"
+    ports:
+      - $ANDOR_PORT:$ANDOR_PORT
+      - $ANDOR_PORT:$ANDOR_PORT/udp
+      - $ANDOR_TL_PORT:$ANDOR_TL_PORT
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    volumes:
+      - /data1:/data1
+      - $IOC_DATA/andor/autosave:/opt/epics/synApps/support/areaDetector-master/ADAndor/iocs/andorIOC/iocBoot/iocAndor/autosave
+      - $IOC_DATA/andor/iocInfo:/opt/epics/synApps/support/areaDetector-master/ADAndor/iocs/andorIOC/iocBoot/iocAndor/iocInfo
+      # Runtime settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/andor/Andor_XRM_Attributes.xml:/opt/epics/Andor_XRM_Attributes.xml
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/andor/Andor_XRM_Structure.xml:/opt/epics/Andor_XRM_Structure.xml
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/andor/camera_properties.db:/opt/epics/synApps/support/areaDetector-master/ADAndor/andorApp/Db/camera_properties.db
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD andor $ANDOR_TL_PORT ../../bin/linux-x86_64/andorCCDApp st.cmd; /bin/bash"
+      ]
+    depends_on:
+      - andor-base

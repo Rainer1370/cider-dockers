@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MachineConfigurationEditor</class>
+ <widget class="QWidget" name="MachineConfigurationEditor">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>666</width>
+    <height>474</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QFormLayout" name="formLayout">
+   <item row="0" column="0">
+    <widget class="ComponentListManagerView" name="machine_selector" native="true"/>
+   </item>
+   <item row="0" column="1">
+    <widget class="ConfigEditorView" name="config_editor" native="true"/>
+   </item>
+   <item row="1" column="0" colspan="2">
+    <widget class="QProgressBar" name="progress_bar">
+     <property name="value">
+      <number>0</number>
+     </property>
+     <property name="format">
+      <string/>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ConfigEditorView</class>
+   <extends>QWidget</extends>
+   <header>cider.view.config_editor.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ComponentListManagerView</class>
+   <extends>QWidget</extends>
+   <header>cider.view.component_list_manager.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

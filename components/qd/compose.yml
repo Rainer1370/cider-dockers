@@ -1,0 +1,17 @@
+services:
+  # Creates the base image for the andor variations and should never be running
+  qd-old:
+    container_name: qd-old
+    image: sigray/qd:$TAG
+    extends:
+      file: $CIDER_REPO/components/qd/common-services.yml
+      service: qd-common
+    build:
+      context: $CIDER_REPO/components/qd/common
+      dockerfile: $CIDER_REPO/components/qd/Dockerfile
+      target: qd-base
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+        EPICS_CA_SERVER_PORT: $QD_PORT

@@ -1,0 +1,1869 @@
+
+file {
+	name="/opt/epics/dockers/cider-dockers/components/medm/ax-1530/all_adl/plc-sds.adl"
+	version=030117
+}
+display {
+	object {
+		x=1758
+		y=789
+		width=500
+		height=365
+	}
+	clr=14
+	bclr=4
+	cmap=""
+	gridSpacing=5
+	gridOn=1
+	snapToGrid=1
+}
+"color map" {
+	ncolors=65
+	colors {
+		ffffff,
+		ececec,
+		dadada,
+		c8c8c8,
+		bbbbbb,
+		aeaeae,
+		9e9e9e,
+		919191,
+		858585,
+		787878,
+		696969,
+		5a5a5a,
+		464646,
+		2d2d2d,
+		000000,
+		00d800,
+		1ebb00,
+		339900,
+		2d7f00,
+		216c00,
+		fd0000,
+		de1309,
+		be190b,
+		a01207,
+		820400,
+		5893ff,
+		597ee1,
+		4b6ec7,
+		3a5eab,
+		27548d,
+		fbf34a,
+		f9da3c,
+		eeb62b,
+		e19015,
+		cd6100,
+		ffb0ff,
+		d67fe2,
+		ae4ebc,
+		8b1a96,
+		610a75,
+		a4aaff,
+		8793e2,
+		6a73c1,
+		4d52a4,
+		343386,
+		c7bb6d,
+		b79d5c,
+		a47e3c,
+		7d5627,
+		58340f,
+		99ffff,
+		73dfff,
+		4ea5f9,
+		2a63e4,
+		0a00b8,
+		ebf1b5,
+		d4db9d,
+		bbc187,
+		a6a462,
+		8b8239,
+		73ff6b,
+		52da3b,
+		3cb420,
+		289315,
+		1a7309,
+	}
+}
+text {
+	object {
+		x=135
+		y=4
+		width=199
+		height=25
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="$(P) Safety Door Switches"
+	align="horiz. centered"
+}
+rectangle {
+	object {
+		x=120
+		y=0
+		width=230
+		height=30
+	}
+	"basic attribute" {
+		clr=14
+		fill="outline"
+		width=2
+	}
+}
+composite {
+	object {
+		x=10
+		y=470
+		width=880
+		height=89
+	}
+	"composite name"=""
+	"composite file"="meer_overview.adl; MR=$(MR3), CHANNEL1=SourceZ, CHANNEL2=Source Y"
+}
+rectangle {
+	object {
+		x=30
+		y=52
+		width=60
+		height=300
+	}
+	"basic attribute" {
+		clr=2
+	}
+}
+text {
+	object {
+		x=40
+		y=72
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS1"
+	align="horiz. centered"
+}
+rectangle {
+	object {
+		x=125
+		y=72
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS1:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=72
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS1:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=72
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS1:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=72
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS1:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=72
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS1:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=72
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS1:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=72
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS1:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=72
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS1:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=72
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS1:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=72
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS1:Fault_Status"
+	}
+}
+text {
+	object {
+		x=105
+		y=52
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Closed NC1"
+}
+text {
+	object {
+		x=175
+		y=52
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Closed NC2"
+}
+text {
+	object {
+		x=255
+		y=52
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="IN Sts."
+}
+text {
+	object {
+		x=320
+		y=52
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="OUT Sts."
+}
+text {
+	object {
+		x=385
+		y=52
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="FAULT Sts."
+}
+rectangle {
+	object {
+		x=125
+		y=97
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS2:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=97
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS2:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=97
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS2:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=97
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS2:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=97
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS2:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=97
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS2:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=97
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS2:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=97
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS2:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=95
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS2:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=95
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS2:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=122
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS3:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=122
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS3:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=122
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS3:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=122
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS3:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=122
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS3:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=122
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS3:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=122
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS3:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=122
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS3:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=122
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS3:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=122
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS3:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=147
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS4:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=147
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS4:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=147
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS4:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=147
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS4:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=147
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS4:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=147
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS4:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=147
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS4:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=147
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS4:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=147
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS4:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=147
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS4:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=172
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS5:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=172
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS6:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=172
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS5:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=172
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS5:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=172
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS6:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=172
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS6:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=172
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS5:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=172
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS6:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=172
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS5:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=172
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS6:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=197
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS6:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=197
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS6:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=197
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS6:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=197
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS6:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=197
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS6:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=197
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS6:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=197
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS6:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=197
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS6:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=197
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS6:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=197
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS6:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=222
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS7:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=222
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS7:Closed1_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=222
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS7:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=222
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS7:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=190
+		y=222
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS7:Closed2_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=222
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS7:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=222
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS7:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=222
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS7:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=222
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS7:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=222
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS7:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=247
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS8:Closed_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=247
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS8:Closed_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=247
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS8:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=247
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS8:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=247
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS8:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=247
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS8:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=247
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS8:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=247
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS8:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=272
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS9:Closed_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=272
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS9:Closed_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=272
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS9:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=272
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS9:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=272
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS9:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=272
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS9:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=272
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS9:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=272
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS9:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=297
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS10:Closed_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=297
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS10:Closed_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=297
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS10:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=297
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS10:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=297
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS10:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=297
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS10:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=297
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS10:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=297
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS10:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=322
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS11:Closed_Status"
+	}
+}
+rectangle {
+	object {
+		x=125
+		y=322
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS11:Closed_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=322
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS11:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=260
+		y=322
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS11:In_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=322
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS11:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=330
+		y=322
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS11:Out_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=320
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS11:Fault_Status"
+	}
+}
+rectangle {
+	object {
+		x=400
+		y=320
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS11:Fault_Status"
+	}
+}
+text {
+	object {
+		x=40
+		y=97
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS2"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=40
+		y=122
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS3"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=40
+		y=147
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS4"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=40
+		y=172
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS5"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=40
+		y=197
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS6"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=40
+		y=222
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS7"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=40
+		y=247
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS8"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=40
+		y=272
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS9"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=40
+		y=297
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS10"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=40
+		y=322
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SDS11"
+	align="horiz. centered"
+}

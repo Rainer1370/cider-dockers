@@ -1,0 +1,41 @@
+services:
+  # abstract service of common configurations that should never be run
+  manta-common:
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+    
+    # Build arguments
+    build:
+      context: $CIDER_REPO/components/manta/common
+      dockerfile: $CIDER_REPO/components/manta/Dockerfile.Manta_IOC
+      target: manta-variation
+      network: host
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        breakup: 1
+
+    # Run arguments
+    privileged: true
+    network_mode: "host"
+    ports:
+      - $MANTA_ALIGN_PORT:$MANTA_ALIGN_PORT
+      - $MANTA_ALIGN_PORT:$MANTA_ALIGN_PORT/udp
+      - $MANTA_ALIGN_TL_PORT:$MANTA_ALIGN_TL_PORT
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    volumes:
+      - /data:/data1
+      - $IOC_DATA/manta/autosave:/opt/epics/synApps/support/areaDetector-master/ADVimba/iocs/vimbaIOC/iocBoot/iocVimba/autosave
+      - $IOC_DATA/manta/iocInfo:/opt/epics/synApps/support/areaDetector-master/ADVimba/iocs/vimbaIOC/iocBoot/iocVimba/iocInfo
+
+    # Adds a delay to give manta time to fully release its resources--otherwise it won't show up as available until it's restarted twice
+    command:
+      [
+        "bash",
+        "-c",
+        "sleep 2s && $PROCSERV_CMD manta $MANTA_ALIGN_TL_PORT ../../bin/linux-x86_64/vimbaApp st.cmd; /bin/bash"
+      ]
+    depends_on:
+      - manta-base

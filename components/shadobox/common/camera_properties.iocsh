@@ -1,0 +1,1 @@
+dbLoadRecords("$(ADTELEDYNE)/teledyneApp/Db/camera_properties.db", "P=$(P),R=cam1:,SRC_SAM_MTR=$(SRC_SAM_MTR),SAM_DET_MTR=$(SAM_DET_MTR), ANDOR_X=$(ANDOR_X)")

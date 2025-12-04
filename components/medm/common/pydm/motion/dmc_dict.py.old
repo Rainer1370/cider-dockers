@@ -1,0 +1,103 @@
+class DMC_TABLE():
+  DEV = 'SGSRC03R'
+
+  main_dict = {'.DESC' : '', '.HLS' : '', '.HOMR' : '', '.LLS' : '', '.RBV' : '',
+               '.STOP' : '', '.TWF' : '', '.TWR'  : '', '.VAL' : '', }
+
+  extr_dict = {':ACCL': '', ':BACC': '', ':BDST': '', ':BVEL': '', ':DHLM': '',
+               ':DIR' : '', ':DLLM': '', ':DVAL': '', ':EGU' : '', ':ERES': '',
+               ':FRAC': '', ':HLM' : '', ':LLM' : '', ':MRES': '', ':OFF' : '',
+               ':RDBD': '', ':RTRY': '', ':VAL' : '', ':VBAS': '', ':VELO' : '',    
+               ':VMAX': '', }
+
+
+  dmc_comm = {\
+    ':COMMERR_STATUS' : '', ':START_STATUS' : '', ':ERROR_MON' : '',\
+    ':Galil0Bi0_STATUS.DESC' : '',    ':Galil0Bi0_STATUS.RVAL' : '',\
+    ':Galil0Bi1_STATUS.DESC' : '',    ':Galil0Bi1_STATUS.RVAL' : '',\
+    ':Galil0Bi2_STATUS.DESC' : '',    ':Galil0Bi2_STATUS.RVAL' : '',\
+    ':Galil0Bi3_STATUS.DESC' : '',    ':Galil0Bi3_STATUS.RVAL' : '',\
+    ':Galil0Bi4_STATUS.DESC' : '',    ':Galil0Bi4_STATUS.RVAL' : '',\
+    ':Galil0Bi5_STATUS.DESC' : '',    ':Galil0Bi5_STATUS.RVAL' : '',\
+    ':Galil0Bi6_STATUS.DESC' : '',    ':Galil0Bi6_STATUS.RVAL' : '',\
+    ':Galil0Bi7_STATUS.DESC' : '',    ':Galil0Bi7_STATUS.RVAL' : '',\
+    ':Galil1Bi0_STATUS.DESC' : '',    ':Galil1Bi0_STATUS.RVAL' : '',\
+    ':Galil1Bi1_STATUS.DESC' : '',    ':Galil1Bi1_STATUS.RVAL' : '',\
+    ':Galil1Bi2_STATUS.DESC' : '',    ':Galil1Bi2_STATUS.RVAL' : '',\
+    ':Galil1Bi3_STATUS.DESC' : '',    ':Galil1Bi3_STATUS.RVAL' : '',\
+    ':Galil1Bi4_STATUS.DESC' : '',    ':Galil1Bi4_STATUS.RVAL' : '',\
+    ':Galil1Bi5_STATUS.DESC' : '',    ':Galil1Bi5_STATUS.RVAL' : '',\
+    ':Galil1Bi6_STATUS.DESC' : '',    ':Galil1Bi6_STATUS.RVAL' : '',\
+    ':Galil1Bi7_STATUS.DESC' : '',    ':Galil1Bi7_STATUS.RVAL' : '',\
+    ':Galil2Bi0_STATUS.DESC' : '',    ':Galil2Bi1_STATUS.DESC' : '',\
+    ':Galil2Bi2_STATUS.DESC' : '',    ':Galil2Bi3_STATUS.DESC' : '',\
+    ':Galil2Bi4_STATUS.DESC' : '',    ':Galil2Bi5_STATUS.DESC' : '',\
+    ':Galil2Bi6_STATUS.DESC' : '',    ':Galil2Bi7_STATUS.DESC' : '',\
+    ':Galil0Bo0_CMD.DESC' :'',':Galil0Bo0_CMD' :'',':Galil0Bo0_STATUS.RVAL' :'',\
+    ':Galil0Bo1_CMD.DESC' :'',':Galil0Bo1_CMD' :'',':Galil0Bo1_STATUS.RVAL' :'',\
+    ':Galil0Bo2_CMD.DESC' :'',':Galil0Bo2_CMD' :'',':Galil0Bo2_STATUS.RVAL' :'',\
+    ':Galil0Bo3_CMD.DESC' :'',':Galil0Bo3_CMD' :'',':Galil0Bo3_STATUS.RVAL' :'',\
+    ':Galil0Bo4_CMD.DESC' :'',':Galil0Bo4_CMD' :'',':Galil0Bo4_STATUS.RVAL' :'',\
+    ':Galil0Bo5_CMD.DESC' :'',':Galil0Bo5_CMD' :'',':Galil0Bo5_STATUS.RVAL' :'',\
+    ':Galil0Bo6_CMD.DESC' :'',':Galil0Bo6_CMD' :'',':Galil0Bo6_STATUS.RVAL' :'',\
+    ':Galil0Bo7_CMD.DESC' :'',':Galil0Bo7_CMD' :'',':Galil0Bo7_STATUS.RVAL' :'',\
+    ':Galil0Bo8_CMD.DESC' :'',':Galil0Bo8_CMD' :'',':Galil0Bo8_STATUS.RVAL' :'',\
+    ':Galil0Bo9_CMD.DESC' :'',':Galil0Bo9_CMD' :'',':Galil0Bo9_STATUS.RVAL' :'',\
+    ':Galil0Bo10_CMD.DESC':'',':Galil0Bo10_CMD':'',':Galil0Bo10_STATUS.RVAL':'',\
+    ':Galil0Bo11_CMD.DESC':'',':Galil0Bo11_CMD':'',':Galil0Bo11_STATUS.RVAL':'',\
+    ':Galil0Bo12_CMD.DESC':'',':Galil0Bo12_CMD':'',':Galil0Bo12_STATUS.RVAL':'',\
+    ':Galil0Bo13_CMD.DESC':'',':Galil0Bo13_CMD':'',':Galil0Bo13_STATUS.RVAL':'',\
+    ':Galil0Bo14_CMD.DESC':'',':Galil0Bo14_CMD':'',':Galil0Bo14_STATUS.RVAL':'',\
+    ':Galil0Bo15_CMD.DESC':'',':Galil0Bo15_CMD':'',':Galil0Bo15_STATUS.RVAL':'',\
+    }
+
+  dev_dict = {f'{DEV}:DMC01': dmc_comm.copy(),
+              f'{DEV}:DMC01:A':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC01:B':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC01:C':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC01:D':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC01:E':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC01:F':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC01:G':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC01:H':{**main_dict.copy(), **extr_dict.copy()},
+
+
+              f'{DEV}:DMC02': dmc_comm.copy(),
+              f'{DEV}:DMC02:A':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC02:B':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC02:C':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC02:D':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC02:E':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC02:F':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC02:G':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC02:H':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC03': dmc_comm.copy(),
+              f'{DEV}:DMC03:A':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC03:B':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC03:C':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC03:D':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC03:E':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC03:F':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC03:G':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC03:H':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC04': dmc_comm.copy(),
+              f'{DEV}:DMC04:A':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC04:B':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC04:C':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC04:D':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC04:E':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC04:F':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC04:G':{**main_dict.copy(), **extr_dict.copy()},
+              f'{DEV}:DMC04:H':{**main_dict.copy(), **extr_dict.copy()},
+             }
+
+# HOWTO ACCESS PVs
+#In [28]: dev_dict['SGSRC03R:DMC01'][':COMMERR_STATUS']                          
+#Out[28]: ''
+#In [29]: dev_dict['SGSRC03R:DMC01:A'][':VELO']                                  
+#Out[29]: ''
+FIX to be like this below!!
+#In [29]: dev_dict['SGSRC03R:DMC01][':A'][':VELO']                                  
+#Out[29]: ''
+
+

@@ -1,0 +1,25 @@
+#!/bin/bash
+MINARGS=1
+
+if [ $# -ne $MINARGS ] ; then
+   echo -e ""
+   echo -e "Usage:   `basename "$0"` <prefix:DMC[board_number]>"
+   echo -e "Example: `basename "$0"` SGSRC01:DMC01"
+   echo -e ""
+   exit 0 
+fi
+
+BOARD=$1
+EPICS_SYNAPPS=/opt/epics/synApps/support
+DEV=$BOARD
+IOC=$BOARD
+motorpath=${EPICS_SYNAPPS}/motor-R7-1
+sscanpath=${EPICS_SYNAPPS}/sscan-R2-11-3
+galilpath=${EPICS_SYNAPPS}/galil-3-6
+#From module top, add offset path to medm screens
+motorpath=$motorpath/motorApp/op/adl
+sscanpath=$sscanpath/sscanApp/op/adl
+galilpath=$galilpath/GalilSup/op/adl
+
+EPICS_DISPLAY_PATH=$motorpath:$galilpath:$sscanpath:/opt/epics/screens/medm:/opt/epics/all_adl
+medm -x -macro "R=Galil,DMC=${DEV}:,IOC=${IOC}:,M1=A,M2=B,M3=C,M4=D,M5=E,M6=F,M7=G,M8=H,M9=I,M10=J,M11=K,M12=L,M13=M,M14=N,M15=O,M16=P" galil_dmc_ctrl.adl &

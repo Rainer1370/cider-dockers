@@ -1,0 +1,262 @@
+LabJackT7_1:PollSleepMS 50
+LabJackT7_1:AiAllSettlingUS 0
+LabJackT7_1:AiAllResolution 0
+LabJackT7_1:AiSamplingRate 100
+LabJackT7_1:Bi0.DESC Ch 0 Dig In
+LabJackT7_1:Bo0.DESC Ch 0 Dig Out
+LabJackT7_1:Bd0.VAL 0
+LabJackT7_1:Bi1.DESC Ch 1 Dig In
+LabJackT7_1:Bo1.DESC Ch 1 Dig Out
+LabJackT7_1:Bd1.VAL 0
+LabJackT7_1:Bi2.DESC Ch 2 Dig In
+LabJackT7_1:Bo2.DESC Ch 2 Dig Out
+LabJackT7_1:Bd2.VAL 0
+LabJackT7_1:Bi3.DESC Ch 3 Dig In
+LabJackT7_1:Bo3.DESC Ch 3 Dig Out
+LabJackT7_1:Bd3.VAL 0
+LabJackT7_1:Bi4.DESC Ch 4 Dig In
+LabJackT7_1:Bo4.DESC Ch 4 Dig Out
+LabJackT7_1:Bd4.VAL 0
+LabJackT7_1:Bi5.DESC Ch 5 Dig In
+LabJackT7_1:Bo5.DESC Ch 5 Dig Out
+LabJackT7_1:Bd5.VAL 0
+LabJackT7_1:Bi6.DESC Ch 6 Dig In
+LabJackT7_1:Bo6.DESC Ch 6 Dig Out
+LabJackT7_1:Bd6.VAL 0
+LabJackT7_1:Bi7.DESC Ch 7 Dig In
+LabJackT7_1:Bo7.DESC Ch 7 Dig Out
+LabJackT7_1:Bd7.VAL 0
+LabJackT7_1:Bi8.DESC Ch 8 Dig In
+LabJackT7_1:Bo8.DESC Ch 8 Dig Out
+LabJackT7_1:Bd8.VAL 0
+LabJackT7_1:Bi9.DESC Ch 9 Dig In
+LabJackT7_1:Bo9.DESC Ch 9 Dig Out
+LabJackT7_1:Bd9.VAL 0
+LabJackT7_1:Bi10.DESC Ch 10 Dig In
+LabJackT7_1:Bo10.DESC Ch 10 Dig Out
+LabJackT7_1:Bd10.VAL 0
+LabJackT7_1:Bi11.DESC Ch 11 Dig In
+LabJackT7_1:Bo11.DESC Ch 11 Dig Out
+LabJackT7_1:Bd11.VAL 0
+LabJackT7_1:Bi12.DESC Ch 12 Dig In
+LabJackT7_1:Bo12.DESC Ch 12 Dig Out
+LabJackT7_1:Bd12.VAL 0
+LabJackT7_1:Bi13.DESC Ch 13 Dig In
+LabJackT7_1:Bo13.DESC Ch 13 Dig Out
+LabJackT7_1:Bd13.VAL 0
+LabJackT7_1:Bi14.DESC Ch 14 Dig In
+LabJackT7_1:Bo14.DESC Ch 14 Dig Out
+LabJackT7_1:Bd14.VAL 0
+LabJackT7_1:Bi15.DESC Ch 15 Dig In
+LabJackT7_1:Bo15.DESC Ch 15 Dig Out
+LabJackT7_1:Bd15.VAL 0
+LabJackT7_1:Bi16.DESC Ch 16 Dig In
+LabJackT7_1:Bo16.DESC Ch 16 Dig Out
+LabJackT7_1:Bd16.VAL 0
+LabJackT7_1:Bi17.DESC Ch 17 Dig In
+LabJackT7_1:Bo17.DESC Ch 17 Dig Out
+LabJackT7_1:Bd17.VAL 0
+LabJackT7_1:Bi18.DESC Ch 18 Dig In
+LabJackT7_1:Bo18.DESC Ch 18 Dig Out
+LabJackT7_1:Bd18.VAL 0
+LabJackT7_1:Bi19.DESC Ch 19 Dig In
+LabJackT7_1:Bo19.DESC Ch 19 Dig Out
+LabJackT7_1:Bd19.VAL 0
+LabJackT7_1:Bi20.DESC Ch 20 Dig In
+LabJackT7_1:Bo20.DESC Ch 20 Dig Out
+LabJackT7_1:Bd20.VAL 0
+LabJackT7_1:Bi21.DESC Ch 21 Dig In
+LabJackT7_1:Bo21.DESC Ch 21 Dig Out
+LabJackT7_1:Bd21.VAL 0
+LabJackT7_1:Bi22.DESC Ch 22 Dig In
+LabJackT7_1:Bo22.DESC Ch 22 Dig Out
+LabJackT7_1:Bd22.VAL 0
+LabJackT7_1:Ai0.PREC 4
+LabJackT7_1:Ai0.SCAN 7
+LabJackT7_1:Ai0.DESC Ch 0 Ana In
+LabJackT7_1:AiLOPR0 0
+LabJackT7_1:AiHOPR0 5
+LabJackT7_1:AiEnable0 1
+LabJackT7_1:AiMode0 0
+LabJackT7_1:AiRange0 0
+LabJackT7_1:AiResolution0 0
+LabJackT7_1:AiTempUnits0 0
+LabJackT7_1:Ai1.PREC 4
+LabJackT7_1:Ai1.SCAN 9
+LabJackT7_1:Ai1.DESC Ch 1 Ana In
+LabJackT7_1:AiLOPR1 0
+LabJackT7_1:AiHOPR1 0
+LabJackT7_1:AiEnable1 0
+LabJackT7_1:AiMode1 0
+LabJackT7_1:AiRange1 0
+LabJackT7_1:AiResolution1 0
+LabJackT7_1:AiTempUnits1 0
+LabJackT7_1:Ai2.PREC 4
+LabJackT7_1:Ai2.SCAN 9
+LabJackT7_1:Ai2.DESC Ch 2 Ana In
+LabJackT7_1:AiLOPR2 0
+LabJackT7_1:AiHOPR2 0
+LabJackT7_1:AiEnable2 0
+LabJackT7_1:AiMode2 0
+LabJackT7_1:AiRange2 0
+LabJackT7_1:AiResolution2 0
+LabJackT7_1:AiTempUnits2 0
+LabJackT7_1:Ai3.PREC 4
+LabJackT7_1:Ai3.SCAN 9
+LabJackT7_1:Ai3.DESC Ch 3 Ana In
+LabJackT7_1:AiLOPR3 0
+LabJackT7_1:AiHOPR3 0
+LabJackT7_1:AiEnable3 0
+LabJackT7_1:AiMode3 0
+LabJackT7_1:AiRange3 0
+LabJackT7_1:AiResolution3 0
+LabJackT7_1:AiTempUnits3 0
+LabJackT7_1:Ai4.PREC 4
+LabJackT7_1:Ai4.SCAN 9
+LabJackT7_1:Ai4.DESC Ch 4 Ana In
+LabJackT7_1:AiLOPR4 0
+LabJackT7_1:AiHOPR4 0
+LabJackT7_1:AiEnable4 0
+LabJackT7_1:AiMode4 0
+LabJackT7_1:AiRange4 0
+LabJackT7_1:AiResolution4 0
+LabJackT7_1:AiTempUnits4 0
+LabJackT7_1:Ai5.PREC 4
+LabJackT7_1:Ai5.SCAN 9
+LabJackT7_1:Ai5.DESC Ch 5 Ana In
+LabJackT7_1:AiLOPR5 0
+LabJackT7_1:AiHOPR5 0
+LabJackT7_1:AiEnable5 0
+LabJackT7_1:AiMode5 0
+LabJackT7_1:AiRange5 0
+LabJackT7_1:AiResolution5 0
+LabJackT7_1:AiTempUnits5 0
+LabJackT7_1:Ai6.PREC 4
+LabJackT7_1:Ai6.SCAN 9
+LabJackT7_1:Ai6.DESC Ch 6 Ana In
+LabJackT7_1:AiLOPR6 0
+LabJackT7_1:AiHOPR6 0
+LabJackT7_1:AiEnable6 0
+LabJackT7_1:AiMode6 0
+LabJackT7_1:AiRange6 0
+LabJackT7_1:AiResolution6 0
+LabJackT7_1:AiTempUnits6 0
+LabJackT7_1:Ai7.PREC 4
+LabJackT7_1:Ai7.SCAN 9
+LabJackT7_1:Ai7.DESC Ch 7 Ana In
+LabJackT7_1:AiLOPR7 0
+LabJackT7_1:AiHOPR7 0
+LabJackT7_1:AiEnable7 0
+LabJackT7_1:AiMode7 0
+LabJackT7_1:AiRange7 0
+LabJackT7_1:AiResolution7 0
+LabJackT7_1:AiTempUnits7 0
+LabJackT7_1:Ai8.PREC 4
+LabJackT7_1:Ai8.SCAN 9
+LabJackT7_1:Ai8.DESC Ch 8 Ana In
+LabJackT7_1:AiLOPR8 0
+LabJackT7_1:AiHOPR8 0
+LabJackT7_1:AiEnable8 0
+LabJackT7_1:AiMode8 0
+LabJackT7_1:AiRange8 0
+LabJackT7_1:AiResolution8 0
+LabJackT7_1:AiTempUnits8 0
+LabJackT7_1:Ai9.PREC 4
+LabJackT7_1:Ai9.SCAN 9
+LabJackT7_1:Ai9.DESC Ch 9 Ana In
+LabJackT7_1:AiLOPR9 0
+LabJackT7_1:AiHOPR9 0
+LabJackT7_1:AiEnable9 0
+LabJackT7_1:AiMode9 0
+LabJackT7_1:AiRange9 0
+LabJackT7_1:AiResolution9 0
+LabJackT7_1:AiTempUnits9 0
+LabJackT7_1:Ai10.PREC 4
+LabJackT7_1:Ai10.SCAN 9
+LabJackT7_1:Ai10.DESC Ch 10 Ana In
+LabJackT7_1:AiLOPR10 0
+LabJackT7_1:AiHOPR10 0
+LabJackT7_1:AiEnable10 0
+LabJackT7_1:AiMode10 0
+LabJackT7_1:AiRange10 0
+LabJackT7_1:AiResolution10 0
+LabJackT7_1:AiTempUnits10 0
+LabJackT7_1:Ai11.PREC 4
+LabJackT7_1:Ai11.SCAN 9
+LabJackT7_1:Ai11.DESC Ch 11 Ana In
+LabJackT7_1:AiLOPR11 0
+LabJackT7_1:AiHOPR11 0
+LabJackT7_1:AiEnable11 0
+LabJackT7_1:AiMode11 0
+LabJackT7_1:AiRange11 0
+LabJackT7_1:AiResolution11 0
+LabJackT7_1:AiTempUnits11 0
+LabJackT7_1:Ai12.PREC 4
+LabJackT7_1:Ai12.SCAN 9
+LabJackT7_1:Ai12.DESC Ch 12 Ana In
+LabJackT7_1:AiLOPR12 0
+LabJackT7_1:AiHOPR12 0
+LabJackT7_1:AiEnable12 0
+LabJackT7_1:AiMode12 0
+LabJackT7_1:AiRange12 0
+LabJackT7_1:AiResolution12 0
+LabJackT7_1:AiTempUnits12 0
+LabJackT7_1:Ai13.PREC 4
+LabJackT7_1:Ai13.SCAN 9
+LabJackT7_1:Ai13.DESC Ch 13 Ana In
+LabJackT7_1:AiLOPR13 0
+LabJackT7_1:AiHOPR13 0
+LabJackT7_1:AiEnable13 0
+LabJackT7_1:AiMode13 0
+LabJackT7_1:AiRange13 0
+LabJackT7_1:AiResolution13 0
+LabJackT7_1:AiTempUnits13 0
+LabJackT7_1:AiDiff0 0
+LabJackT7_1:AiDiff2 0
+LabJackT7_1:AiDiff4 0
+LabJackT7_1:AiDiff6 0
+LabJackT7_1:AiDiff8 0
+LabJackT7_1:AiDiff10 0
+LabJackT7_1:AiDiff12 0
+LabJackT7_1:Ai0.LOPR 0
+LabJackT7_1:Ai0.HOPR 5
+LabJackT7_1:Ai0.EGUF 0
+LabJackT7_1:Ai0.EGUL 0
+LabJackT7_1:Ai0.PREC 4
+LabJackT7_1:Ai0.DESC Ch 0 Ana In
+LabJackT7_1:Ao0TweakVal 0
+LabJackT7_1:Ai1.LOPR 0
+LabJackT7_1:Ai1.HOPR 0
+LabJackT7_1:Ai1.EGUF 0
+LabJackT7_1:Ai1.EGUL 0
+LabJackT7_1:Ai1.PREC 4
+LabJackT7_1:Ai1.DESC Ch 1 Ana In
+LabJackT7_1:Ao1TweakVal 0
+LabJackT7_1:WaveDigNumPoints 1
+LabJackT7_1:WaveDigFirstChan 0
+LabJackT7_1:WaveDigNumChans 0
+LabJackT7_1:WaveDigDwell 0.001
+LabJackT7_1:WaveDigExtTrigger 0
+LabJackT7_1:WaveDigExtClock 0
+LabJackT7_1:WaveDigAutoRestart 0
+LabJackT7_1:WaveDigSettlingTime 0
+LabJackT7_1:WaveDigResolution 0
+LabJackT7_1:WaveDigReadWF.SCAN 6
+LabJackT7_1:WaveGenUserNumPoints 1
+LabJackT7_1:WaveGenIntNumPoints 1
+LabJackT7_1:WaveGenUserFrequency 1000
+LabJackT7_1:WaveGenIntFrequency 1000
+LabJackT7_1:WaveGenExtTrigger 0
+LabJackT7_1:WaveGenExtClock 0
+LabJackT7_1:WaveGenContinuous 0
+LabJackT7_1:WaveGenEnable0 0
+LabJackT7_1:WaveGenType0 0
+LabJackT7_1:WaveGenPulseWidth0 0.001
+LabJackT7_1:WaveGenAmplitude0 1
+LabJackT7_1:WaveGenOffset0 0
+LabJackT7_1:WaveGenEnable1 0
+LabJackT7_1:WaveGenType1 0
+LabJackT7_1:WaveGenPulseWidth1 0.001
+LabJackT7_1:WaveGenAmplitude1 1
+LabJackT7_1:WaveGenOffset1 0
+<END>

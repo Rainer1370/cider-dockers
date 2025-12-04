@@ -1,0 +1,26 @@
+ARG SIGRAY_BASE_TAG
+
+FROM sigray/base:$SIGRAY_BASE_TAG as variation
+
+# Create the sigray user
+ARG SIGRAY_GID
+RUN addgroup --gid $SIGRAY_GID sigray && \
+    adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+# Defining a default port so that non-compose build scripts will still work
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Compile the IOC
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14
+COPY --from=iocs ximea ADTestDetector
+
+WORKDIR ADTestDetector/testDetectorSupport
+RUN make clean && make -j
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTestDetector
+RUN make clean && make -j
+
+# Allow the sigray user to access the IOC's files
+RUN chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-R3-14/ADTestDetector
+USER sigray

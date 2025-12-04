@@ -1,0 +1,1045 @@
+
+file {
+	name="/opt/epics/dockers/cider-dockers/components/medm/common/all_adl/plc/plc.adl"
+	version=030117
+}
+display {
+	object {
+		x=1642
+		y=664
+		width=600
+		height=365
+	}
+	clr=14
+	bclr=4
+	cmap=""
+	gridSpacing=5
+	gridOn=1
+	snapToGrid=1
+}
+"color map" {
+	ncolors=65
+	colors {
+		ffffff,
+		ececec,
+		dadada,
+		c8c8c8,
+		bbbbbb,
+		aeaeae,
+		9e9e9e,
+		919191,
+		858585,
+		787878,
+		696969,
+		5a5a5a,
+		464646,
+		2d2d2d,
+		000000,
+		00d800,
+		1ebb00,
+		339900,
+		2d7f00,
+		216c00,
+		fd0000,
+		de1309,
+		be190b,
+		a01207,
+		820400,
+		5893ff,
+		597ee1,
+		4b6ec7,
+		3a5eab,
+		27548d,
+		fbf34a,
+		f9da3c,
+		eeb62b,
+		e19015,
+		cd6100,
+		ffb0ff,
+		d67fe2,
+		ae4ebc,
+		8b1a96,
+		610a75,
+		a4aaff,
+		8793e2,
+		6a73c1,
+		4d52a4,
+		343386,
+		c7bb6d,
+		b79d5c,
+		a47e3c,
+		7d5627,
+		58340f,
+		99ffff,
+		73dfff,
+		4ea5f9,
+		2a63e4,
+		0a00b8,
+		ebf1b5,
+		d4db9d,
+		bbc187,
+		a6a462,
+		8b8239,
+		73ff6b,
+		52da3b,
+		3cb420,
+		289315,
+		1a7309,
+	}
+}
+text {
+	object {
+		x=250
+		y=7
+		width=199
+		height=25
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="$(P) X-Ray Interlock System"
+	align="horiz. centered"
+}
+rectangle {
+	object {
+		x=235
+		y=3
+		width=230
+		height=30
+	}
+	"basic attribute" {
+		clr=14
+		fill="outline"
+		width=2
+	}
+}
+composite {
+	object {
+		x=10
+		y=470
+		width=880
+		height=89
+	}
+	"composite name"=""
+	"composite file"="meer_overview.adl; MR=$(MR3), CHANNEL1=SourceZ, CHANNEL2=Source Y"
+}
+rectangle {
+	object {
+		x=10
+		y=10
+		width=120
+		height=350
+	}
+	"basic attribute" {
+		clr=2
+	}
+}
+text {
+	object {
+		x=15
+		y=35
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="ACU1"
+	align="horiz. centered"
+}
+rectangle {
+	object {
+		x=70
+		y=20
+		width=45
+		height=44
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)ACU1:Status"
+	}
+}
+rectangle {
+	object {
+		x=70
+		y=20
+		width=45
+		height=44
+	}
+	"basic attribute" {
+		clr=15
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)ACU1:Status"
+	}
+}
+"message button" {
+	object {
+		x=72
+		y=22
+		width=40
+		height=20
+	}
+	control {
+		chan="$(P)ACU1:On_Command"
+		clr=0
+		bclr=9
+	}
+	label="On"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=72
+		y=42
+		width=40
+		height=20
+	}
+	control {
+		chan="$(P)ACU1:Off_Command"
+		clr=0
+		bclr=9
+	}
+	label="Off"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=72
+		y=97
+		width=40
+		height=20
+	}
+	control {
+		chan="$(P)ACU2:Off_Command"
+		clr=0
+		bclr=9
+	}
+	label="Off"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=72
+		y=77
+		width=40
+		height=20
+	}
+	control {
+		chan="$(P)ACU2:On_Command"
+		clr=0
+		bclr=9
+	}
+	label="On"
+	press_msg="1"
+	release_msg="0"
+}
+rectangle {
+	object {
+		x=70
+		y=75
+		width=45
+		height=44
+	}
+	"basic attribute" {
+		clr=15
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)ACU2:Status"
+	}
+}
+rectangle {
+	object {
+		x=70
+		y=75
+		width=45
+		height=44
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)ACU2:Status"
+	}
+}
+"message button" {
+	object {
+		x=72
+		y=152
+		width=40
+		height=20
+	}
+	control {
+		chan="$(P)ACU3:Off_Command"
+		clr=0
+		bclr=9
+	}
+	label="Off"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=72
+		y=132
+		width=40
+		height=20
+	}
+	control {
+		chan="$(P)ACU3:On_Command"
+		clr=0
+		bclr=9
+	}
+	label="On"
+	press_msg="1"
+	release_msg="0"
+}
+rectangle {
+	object {
+		x=70
+		y=130
+		width=45
+		height=44
+	}
+	"basic attribute" {
+		clr=15
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)ACU3:Status"
+	}
+}
+rectangle {
+	object {
+		x=70
+		y=130
+		width=45
+		height=44
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)ACU3:Status"
+	}
+}
+"message button" {
+	object {
+		x=72
+		y=213
+		width=40
+		height=20
+	}
+	control {
+		chan="$(P)VALVE:Close_Command"
+		clr=0
+		bclr=9
+	}
+	label="Close"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=72
+		y=192
+		width=40
+		height=20
+	}
+	control {
+		chan="$(P)VALVE:Open_Command"
+		clr=0
+		bclr=9
+	}
+	label="Open"
+	press_msg="1"
+	release_msg="0"
+}
+rectangle {
+	object {
+		x=70
+		y=190
+		width=45
+		height=44
+	}
+	"basic attribute" {
+		clr=15
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)VALVE:Status"
+	}
+}
+rectangle {
+	object {
+		x=70
+		y=190
+		width=45
+		height=44
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)VALVE:Status"
+	}
+}
+text {
+	object {
+		x=15
+		y=90
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="ACU2"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=15
+		y=142
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="ACU3"
+	align="horiz. centered"
+}
+text {
+	object {
+		x=15
+		y=205
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Valve"
+	align="horiz. centered"
+}
+"message button" {
+	object {
+		x=220
+		y=185
+		width=115
+		height=27
+	}
+	control {
+		chan="$(P)DAGE:XRAY_Enable_Command"
+		clr=0
+		bclr=9
+	}
+	label="X-Ray Enable"
+	press_msg="1"
+	release_msg="0"
+}
+rectangle {
+	object {
+		x=175
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SDS:Out_Sum_Status"
+	}
+}
+rectangle {
+	object {
+		x=175
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SDS:Out_Sum_Status"
+	}
+}
+rectangle {
+	object {
+		x=240
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)PDU:EMO:Out_Sum_Status"
+	}
+}
+rectangle {
+	object {
+		x=310
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)LEAK:Sum_Status"
+	}
+}
+rectangle {
+	object {
+		x=240
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)PDU:EMO:Out_Sum_Status"
+	}
+}
+rectangle {
+	object {
+		x=310
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)LEAK:Sum_Status"
+	}
+}
+rectangle {
+	object {
+		x=380
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)SS1:Status"
+	}
+}
+rectangle {
+	object {
+		x=380
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)SS1:Status"
+	}
+}
+rectangle {
+	object {
+		x=450
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)PDU:Contactor_Status"
+	}
+}
+rectangle {
+	object {
+		x=450
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)PDU:Contactor_Status"
+	}
+}
+rectangle {
+	object {
+		x=535
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)DAGE:XRAY_Ready_Status"
+	}
+}
+rectangle {
+	object {
+		x=535
+		y=135
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)DAGE:XRAY_Ready_Status"
+	}
+}
+text {
+	object {
+		x=165
+		y=115
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Door SW"
+}
+text {
+	object {
+		x=240
+		y=115
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="EMO"
+}
+text {
+	object {
+		x=290
+		y=115
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Leak Sens."
+}
+text {
+	object {
+		x=365
+		y=115
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="X-Ray SW"
+}
+text {
+	object {
+		x=435
+		y=115
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Sw. Power"
+}
+text {
+	object {
+		x=505
+		y=115
+		width=90
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Interlock Ready"
+}
+"related display" {
+	object {
+		x=160
+		y=320
+		width=75
+		height=20
+	}
+	display[0] {
+		label="SDS"
+		name="plc-sds.adl"
+		args="P=$(P)"
+	}
+	clr=0
+	bclr=6
+	label="SDS"
+}
+"related display" {
+	object {
+		x=264
+		y=320
+		width=75
+		height=20
+	}
+	display[0] {
+		label="EMO"
+		name="plc-emo.adl"
+		args="P=$(P)"
+	}
+	clr=0
+	bclr=6
+	label="EMO"
+}
+"related display" {
+	object {
+		x=364
+		y=320
+		width=75
+		height=20
+	}
+	display[0] {
+		label="ACU"
+		name="plc-acu.adl"
+		args="P=$(P)"
+	}
+	clr=0
+	bclr=6
+	label="ACU"
+}
+"related display" {
+	object {
+		x=464
+		y=320
+		width=75
+		height=20
+	}
+	display[0] {
+		label="Misc."
+		name="plc-misc.adl"
+		args="P=$(P)"
+	}
+	clr=0
+	bclr=6
+	label="Misc."
+}
+"message button" {
+	object {
+		x=410
+		y=185
+		width=115
+		height=27
+	}
+	control {
+		chan="$(P)DAGE:XRAY_Interlock_Reset"
+		clr=0
+		bclr=9
+	}
+	label="Reset"
+	press_msg="1"
+	release_msg="0"
+}
+rectangle {
+	object {
+		x=360
+		y=190
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)DAGE:XRAY_ON_Status"
+	}
+}
+rectangle {
+	object {
+		x=360
+		y=190
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)DAGE:XRAY_ON_Status"
+	}
+}
+text {
+	object {
+		x=340
+		y=170
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="X-Ray On"
+}
+rectangle {
+	object {
+		x=155
+		y=105
+		width=340
+		height=55
+	}
+	"basic attribute" {
+		clr=14
+		style="dash"
+		fill="outline"
+	}
+}
+rectangle {
+	object {
+		x=175
+		y=190
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=23
+	}
+	"dynamic attribute" {
+		vis="if zero"
+		chan="$(P)DAGE:XRAY_Interlock_Status"
+	}
+}
+rectangle {
+	object {
+		x=175
+		y=190
+		width=20
+		height=15
+	}
+	"basic attribute" {
+		clr=19
+	}
+	"dynamic attribute" {
+		vis="if not zero"
+		chan="$(P)DAGE:XRAY_Interlock_Status"
+	}
+}
+text {
+	object {
+		x=155
+		y=170
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="X-Ray Enabled"
+}
+"message button" {
+	object {
+		x=72
+		y=273
+		width=40
+		height=20
+	}
+	control {
+		chan="$(P)CAMLIGHT:Off_Command"
+		clr=0
+		bclr=9
+	}
+	label="Off"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=72
+		y=252
+		width=40
+		height=20
+	}
+	control {
+		chan="$(P)CAMLIGHT:On_Command"
+		clr=0
+		bclr=9
+	}
+	label="On"
+	press_msg="1"
+	release_msg="0"
+}
+rectangle {
+	object {
+		x=70
+		y=250
+		width=45
+		height=44
+	}
+	"basic attribute" {
+		clr=15
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)CAMLIGHT:Status"
+	}
+}
+rectangle {
+	object {
+		x=70
+		y=250
+		width=45
+		height=44
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)CAMLIGHT:Status"
+	}
+}
+text {
+	object {
+		x=15
+		y=255
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="System"
+	align="horiz. centered"
+}
+
+text {
+	object {
+		x=15
+		y=270
+		width=50
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="LEDs"
+	align="horiz. centered"
+}
+
+text {
+	object {
+		x=175
+		y=260
+		width=50
+		height=15
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Mode"
+}
+menu {
+	object {
+		x=220
+		y=250
+		width=100
+		height=27
+	}
+	control {
+		chan="$(P)Auto_Maintenance_Command"
+		clr=14
+		bclr=10
+	}
+}
+text {
+	object {
+		x=250
+		y=45
+		width=199
+		height=25
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="CAUTION: X-Rays produced when energized."
+	align="horiz. centered"
+}
+rectangle {
+	object {
+		x=140
+		y=40
+		width=430
+		height=50
+	}
+	"basic attribute" {
+		clr=14
+		fill="outline"
+		width=2
+	}
+}
+text {
+	object {
+		x=250
+		y=70
+		width=199
+		height=25
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Do not insert any part of the body when energized - X-Ray hazard."
+	align="horiz. centered"
+}

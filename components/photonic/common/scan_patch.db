@@ -1,0 +1,15 @@
+record(calcout, "$(P)$(R)Send_Software_Trigger") {
+  field(INPA, "$(P)$(R)NumImagesCounter_RBV CP NMS")
+  field(INPB, "$(P)$(R)NumImages_RBV NPP NMS")
+  field(INPC, "$(P)$(R)Acquire CP NMS")
+  field(INPD, "$(P)$(R)ImageMode CP NMS")
+  field(CALC, "((C==1) && (((D==1) && (A<B)) || ((D==0) && (A<1)) || (D==2) ))?1:0")
+  field(OUT, "$(P)$(R)TriggerSoftware.PROC")
+  field(OOPT,"When Non-zero")
+}
+
+record(calcout, "$(P)$(R)Update_ETimeRaw") {
+  field(INPA, "$(P)$(R)AcquireTime CP NMS")
+  field(CALC, "A*1000000")
+  field(OUT, "$(P)$(R)GC_ExposureTimeRaw PP NMS")
+}

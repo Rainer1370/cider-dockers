@@ -1,0 +1,30 @@
+# scan and SaveData settings
+file standardScans_settings.req P=$(P)
+file saveData_settings.req P=$(P)
+
+# Keithley 2kDMM
+# file "Keithley2kDMM_mf20_settings.req" P=xrm1:dmm:, Dmm=D1:
+
+# filter wheel
+# file "filter_wheel.req" P=$(P)
+
+# SRPS and Gamma (only turn one on)
+# file "srps.req" P=$(P), R=srps:, G=$(P)GPS1:
+# file "srps_updated.req" P=$(P), R=srps:, G=$(P)GPS1:
+# file "gamma_updated.req" P=$(P)GPS1:
+
+# meerstetter
+# file "meer.req" P=$(P)meer0:
+# file "meer.req" P=$(P)meer1:
+# file "meer.req" P=$(P)meer2:
+# file "meer.req" P=$(P)meer3:
+
+# Galil settings
+file "DMCSettings.req" P=DMC01:
+file "DMCSettings.req" P=DMC02:
+# file "DMCSettings.req" P=DMC03:
+# file "DMCSettings.req" P=DMC04:
+
+# PI or SpiiPlus motors
+file "motor_settings.req" P=$(P), M=m1
+# file "motor_settings.req" P=$(P), M=m2

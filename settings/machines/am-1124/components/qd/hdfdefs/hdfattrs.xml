@@ -1,0 +1,59 @@
+<?xml version="1.0" ?>
+<Attributes>
+	
+	<Attribute name="SaveDest" type="EPICS_PV" source="XSPRESS3-EXAMPLE:HDF1:FilePath" dbrtype="DBR_STRING" description="SaveDest"/>
+	<Attribute name="MotorXLineStartRBV" type="EPICS_PV" source="DMC01:B.VAL" dbrtype="DBR_FLOAT" description="MotorXPos"/>
+	<Attribute name="MotorXRBV" type="EPICS_PV" source="DMC01:B.RBV" dbrtype="DBR_FLOAT" description="MotorXPos"/>
+	<Attribute name="MotorYLineStartRBV" type="EPICS_PV" source="DMC01:A.VAL" dbrtype="DBR_FLOAT" description="MotorYPos"/>
+	<Attribute name="MotorYRBV" type="EPICS_PV" source="DMC01:A.RBV" dbrtype="DBR_FLOAT" description="MotorXPos"/>
+	<Attribute name="ScanXWidth" type="EPICS_PV" source="scanseq:userStringSeq3.DO5" dbrtype="DBR_FLOAT" description="Width of the scan along X Axis"/>
+	<Attribute name="oldScanXWidth" type="EPICS_PV" source="xrf1:scan1.P1WD" dbrtype="DBR_FLOAT" description="Width of the scan along X Axis"/>
+	<Attribute name="ScanXStartingPos" type="EPICS_PV" source="DMC01:B.VAL" dbrtype="DBR_FLOAT" description="Point From Which X Motion Starts"/>
+	<Attribute name="ScanXNumPoints" type="EPICS_PV" source="XSPRESS3-EXAMPLE:HDF1:NumCapture" dbrtype="DBR_FLOAT" description="Number of data points along X axis"/>
+	<Attribute name="PulsesPerTrigger" type="EPICS_PV" source="scanseq:userStringSeq1.DO3" dbrtype="DBR_FLOAT" description="Number of step pulse per datapoint"/>
+	<Attribute name="ScanXMotorVelocity" type="EPICS_PV" source="scanseq:userStringSeq1.DO6" dbrtype="DBR_FLOAT" description="X Motor Velocity"/>
+	<Attribute name="ScanYNumberOfPoints" type="EPICS_PV" source="xrf1:scan2.NPTS" dbrtype="DBR_FLOAT" description="Number of data points along Y Axis"/>
+	<Attribute name="ScanYWidth" type="EPICS_PV" source="xrf1:scan2.P1WD" dbrtype="DBR_FLOAT" description="Width of scan along Y axis"/>
+	<Attribute name="RealTime" type="EPICS_PV" source="XSPRESS3-EXAMPLE:C1_SCA0:Value_RBV" dbrtype="DBR_FLOAT" description="Realtime"/>
+	<Attribute name="ResetTicks" type="EPICS_PV" source="XSPRESS3-EXAMPLE:C1_SCA1:Value_RBV" dbrtype="DBR_FLOAT" description="ResetTicks"/>
+	<Attribute name="AllGood" type="EPICS_PV" source="XSPRESS3-EXAMPLE:C1_SCA4:Value_RBV" dbrtype="DBR_FLOAT" description="AllGood"/>
+	<Attribute name="SRPS_Voltage" type="EPICS_PV" source="xrf1:srps:Voltage_RBV.VAL" dbrtype="DBR_FLOAT" description="SRPS_Voltage"/>
+	<Attribute name="SRPS_Current" type="EPICS_PV" source="xrf1:srps:Current_RBV.VAL" dbrtype="DBR_FLOAT" description="SRPS_Current"/>
+	<Attribute name="SRPS_Power" type="EPICS_PV" source="xrf1:srps:Power_RBV.VAL" dbrtype="DBR_FLOAT" description="Power_Current"/>
+	<Attribute name="SRPS_G1" type="EPICS_PV" source="xrf1:srps:G1_RBV.VAL" dbrtype="DBR_FLOAT" description="G1_Current"/>
+	<Attribute name="SRPS_G2" type="EPICS_PV" source="xrf1:srps:G2_RBV.VAL" dbrtype="DBR_FLOAT" description="G2_Current"/>
+	<Attribute name="SRPS_G3" type="EPICS_PV" source="xrf1:srps:G3_RBV.VAL" dbrtype="DBR_FLOAT" description="G3_Current"/>
+	<Attribute name="SRPS_Filament" type="EPICS_PV" source="xrf1:srps:Filament_RBV.VAL" dbrtype="DBR_FLOAT" description="Filament_Current"/>
+	<Attribute name="SRPS_Pressure" type="EPICS_PV" source="xrf1:srps:Pressure_RBV.VAL" dbrtype="DBR_FLOAT" description="Pressure_Current"/>
+	<Attribute name="SRPS_MotorA" type="EPICS_PV" source="xrf1:srps:MotorA_RBV.VAL" dbrtype="DBR_FLOAT" description="MotorA_Current"/>
+	<Attribute name="SRPS_MotorB" type="EPICS_PV" source="xrf1:srps:MotorB_RBV.VAL" dbrtype="DBR_FLOAT" description="MotorB_Current"/>
+	<Attribute name="SRPS_Material" type="EPICS_PV" source="xrf1:srps:Material_RBV.VAL" dbrtype="DBR_FLOAT" description="SRPS_Material"/>
+	<Attribute name="SRPS_Target" type="EPICS_PV" source="xrf1:srps:Target_RBV.VAL" dbrtype="DBR_STRING" description="SRPS_Target"/>
+	<Attribute name="SRPS_State" type="EPICS_PV" source="xrf1:srps:State_RBV.VAL" dbrtype="DBR_FLOAT" description="SRPS_State"/>
+	<Attribute name="Optic_Position" type="EPICS_PV" source="xrf1:currentoptic:position.VAL" dbrtype="DBR_FLOAT" description="Optic_Position"/>
+	<Attribute name="Optic_Description" type="EPICS_PV" source="xrf1:currentoptic:description.VAL" dbrtype="DBR_STRING" description="Optic_Description"/>
+	<Attribute name="Optic_NAupstream" type="EPICS_PV" source="xrf1:currentoptic:NAupstream.VAL" dbrtype="DBR_FLOAT" description="Optic_NAupstream"/>
+	<Attribute name="Optic_NAdownstream" type="EPICS_PV" source="xrf1:currentoptic:NAdownstream.VAL" dbrtype="DBR_FLOAT" description="Optic_NAdownstream"/>
+	<Attribute name="SampleYMotor" type="EPICS_PV" source="DMC01:A.RBV" dbrtype="DBR_FLOAT" description="Sample Y Motor Position"/>
+	<Attribute name="SampleXMotor" type="EPICS_PV" source="DMC01:B.RBV" dbrtype="DBR_FLOAT" description="Sample X Motor Position"/>
+	<Attribute name="CameraRotateMotor" type="EPICS_PV" source="DMC01:C.RBV" dbrtype="DBR_FLOAT" description="Camera Rotation Motor Position"/>
+	<Attribute name="DetectorRotationMotor" type="EPICS_PV" source="DMC01:D.RBV" dbrtype="DBR_FLOAT" description="Detector Rotation Motor Position"/>
+	<Attribute name="SourceXMotor" type="EPICS_PV" source="DMC01:E.RBV" dbrtype="DBR_FLOAT" description="Source X Motor Position"/>
+	<Attribute name="SourceYMotor" type="EPICS_PV" source="DMC01:F.RBV" dbrtype="DBR_FLOAT" description="Source Y Motor Position"/>
+	<Attribute name="SourceZMotor" type="EPICS_PV" source="DMC01:G.RBV" dbrtype="DBR_FLOAT" description="Source X Motor Position"/>
+	<Attribute name="OpticsYMotor" type="EPICS_PV" source="DMC01:H.RBV" dbrtype="DBR_FLOAT" description="Optic Y Motor Position"/>
+	<Attribute name="AnodeXMotor" type="EPICS_PV" source="DMC02:A.RBV" dbrtype="DBR_FLOAT" description="Anode X Motor Position"/>
+	<Attribute name="AnodeZMotor" type="EPICS_PV" source="DMC02:B.RBV" dbrtype="DBR_FLOAT" description="AnodeZ Motor Position"/>
+	<Attribute name="CameraShuttleMotor" type="EPICS_PV" source="DMC02:C.RBV" dbrtype="DBR_FLOAT" description="Camera Shuttle Motor Position"/>
+	<Attribute name="SDDD" type="EPICS_PV" source="DMC02:D.RBV" dbrtype="DBR_FLOAT" description="SDD D Position"/>
+	<Attribute name="MainRotationMotor" type="EPICS_PV" source="DMC01:C.RBV" dbrtype="DBR_FLOAT" description="Main Rotation Motor Position"/>
+	<Attribute name="SampleZMotor" type="EPICS_PV" source="DMC02:F.RBV" dbrtype="DBR_FLOAT" description="Sample Z Motor Position"/>
+	<Attribute name="OpticsXMotor" type="EPICS_PV" source="DMC02:G.RBV" dbrtype="DBR_FLOAT" description="Optic X Motor Position"/>
+	<Attribute name="OpticsZMotor" type="EPICS_PV" source="DMC02:H.RBV" dbrtype="DBR_FLOAT" description="Fitler Bar Motor Position"/>
+	<Attribute name="InclineYMotor" type="EPICS_PV" source="xrf1:PM1.RBV" dbrtype="DBR_FLOAT" description="Optic Z Motor Position"/>
+	<Attribute name="Filter_Position" type="EPICS_PV" source="xrf1:currentfilter:posiiton.VAL" dbrtype="DBR_FLOAT" description="Filter Position"/>
+	<Attribute name="Filter_Description" type="EPICS_PV" source="xrf1:currentfilter:description.VAL" dbrtype="DBR_STRING" description="FilterDescription"/>
+	<Attribute name="Filter_Element" type="EPICS_PV" source="xrf1:currentfilter:NAupstream.VAL" dbrtype="DBR_FLOAT" description="Filter_Element"/>
+	<Attribute name="Filter_Thickness" type="EPICS_PV" source="xrf1:currentfilter:NAdownstream.VAL" dbrtype="DBR_FLOAT" description="Filter_Thickness"/>
+	<Attribute name="Photo_Diode" type="EPICS_PV" source="xrf1:userAve1.VAL" dbrtype="DBR_FLOAT" description="Photo_Diode"/>	
+</Attributes>

@@ -1,0 +1,18 @@
+
+  Running IOC: ioc-src-motion
+
+Reading autosave files from: /opt/epics/iocData/ioc-src-motion/autosave/*.sav
+Save DMC01 autosave settings into database
+{'SGSRC03R:DMC01:A.DVAL=1', 'SGSRC03R:DMC01:D.DVAL=54.366', 'SGSRC03R:DMC01:DEFER_MODE_CMD.VAL=1', 'SGSRC03R:DMC01:LIMITTYPE_CMD.VAL=1', 'SGSRC03R:DMC01:HOMETYPE_CMD.VAL=5'}
+--------------------------------------------------------------------------------
+['SGSRC03R:DMC01:D.DVAL=54.365', 'SGSRC03R:DMC01:HOMETYPE_CMD.VAL=0']
+--------------------------------------------------------------------------------
+-------------------------------------------------------------------------------- dif1
+['SGSRC03R:DMC01:A.DVAL=1' 'SGSRC03R:DMC01:D.DVAL=54.366'
+ 'SGSRC03R:DMC01:DEFER_MODE_CMD.VAL=1' 'SGSRC03R:DMC01:HOMETYPE_CMD.VAL=5'
+ 'SGSRC03R:DMC01:LIMITTYPE_CMD.VAL=1']
+--------------------------------------------------------------------------------
+-------------------------------------------------------------------------------- dif2
+['SGSRC03R:DMC01:D.DVAL=54.365' 'SGSRC03R:DMC01:HOMETYPE_CMD.VAL=0']
+--------------------------------------------------------------------------------
+['SGSRC03R:DMC01:A.DVAL=1', 'SGSRC03R:DMC01:D.DVAL=54.366', 'SGSRC03R:DMC01:DEFER_MODE_CMD.VAL=1', 'SGSRC03R:DMC01:HOMETYPE_CMD.VAL=5', 'SGSRC03R:DMC01:LIMITTYPE_CMD.VAL=1', 'SGSRC03R:DMC01:D.DVAL=54.365', 'SGSRC03R:DMC01:HOMETYPE_CMD.VAL=0']

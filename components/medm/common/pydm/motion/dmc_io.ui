@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DMC_IO</class>
+ <widget class="QWidget" name="DMC_IO">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>392</width>
+    <height>423</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>DMC I/O</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <widget class="QCheckBox" name="cB_shout">
+     <property name="text">
+      <string>Show Outputs</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <spacer name="horizontalSpacer">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>44</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item row="1" column="0" colspan="2">
+    <widget class="PyDMEmbeddedDisplay" name="PyDMEbb_inp">
+     <property name="toolTip">
+      <string/>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Sunken</enum>
+     </property>
+     <property name="macros" stdset="0">
+      <string>DEV=$DEV</string>
+     </property>
+     <property name="filename" stdset="0">
+      <string>dmc_inp-1_8.ui</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="2">
+    <widget class="PyDMEmbeddedDisplay" name="PyDMEbb_out">
+     <property name="toolTip">
+      <string/>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Sunken</enum>
+     </property>
+     <property name="macros" stdset="0">
+      <string>DEV=$DEV</string>
+     </property>
+     <property name="filename" stdset="0">
+      <string>dmc_out-1_8.ui</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0" colspan="2">
+    <widget class="PyDMEmbeddedDisplay" name="PyDMEbb_inp_2">
+     <property name="toolTip">
+      <string/>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Sunken</enum>
+     </property>
+     <property name="macros" stdset="0">
+      <string>DEV=$DEV</string>
+     </property>
+     <property name="filename" stdset="0">
+      <string>dmc_inp-9_16.ui</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="2">
+    <widget class="PyDMEmbeddedDisplay" name="PyDMEbb_out_2">
+     <property name="toolTip">
+      <string/>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Sunken</enum>
+     </property>
+     <property name="macros" stdset="0">
+      <string>DEV=$DEV</string>
+     </property>
+     <property name="filename" stdset="0">
+      <string>dmc_out-9_16.ui</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>PyDMEmbeddedDisplay</class>
+   <extends>QFrame</extends>
+   <header>pydm.widgets.embedded_display</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,105 @@
+FROM ubuntu:22.04 AS epics
+
+# Set EPICS environment variables
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PATH=${PATH}:/opt/epics/base/bin/linux-x86_64:/opt/epics/synApps/support/utils:/opt/epics/extensions/bin/linux-x86_64
+
+# Defining a default port so that non-compose build scripts will still work
+ARG EPICS_CA_SERVER_PORT=8112
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Run some updates, install EPICS dependencies, make an epics directory
+RUN apt-get update && apt-get install -y \
+    autoconf \
+    build-essential \
+    cmake \
+    git \
+    libnet1-dev \
+    libpcap0.8-dev \
+    libreadline-dev \
+    libtool \
+    libxext-dev \
+    libusb-dev \
+    libusb-1.0-0-dev \
+    libx11-dev \
+    pkg-config \
+    re2c \
+    screen \
+    tzdata \
+    vim \
+    tree \
+    telnet \
+    wget \
+    gcc-9 g++-9 && \
+    mkdir -p /opt/epics
+
+# ---------------------
+# Install procServ
+# [root]
+# ---------------------
+WORKDIR /opt
+RUN wget https://github.com/ralphlange/procServ/releases/download/v2.8.0/procServ-2.8.0.tar.gz && \
+    tar xvf procServ-2.8.0.tar.gz
+WORKDIR /opt/procServ-2.8.0
+RUN sh configure --enable-access-from-anywhere && \
+    make && make install && \
+    cd ..; rm -rf procServ-2.8.0*
+
+# ---------------------
+# Create sigray user and some EPICS directories
+# [root]
+# ---------------------
+RUN groupadd -g 1000 sigray && \
+    groupadd -g 2000 epics && \
+    useradd sigray -u 1000 -g 1000 -m -s /bin/bash && \
+    echo "sigray:$1$L4xK6HpV$7CfFWAFuZ.g1ChpOa/xQI1" | chpasswd -e && \
+    usermod -a -G users,dialout,tty,epics sigray && \
+    mkdir -p /data && \
+    chown -R sigray:sigray /data && \
+    alias vi=vim
+
+# ---------------------
+# Compile EPICS base-3.15.9
+# [root]
+# ---------------------
+WORKDIR /opt/epics
+RUN wget https://epics.anl.gov/download/base/base-3.15.9.tar.gz && \
+    tar xvzf base-3.15.9.tar.gz && \
+    ln -sf base-3.15.9 base
+WORKDIR /opt/epics/base
+COPY --chown=sigray:sigray RULES.copy /opt/epics/base/configure
+RUN make clean && make -j
+WORKDIR /opt/epics
+
+# ---------------------
+# Clone and compile synApps from sigray Bitbucket
+# [root]
+# ---------------------
+ARG BITBUCKET_APP_PASSWORD
+RUN git clone https://sigraydeployment:$BITBUCKET_APP_PASSWORD@bitbucket.org/sigray/synapps-3.15.9 synApps && \
+    mkdir /opt/epics/synApps/iocs
+WORKDIR /opt/epics/synApps/support
+RUN update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 10 && \
+    update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 10
+#RUN update-alternatives --set gcc /usr/bin/gcc-9 
+RUN make clean && make -j
+
+# ---------------------
+# Clone and compile meer IOC from sigray Bitbucket
+# [root]
+# ---------------------
+WORKDIR /opt/epics/synApps/iocs/
+#COPY --chown=sigray:sigray meer-tcp meer-tcp
+ARG breakpt
+RUN git clone https://sigraydeployment:$BITBUCKET_APP_PASSWORD@bitbucket.org/sigray/meer-tcp meer-tcp
+WORKDIR /opt/epics/synApps/iocs/meer-tcp
+RUN make clean && make
+RUN chown -R sigray:sigray /opt/epics/synApps/iocs
+WORKDIR /opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-mx-meer-tcp
+
+# ---------------------
+# Change user to sigray
+# ---------------------
+USER sigray
+

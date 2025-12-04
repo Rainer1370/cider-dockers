@@ -1,0 +1,5 @@
+REPO_ROOT=$(cd "$(git rev-parse --show-toplevel)" >/dev/null 2>&1 && pwd)
+source $REPO_ROOT/settings/Docker_env.list
+
+# Pipelines does not allow us to modify things outside of the build folder
+IOC_DATA="$REPO_ROOT/test/output/iocData"

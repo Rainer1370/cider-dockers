@@ -1,0 +1,21 @@
+
+  Running IOC: ioc-src-motion
+
+Reading autosave files from: /opt/epics/iocData/ioc-src-motion/autosave/*.sav
+Save DMC01 autosave settings into database
+['SGSRC03R:DMC01:D.DVAL=54.366', 'SGSRC03R:DMC01:DEFER_MODE_CMD.VAL=1', 'SGSRC03R:DMC01:A.DVAL=1', 'SGSRC03R:DMC01:LIMITTYPE_CMD.VAL=1', 'SGSRC03R:DMC01:HOMETYPE_CMD.VAL=5']
+
+
+
+UPDATE autosave SET ('SGSRC03R:DMC01:D.DVAL=54.366', 'SGSRC03R:DMC01:HOMETYPE_CMD.VAL=5', 'SGSRC03R:DMC01:A.DVAL=1', 'SGSRC03R:DMC01:LIMITTYPE_CMD.VAL=1', 'SGSRC03R:DMC01:DEFER_MODE_CMD.VAL=1') WHERE id = 1
+
+sqlite> UPDATE autosave SET 'SGSRC03R:DMC01:D.DVAL' = '54.366', 'SGSRC03R:DMC01:HOMETYPE_CMD.VAL' = '5' WHERE id = 1;
+Error: no such table: autosave
+
+sqlite> UPDATE SGSRC03R:DMC01 SET 'autosave = updated_string' = '5' WHERE id = ?;
+
+where am I?
+
+1/ need to fix table name in update.
+2/ need to processo autosave string to set into column with the updated values.
+

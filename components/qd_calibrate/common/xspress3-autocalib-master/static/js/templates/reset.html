@@ -1,0 +1,42 @@
+<a href="#" class="button refresh r"><i class="fa fa-refresh"></i> Refresh</a> 
+<a href="#" class="button zoom r active"><i class="fa fa-search"></i> Zoom</a> 
+Card: <select name="card"></select> 
+Channel: <select name="channel"></select>
+
+<figure></figure>
+
+<figcaption>
+	Resets: <span class="resetcount">-</span> <a href="#" class="prevreset button"><i class="fa fa-minus"></i></a> <a href="#" class="nextreset button"><i class="fa fa-plus"></i></a> 
+	Raw Length: <span class="raw_length"></span> Vetoed Length: <span class="veto_length"></span> | 
+	<span class="cursor"></span> 
+	<span class="r"><label>Apply to all channels:</label> <input type="checkbox" name="all" /></span>
+</figcaption>
+
+<div class="form clearfix">
+	<div class="left">
+		<h2>Reset Detection (Ch: <span class="rdc"></span> of <span class="rda"></span>)</h2>
+		<ul>
+			<li><label>Start Grad:</label> <input class="reset-detector" type="text" name="diff-thres-value" />
+			<input type="radio" class="reset-detector" name="click" value="diff-thres-value" checked="checked" /></li>
+			<li><label>End Grad:</label> <input class="reset-detector" type="text" name="diff-value" />
+			<input type="radio" class="reset-detector" name="click" value="diff-value" /></li>
+			<li>
+				<label>Hold Off:</label> <input class="reset-detector" type="text" name="hold-off-value" />
+				<input class="reset-detector" type="radio" name="measure" value="hold-off-value" /> ticks 
+			</li>
+			<li><label>Data Delay:</label> 
+				<input class="reset-detector" type="text" name="data-delay-value" />
+				<input class="reset-detector" type="radio" name="measure" value="data-delay-value" />
+			</li>
+		</ul>
+	</div>
+
+	<div class="right">
+		<h2>Reset Correct (Ch: <span class="rcc"></span> of <span class="rca"></span>)</h2>
+		<ul>
+			<li><label>Stretch:</label> <input class="reset-correct" type="text" name="stretch" />
+			<input type="radio" name="measure" class="reset-correct" value="stretch" checked="checked" /> ticks</li>
+			<li><label>Extend until:</label> <input class="reset-correct" type="text" name="extend-value" /> codes</li>
+		</ul>
+	</div>
+</div>

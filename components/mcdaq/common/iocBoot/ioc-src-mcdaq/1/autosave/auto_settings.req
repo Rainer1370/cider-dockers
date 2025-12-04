@@ -1,0 +1,3 @@
+file "E1608_settings.req", P=$(P)1:
+E1608:1:Ao1.VAL
+E1608:1:Ao2.VAL

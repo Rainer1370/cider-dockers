@@ -1,0 +1,26 @@
+ARG SIGRAY_BASE_TAG
+
+
+FROM sigray/base:$SIGRAY_BASE_TAG
+
+# Create the sigray user
+ARG SIGRAY_GID=1000
+RUN addgroup --gid $SIGRAY_GID sigray
+RUN adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+# Clone and compile IOCs
+RUN mkdir -p /opt/epics/synApps/iocs/ 
+ARG BITBUCKET_APP_PASSWORD
+
+# Install IOC: pxm1_gen2
+# WORKDIR /opt/epics/synApps/iocs/ 
+# # RUN git clone https://sigraydeployment:$BITBUCKET_APP_PASSWORD@bitbucket.org/sigray/$pxm1_gen2.git pxm1
+# COPY --chown=sigray:sigray pxm1_gen2 pxm1
+# WORKDIR pxm1
+# RUN make clean && make
+
+# Allow user sigray to see all IOCs
+RUN chown -R sigray:sigray /opt/epics/synApps/iocs
+RUN chown -R sigray:sigray /opt/epics/synApps/support
+
+USER sigray

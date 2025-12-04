@@ -1,0 +1,87 @@
+ARG SIGRAY_BASE_TAG
+
+FROM sigray/iocs:$SIGRAY_BASE_TAG AS variation
+
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+USER root
+
+#### 
+#Install tomoscan module
+ARG beakpoint=ABCDE
+WORKDIR /opt/epics/synApps/support
+RUN git clone https://kmatusik:VkyDnW2CVZV2YkHetSyg@bitbucket.org/sigray/tomoscan.git
+WORKDIR tomoscan
+
+COPY --from=common tomoScan.substitutions iocBoot/iocTomoScan_prisma
+COPY --from=common st.cmd.tomoscan iocBoot/iocTomoScan_prisma/st.cmd
+COPY --from=common start_tomoscan_prisma.py iocBoot/iocTomoScan_prisma
+# RUN sed -i 's:EPICS_BASE=/opt/epics/base-3.15.6:EPICS_BASE=/opt/epics/base:' configure/RELEASE && \
+RUN sed -i 's:autosave-R5-10-2:autosave-R5-11:' configure/RELEASE && \
+    sed -i 's:asyn-R4-41:asyn-R4-44-2:' configure/RELEASE && \
+    sed -i 's:busy-R1-7-3:busy-R1-7-4:' configure/RELEASE && \
+    make clean && make -j
+RUN mkdir -p /opt/epics/synApps/support/tomoscan/iocBoot/iocTomoScan_prisma/autosave
+
+# Add the script for starting all the IOCs to clean up our command
+COPY --from=common start_iocs.sh /opt/epics
+COPY --from=common meer_usb.iocsh /opt/epics
+### TODO: Move this section into a base build stage
+
+# # Only copy this file if it exists
+COPY postprocess_flat_and_dark.py* tomoscan/
+RUN python3 setup.py install
+
+# Replace motorPIGCS2 with a different branch
+# NOTE: I don't think this branch exists anymore in https://github.com/epics-motor/motorPIGCS2
+ARG USE_MOTORPIGCS2
+RUN if [ $USE_MOTORPIGCS2 = true ]; then \
+    cd /opt/epics/synApps/support/motor-master/modules && \
+    rm -rf motorPIGCS2 && \
+    git clone --branch E-754 https://kmatusik:VkyDnW2CVZV2YkHetSyg@bitbucket.org/kmatusik/motorpigcs2.git motorPIGCS2 && \
+    cd ../ && \
+    make clean && make -j; \
+    fi
+
+# Install IOC: pxm1_gen2
+RUN mkdir -p /opt/epics/synApps/iocs
+WORKDIR /opt/epics/synApps/iocs/ 
+# ARG BITBUCKET_APP_PASSWORD
+# RUN git clone https://sigraydeployment:$BITBUCKET_APP_PASSWORD@bitbucket.org/sigray/$pxm1_gen2.git pxm1
+COPY --from=iocs --chown=sigray:sigray pxm1_gen2 pxm1
+WORKDIR pxm1
+RUN make clean && make -j
+
+WORKDIR /opt/epics/synApps/iocs/pxm1
+
+# Add new srps.txt file for dual source switching if it exists
+COPY srps.txt* /opt/epics
+ARG OVERWRITE_SRPS
+RUN if [ $OVERWRITE_SRPS = true ]; then \
+    mv /opt/epics/srps.txt /opt/epics/synApps/iocs/pxm1/pxm1App/src; \
+    fi
+
+# Replace hard-coded motor PVs in srps with environment variables
+RUN if [ $(ls pxm1App/src/srps.st) != "" ]; then \
+    sed -i -E 's/AnodeX=([^",]+)/AnodeX=$(ANODE_X)/' iocBoot/iocpxm1/srps.cmd && \
+    sed -i -E 's/AnodeZ=([^",]+)/AnodeZ=$(ANODE_Z)/' iocBoot/iocpxm1/srps.cmd && \
+    sed -i -E 's/seq \&srps/seq \&srps, "AnodeXPV=$(ANODE_X), AnodeZPV=$(ANODE_Z)"/' iocBoot/iocpxm1/srps.cmd; \
+    fi
+
+RUN make clean && make -j
+
+# Finally, go to the IOC startup directory
+WORKDIR /opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1
+
+# TODO: Move this into the IOC
+COPY post.cfg* .
+RUN cp /opt/epics/meer_usb.iocsh /opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1
+
+# Make the IOCs be owned by user sigray
+RUN chown -R sigray:sigray /opt/epics/synApps/support/tomoscan && \
+    chown -R sigray:sigray /opt/epics/synApps/iocs
+
+# Log in as sigray
+USER sigray

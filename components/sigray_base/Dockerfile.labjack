@@ -1,0 +1,41 @@
+ARG SIGRAY_BASE_TAG
+
+FROM sigray/base:$SIGRAY_BASE_TAG AS variation
+
+
+ARG SIGRAY_GID
+RUN addgroup --gid $SIGRAY_GID sigray && \
+    adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Install the required labjack LJM library (have to exit 0 because restarting device rules breaks the build)
+COPY labjack_ljm_software_2019_07_16_x86_64 /opt/epics/labjack_ljm_software_2019_07_16_x86_64
+RUN /opt/epics/labjack_ljm_software_2019_07_16_x86_64/labjack_ljm_installer.run; exit 0
+
+# Compile labjack IOC
+WORKDIR /opt/epics/synApps/support/LabJack-master
+RUN make clean && make -j
+
+# Finally, go to the IOC startup directory
+WORKDIR /opt/epics/synApps/support/LabJack-master/iocBoot/iocLabJack_T7
+
+# Hard-code the IP address into st.cmd
+ARG LABJACK_IP
+RUN sed -i "s/gse-labjack1.cars.aps.anl.gov/$LABJACK_IP/" st.cmd
+
+# Add a missing LABJACK definition
+RUN sed -i '/epicsEnvSet PREFIX/s/$/\nepicsEnvSet LABJACK $(TOP)/' st.cmd
+
+# Copy the autosave request files to the IOC's db folder
+RUN cp /opt/epics/synApps/support/LabJack-master/LabJackApp/Db/*.req /opt/epics/synApps/support/LabJack-master/db
+
+# Append the post-startup service file to run after IOC INIT
+COPY post.cfg* .
+RUN echo "< post.cfg" >> st.cmd
+
+# Prevent host file permission issues by making the IOC folder be owned by user sigray and logging in as user sigray
+RUN chown -R sigray:sigray /opt/epics/synApps/support/LabJack-master
+USER sigray

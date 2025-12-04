@@ -1,0 +1,2 @@
+# Material	AnodeX(um)	AnodeZ(um)	MaxVoltage(kV)	MaxPower(W)   G1(-V)   G3(V)
+

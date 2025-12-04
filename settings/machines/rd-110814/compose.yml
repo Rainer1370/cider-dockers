@@ -1,0 +1,60 @@
+services:
+  pxm1-base:
+    container_name: pxm1_base
+    extends:
+      file: ../../../components/pxm1/compose.yml
+      service: pxm1-base
+
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  sigray-iocs:
+    container_name: sigray_iocs
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-iocs
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm
+
+  pxm1:
+    container_name: pxm1
+    extends:
+      file: ../../../components/pxm1/compose.yml
+      service: pxm1-talbot
+
+  qd:
+    container_name: qd
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: qd
+
+  qd-calibrate:
+    container_name: qd_calibrate
+    extends:
+      file: ../../../components/qd_calibrate/compose.yml
+      service: qd-calibrate
+
+  shadobox:
+    container_name: shadobox
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: shadobox
+
+  tucsen:
+    container_name: tucsen
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: tucsen
+
+  andor:
+    container_name: andor
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: andor-gen2

@@ -1,0 +1,2 @@
+# Generating a udev rule -t with serial  on /dev/ttyUSBmeer1
+SUBSYSTEM=="", GROUP="sigray", SYMLINK+=""

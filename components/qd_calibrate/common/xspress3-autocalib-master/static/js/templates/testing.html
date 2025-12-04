@@ -1,0 +1,48 @@
+<h2>
+	<a href="#test">Testing</a>
+</h2>
+
+<section class="config">
+	<div>
+		Serial No: <input type="text" name="serial" class="med" /> <br />
+		Channels: <select name="channels"></select> <br />
+		Current Channel: <select name="channel"></select> 
+	</div>
+
+	<ol class="steps">
+		<li>
+			<div class="pbwrap clearfix"></div>
+			<a href="#" class="button pb"><i class="fa fa-cog"></i></a> Test Playback Functionality <br />
+		</li>
+		<li>
+			<a href="#" class="button loop"><i class="fa fa-cog"></i></a> Enable TTL Loop <br />
+		</li>
+		<li>
+			<a href="#" class="button gt"><i class="fa fa-cog"></i></a> Get Temperatures <br />
+			<a href="#" class="button st"><i class="fa fa-cog"></i></a> Set Shutdown Temp <br />
+			&nbsp; Temp: <input type="text" name="temp" value="65" /> &deg;C
+		</li>
+		<li>
+			<a href="#" class="button sig"><i class="fa fa-cog"></i></a> Measure Signal Input <br />
+			&nbsp; Vpp: <input type="text" name="vpp" /> V
+			&nbsp; Voff: <input type="text" name="voff" /> V
+		</li>
+		<li>
+			<a href="#" class="button noi"><i class="fa fa-cog"></i></a> Measure Noise Performance <br />
+			&nbsp; Open Ended <input type="checkbox" name="open" value="1" />
+		</li>
+	</ol>
+
+	<ol>
+		<li>
+			View Test: <select name="test"></select> <a href="#" class="close button button-notext"><i class="fa fa-close"></i> <span>Close</span></a>
+		</li>
+		<li>
+			<a href="#" class="button dlt"><i class="fa fa-download"></i> Download Test Files</a>
+		</li>
+	</ol>
+</section>
+
+<section class="wrap">
+	<p>No test reports</p>
+</section>

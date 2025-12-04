@@ -1,0 +1,29 @@
+services:
+  sigray-base:
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm
+
+  tucsen:
+    container_name: tucsen
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: tucsen
+
+  pxm1:
+    container_name: pxm1
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: pxm1
+
+  mcdaq:
+    container_name: mcdaq
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: mcdaq

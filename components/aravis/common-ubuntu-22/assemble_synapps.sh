@@ -1,0 +1,611 @@
+#!/usr/bin/perl
+
+require v5.12;
+
+use Cwd;
+use Fcntl;
+use File::Copy;
+use File::Copy "move";
+use File::Path "rmtree";
+use Getopt::Long;
+
+my $releasefile="default";
+
+my %modules = ();
+my %setmodule = ();
+
+my $EPICS_BASE='/opt/epics/base';
+my $SUPPORT='master';
+
+my $HAVE_HIDAPI='NO';
+my $WITH_PVA='NO';
+
+my $SYNAPPS_DIR='synApps';
+
+my $HELP;
+my $CHECK;
+
+
+GetOptions ("config=s" => \$releasefile,
+            "dir=s" => \$SYNAPPS_DIR,
+            "base=s" => \$EPICS_BASE,
+			"set=s" => \%setmodule,
+            "help" => \$HELP,
+			"check" => \$CHECK) or die("error");
+
+if ($HELP)
+{
+	print "assemble_synapps:\n";
+	print "\n";
+	print "\t--config=<config filepath>\n";
+	print "\t--dir=<synapps dir name>\n";
+	print "\t--set <module>=<tag>\n";
+	print "\t--base=<EPICS BASE location>\n";
+	print "\t--help\n";
+	print "\t--check\n";
+	
+	exit;
+}
+
+
+if ($releasefile eq "default")
+{
+	$modules{'ALIVE'} = 'R1-4-1';
+	#$modules{'ALLENBRADLEY'} = '2.3';
+	$modules{'AREA_DETECTOR'} = 'R3-12-1';
+	$modules{'AREA_DETECTOR_SUBMODULES'} = 'ADGenICam ADSpinnaker'; # Space-separated list of extra submodules to check out
+	$modules{'ASYN'} = 'R4-44-2';
+	$modules{'AUTOSAVE'} = 'master';
+	$modules{'BUSY'} = 'R1-7-4';
+	$modules{'CALC'} = 'R3-7-5';
+	#$modules{'CAMAC'} = 'R2-7-5';
+	$modules{'CAPUTRECORDER'} = 'R1-7-5';
+	#$modules{'DAC128V'} = 'master';
+	#$modules{'DELAYGEN'} = 'master';
+	#$modules{'DXP'} = 'master';
+	#$modules{'DXPSITORO'} = 'master';
+	$modules{'DEVIOCSTATS'} = 'master';
+	$modules{'ETHERIP'} = 'ether_ip-3-3';
+	#$modules{'GALIL'} = 'V3-6';
+	$modules{'IP'} = 'R2-22';
+	$modules{'IPAC'} = '2.16';
+	$modules{'IP330'} = 'master';
+	$modules{'IPUNIDIG'} = 'master';
+	$modules{'LOVE'} = 'R3-2-9';
+	$modules{'LUA'} = 'master';
+	#$modules{'MCA'} = 'R7-10';
+	#$modules{'MEASCOMP'} = 'master';
+	$modules{'ULDAQ'} = '1.2.1';
+	$modules{'MODBUS'} = 'master';
+	#$modules{'MOTOR'} = 'R7-3-1';
+	#$modules{'OPCUA'} = 'v0.9.3';
+	#$modules{'UASDK'} = '/path/to/sdk';
+	#$modules{'OPTICS'} = 'R2-14';
+	$modules{'QUADEM'} = 'master';
+	$modules{'SNCSEQ'} = 'R2-2-9';
+	#$modules{'SOFTGLUE'} = 'R2-8-4';
+	#$modules{'SOFTGLUEZYNQ'} = 'master';
+	$modules{'SSCAN'} = 'master';
+	$modules{'SCALER'} = '4.1';
+	$modules{'STD'} = 'R3-6-4';
+	$modules{'STREAM'} = '2.8.24';
+	#$modules{'VAC'} = 'R1-9-2';
+	#$modules{'VME'} = 'R2-9-5';
+	#$modules{'YOKOGAWA_DAS'} = 'R2-0-2';
+	#$modules{'XSPRESS3'} = '3.2.7';
+	# $modules{'XXX'} = 'master';
+}
+elsif (-e $releasefile)
+{
+	open(my $releasehandle, "<", $releasefile);
+	
+	while(my $line = <$releasehandle>)
+	{
+		#Strip newline
+		$line =~ s/\R\z//g;
+		
+		my @parts = split(/=/, $line);
+		
+		$modules{"$parts[0]"} = "$parts[1]"
+	}
+	
+	close($releasehandle);
+}
+
+foreach my $change (keys %setmodule)
+{
+	$modules{$change} = $setmodule{$change};
+}
+
+
+if ($CHECK)
+{
+	print("Module Definitions:\n");
+	foreach my $mod (sort keys %modules)
+	{
+		print("\t$mod = $modules{$mod}\n");
+	}
+	
+	exit;
+}
+
+
+
+#
+# Used because the recursive copy library isn't included
+# in all perl distributions
+sub copy_recur {
+	my @parms = @_;
+	
+	opendir(my $dirhandle, $parms[0]);
+	
+	while (readdir($dirhandle)) {
+		next if($_ =~ /^\.$/);
+		next if($_ =~ /^\.\.$/);
+		
+		move("$parms[0]/$_", "$parms[1]/$_");
+	}
+	
+	closedir $dirhandle;
+}
+
+
+# Pulls a given repo or restores it to a clean state if it already exists
+sub get_repo {
+	my @parms = @_;
+	
+	my $PROJECT=$parms[0];
+	my $MODULE_NAME=$parms[1];
+	my $RELEASE_NAME=$parms[2];
+	my $TAG=$parms[3];
+	my $FILTER_TAG=$parms[3];
+	my $REL = $parms[4];
+	
+	$FILTER_TAG =~ s/\./-/g;
+	
+	my $FOLDER_NAME="$MODULE_NAME-${FILTER_TAG}";
+	
+	if (! -d "${FOLDER_NAME}")
+	{
+		print "\n";
+		print "Grabbing $MODULE_NAME at tag: $TAG\n";
+		print "\n";
+		
+		`git clone -q https://github.com/$PROJECT/${MODULE_NAME}.git ${FOLDER_NAME}`;
+		
+		chdir "$FOLDER_NAME";
+		`git checkout -q $TAG`;
+		chdir "..";
+		
+		say $REL "$RELEASE_NAME=\$(SUPPORT)/$FOLDER_NAME";
+		
+		print "\n";
+	}
+	else
+	{
+		print "\n";
+		print "Restoring $MODULE_NAME to tag: $TAG\n";
+		print "\n";
+		
+		chdir "$FOLDER_NAME";
+		`git stash -q`;
+		`git clean -fdx`;
+		`git checkout -q $TAG`;
+		chdir "..";
+		
+		say $REL "$RELEASE_NAME=\$(SUPPORT)/$FOLDER_NAME";
+		
+		print "\n";
+	}
+}
+
+
+# Append a single line to a file
+# Creates the file if it doesn't exist
+sub add_line {
+	my @params = @_;
+	
+	my $LINE = $params[0];
+	my $FILENAME = $params[1];
+	
+	open (my $temp, ">>", "$FILENAME");
+	say $temp "$LINE";
+	close($temp);
+}
+
+
+
+#################################
+# Module Repository Information #
+#################################
+
+my %module_info = ();
+$module_info{ALIVE}         = {group => "epics-modules",         repo => "alive"};
+$module_info{AREA_DETECTOR} = {group => "areaDetector",          repo => "areaDetector"};
+$module_info{ASYN}          = {group => "epics-modules",         repo => "asyn"};
+$module_info{AUTOSAVE}      = {group => "epics-modules",         repo => "autosave"};
+$module_info{BUSY}          = {group => "epics-modules",         repo => "busy"};
+$module_info{CALC}          = {group => "epics-modules",         repo => "calc"};
+$module_info{CAMAC}         = {group => "epics-modules",         repo => "camac"};
+$module_info{CAPUTRECORDER} = {group => "epics-modules",         repo => "caputRecorder"};
+$module_info{DAC128V}       = {group => "epics-modules",         repo => "dac128V"};
+$module_info{DELAYGEN}      = {group => "epics-modules",         repo => "delaygen"};
+$module_info{DXP}           = {group => "epics-modules",         repo => "dxp"};
+$module_info{DXPSITORO}     = {group => "epics-modules",         repo => "dxpSITORO"};
+$module_info{DEVIOCSTATS}   = {group => "epics-modules",         repo => "iocStats"};
+$module_info{ETHERIP}       = {group => "epics-modules",         repo => "ether_ip"};
+$module_info{GALIL}         = {group => "motorapp",              repo => "Galil-3-0"};
+$module_info{IP}            = {group => "epics-modules",         repo => "ip"};
+$module_info{IPAC}          = {group => "epics-modules",         repo => "ipac"};
+$module_info{IP330}         = {group => "epics-modules",         repo => "ip330"};
+$module_info{IPUNIDIG}      = {group => "epics-modules",         repo => "ipUnidig"};
+$module_info{LOVE}          = {group => "epics-modules",         repo => "love"};
+$module_info{LUA}           = {group => "epics-modules",         repo => "lua"};
+$module_info{MCA}           = {group => "epics-modules",         repo => "mca"};
+$module_info{MEASCOMP}      = {group => "epics-modules",         repo => "measComp"};
+$module_info{MODBUS}        = {group => "epics-modules",         repo => "modbus"};
+$module_info{MOTOR}         = {group => "epics-modules",         repo => "motor"};
+$module_info{OPTICS}        = {group => "epics-modules",         repo => "optics"};
+$module_info{QUADEM}        = {group => "epics-modules",         repo => "quadEM"};
+$module_info{SCALER}        = {group => "epics-modules",         repo => "scaler"};
+$module_info{SNCSEQ}        = {group => "mdavidsaver",           repo => "sequencer-mirror"};
+$module_info{SOFTGLUE}      = {group => "epics-modules",         repo => "softGlue"};
+$module_info{SOFTGLUEZYNQ}  = {group => "epics-modules",         repo => "softGlueZynq"};
+$module_info{SSCAN}         = {group => "epics-modules",         repo => "sscan"};
+$module_info{STD}           = {group => "epics-modules",         repo => "std"};
+$module_info{STREAM}        = {group => "paulscherrerinstitute", repo => "StreamDevice"};
+$module_info{VAC}           = {group => "epics-modules",         repo => "vac"};
+$module_info{VME}           = {group => "epics-modules",         repo => "vme"};
+$module_info{XSPRESS3}      = {group => "epics-modules",         repo => "xspress3"};
+$module_info{YOKOGAWA_DAS}  = {group => "epics-modules",         repo => "Yokogawa_DAS"};
+$module_info{XXX}           = {group => "epics-modules",         repo => "xxx"};
+
+
+
+
+####################
+# SynApps Creation #
+####################
+
+mkdir "${SYNAPPS_DIR}";
+chdir "${SYNAPPS_DIR}";
+
+if (! -d "support")
+{
+	`git clone -q https://github.com/EPICS-synApps/support.git`;
+	chdir "support";
+	`git checkout -q $SUPPORT`;
+	chdir "..";
+}
+
+chdir "support";
+
+my $SUPPORT_DIR = getcwd();
+
+open(my $RELEASE, '>', "configure/RELEASE") or die("can't open RELEASE");
+
+
+say $RELEASE  "SUPPORT=$SUPPORT_DIR";
+say $RELEASE  '-include $(TOP)/configure/SUPPORT.$(EPICS_HOST_ARCH)';
+say $RELEASE  "EPICS_BASE=$EPICS_BASE";
+say $RELEASE  '-include $(TOP)/configure/EPICS_BASE';
+say $RELEASE  '-include $(TOP)/configure/EPICS_BASE.$(EPICS_HOST_ARCH)';
+say $RELEASE  "";
+say $RELEASE  "";
+
+
+# Pull in defined modules
+foreach my $key (sort keys %modules)
+{
+	if (exists($module_info{$key}))
+	{
+		get_repo("$module_info{$key}{group}", "$module_info{$key}{repo}", "$key", "$modules{$key}", $RELEASE);
+	}
+}
+
+##############################
+# Additional Module Handling #
+##############################
+
+if (exists($modules{ALLENBRADLEY}))
+{
+	my $TAG=$modules{ALLENBRADLEY};
+	my $FILTER_TAG=$modules{ALLENBRADLEY};
+	
+	$FILTER_TAG =~ s/\./-/g;
+	
+	rmtree("allenBradley-${FILTER_TAG}");
+	say $RELEASE "ALLENBRADLEY=\$(SUPPORT)/allenBradley-${FILTER_TAG}";
+	
+	`curl -LO https://epics.anl.gov/download/modules/allenBradley-${TAG}.tar.gz`;
+	
+	`tar zxf allenBradley-${TAG}.tar.gz`;
+	move("allenBradley-${TAG}", "allenBradley-${FILTER_TAG}");
+	unlink "allenBradley-${TAG}.tar.gz";
+	
+	chdir "allenBradley-$FILTER_TAG";
+	add_line("-include \$(TOP)/../RELEASE.local", "./configure/RELEASE");
+	add_line("-include \$(TOP)/../RELEASE.\$(EPICS_HOST_ARCH).local", "./configure/RELEASE");
+	add_line("-include \$(TOP)/configure/RELEASE.local", "./configure/RELEASE");
+	chdir "..";
+}
+
+
+if (exists($modules{AREA_DETECTOR}))
+{
+	#get_repo("areaDetector", "areaDetector", "AREA_DETECTOR", "$modules{AREA_DETECTOR}", $RELEASE);
+
+	chdir "areaDetector-$modules{AREA_DETECTOR}/configure";
+	
+	copy("EXAMPLE_CONFIG_SITE.local", "CONFIG_SITE.local");
+	
+
+	if ($WITH_PVA eq "NO")
+	{
+		`perl -pi -e "s/WITH_PVA = YES/WITH_PVA = NO/g" CONFIG_SITE.local`;
+		`perl -pi -e "s/WITH_QSRV = YES/WITH_QSRV = NO/g" CONFIG_SITE.local`;
+	}
+
+	
+	copy("EXAMPLE_CONFIG_SITE.local.WIN32", "CONFIG_SITE.local.WIN32");
+	copy("EXAMPLE_RELEASE_PRODS.local", "RELEASE_PRODS.local");
+	copy("EXAMPLE_RELEASE_LIBS.local", "RELEASE_LIBS.local");
+	copy("EXAMPLE_RELEASE.local", "RELEASE.local");
+	
+	unlink("CONFIG_SITE.local.vxWorks");
+	add_line("WITH_GRAPHICSMAGICK = NO", "CONFIG_SITE.local.vxWorks");
+	add_line("WITH_BLOSC = NO", "CONFIG_SITE.local.vxWorks");
+	add_line("WITH_BITSHUFFLE = NO", "CONFIG_SITE.local.vxWorks");
+	add_line("WITH_JSON = NO", "CONFIG_SITE.local.vxWorks");
+	
+	unlink("CONFIG_SITE.local.linux-x86_64.linux-arm");
+	add_line("WITH_GRAPHICSMAGICK = NO", "CONFIG_SITE.local.linux-x86_64.linux-arm");
+	add_line("WITH_BITSHUFFLE = NO", "CONFIG_SITE.local.linux-x86_64.linux-arm");
+	copy("CONFIG_SITE.local.linux-x86_64.linux-arm", "CONFIG_SITE.local.linux-x86.linux-arm");
+	
+	chdir "..";
+
+	`git submodule init`;
+	
+	my @submods = ("ADCore", "ADSupport", "ADSimDetector");
+	push @submods, split(/ /, $modules{AREA_DETECTOR_SUBMODULES});
+	
+	foreach my $modname (@submods)
+	{
+		my $uppername = uc $modname;
+		
+		say $RELEASE "${uppername}=\$(AREA_DETECTOR)/$modname";
+		`git submodule update ${modname}`;
+		`perl -pi -e "s/#${uppername}/${uppername}/g" configure/RELEASE.local`;
+	}
+	
+	chdir "ADCore/iocBoot";
+	
+	copy("EXAMPLE_commonPlugins.cmd", "commonPlugins.cmd");
+	copy("EXAMPLE_commonPlugin_settings.req", "commonPlugin_settings.req");
+	
+	if ($WITH_PVA eq "YES")
+	{
+		`perl -pi -e "s/#NDPvaConfigure/NDPvaConfigure/g" commonPlugins.cmd`;
+		`perl -pi -e "s/#dbLoadRecords."NDPva/dbLoadRecords."NDPva/g" commonPlugins.cmd`;
+		`perl -pi -e "s/#startPVAServer/startPVAServer/g" commonPlugins.cmd`;
+	}
+
+	
+	chdir "../../..";
+}
+
+if (exists($modules{ASYN}))
+{
+	chdir "asyn-$modules{ASYN}";
+	
+	unlink("configure/RELEASE.local");
+	add_line("EPICS_BASE=", "./configure/RELEASE.local");
+	add_line("SUPPORT=", "./configure/RELEASE.local");
+	add_line("IPAC=", "./configure/RELEASE.local");
+	
+	my $tirpc = "NO";
+	
+	if (-e "/etc/redhat-release")
+	{
+		my $version = `cat /etc/redhat-release`;
+		
+		if (grep(/release 8/, $version))
+		{
+			$tirpc = "YES";
+		}
+	}
+	
+	if (-e "/usr/include/tirpc/rpc/rpc.h")
+	{
+		$tirpc = "YES";
+	}
+	
+	
+	if ($tirpc == "YES")
+	{
+		unlink("./configure/CONFIG_SITE.Common.linux-x86_64");
+		add_line("TIRPC = YES", "./configure/CONFIG_SITE.Common.linux-x86_64");
+
+		copy("./configure/CONFIG_SITE.Common.linux-x86_64", "./configure/CONFIG_SITE.Common.linux-x86_64-debug");
+	}
+	
+	chdir "..";
+}
+
+if (exists($modules{CALC}))
+{
+	if (exists($modules{SNCSEQ}))
+	{
+		chdir "calc-$modules{CALC}";
+		`perl -pi -e "s/#SNCSEQ/SNCSEQ/g" configure/RELEASE`;
+		chdir "..";
+	}
+}
+
+if (exists($modules{DXP}))
+{
+	chdir "dxp-$modules{DXP}";
+	add_line("EPICS_BASE=", "./configure/RELEASE");
+	
+	unlink("configure/CONFIG_SITE.linux-x86.linux-arm");
+	add_line("LINUX_USB_INSTALLED = NO", "./configure/CONFIG_SITE.linux-x86.linux-arm");
+	
+	unlink("configure/CONFIG_SITE.linux-86_64.linux-arm");
+	add_line("LINUX_USB_INSTALLED = NO", "./configure/CONFIG_SITE.linux-x86_64.linux-arm");
+	
+	chdir "..";
+}
+
+if (exists($modules{ETHERIP}))
+{
+	chdir "ether_ip-$modules{ETHERIP}";	
+	add_line("EPICS_BASE=", "./configure/RELEASE");
+	`perl -pi -e "s/USR_CFLAGS += -Wno-unused-value/#USR_CFLAGS += -Wno-unused-value/g" ether_ipApp/src/Makefile`;
+	chdir "..";
+}
+
+if (exists($modules{GALIL}))
+{
+	my $FILTER_TAG=$modules{GALIL};
+	
+	$FILTER_TAG =~ s/V//g;
+	
+	chdir "Galil-3-0-$modules{GALIL}";
+	
+	copy_recur("${FILTER_TAG}/.", "./");
+	rmtree("${FILTER_TAG}");
+	
+	copy("./config/GALILRELEASE", "./configure/RELEASE.local");
+	
+	`perl -pi -e "s/#CROSS_COMPILER_TARGET_ARCHS.*/CROSS_COMPILER_TARGET_ARCHS=/g" configure/CONFIG_SITE`;
+	
+	chdir "..";
+}
+
+if (exists($modules{IPAC}))
+{
+	my $FILTER_TAG=$modules{IPAC};
+	
+	$FILTER_TAG =~ s/\./-/g;
+	
+	chdir "ipac-${FILTER_TAG}";
+	
+	add_line('-include $(TOP)/../RELEASE.local', "./configure/RELEASE");
+	add_line('-include $(TOP)/../RELEASE.$(EPICS_HOST_ARCH).local', "./configure/RELEASE");
+	add_line('-include $(TOP)/configure/RELEASE.local', "./configure/RELEASE");
+	
+	`perl -pi -e "s/#registrar(vipc310Registrar)/registrar(vipc310Registrar)/g" drvIpac/drvIpac.dbd`;
+	`perl -pi -e "s/#registrar(vipc610Registrar)/registrar(vipc610Registrar)/g" drvIpac/drvIpac.dbd`;
+	`perl -pi -e "s/#registrar(vipc616Registrar)/registrar(vipc616Registrar)/g" drvIpac/drvIpac.dbd`;
+	`perl -pi -e "s/#registrar(tvme200Registrar)/registrar(tvme200Registrar)/g" drvIpac/drvIpac.dbd`;
+	`perl -pi -e "s/#registrar(xy9660Registrar)/registrar(xy9660Registrar)/g" drvIpac/drvIpac.dbd`;
+	
+	chdir "..";
+}
+
+if (exists($modules{MEASCOMP}))
+{
+	chdir "measComp-$modules{MEASCOMP}";
+	
+	
+	if ($^O eq "linux")
+	{
+		my $ULDAQ = $modules{ULDAQ};
+		
+		rmtree("libuldaq-${ULDAQ}");
+		`curl -LO https://github.com/mccdaq/uldaq/releases/download/v${ULDAQ}/libuldaq-${ULDAQ}.tar.bz2`;
+		`tar -xvjf libuldaq-${ULDAQ}.tar.bz2`;
+		unlink("libuldaq-${ULDAQ}.tar.bz2");
+	
+		chdir "libuldaq-${ULDAQ}";
+		
+		my $PWD = getcwd();
+		
+		system("./configure --prefix=${PWD}");
+		system("make");
+		`make install || true`;
+		
+		unlink("../configure/CONFIG_SITE.local");
+		add_line("USR_LDFLAGS+=-L${PWD}/lib", "../configure/CONFIG_SITE.local");
+		add_line("USR_CPPFLAGS+=-I${PWD}/include", "../configure/CONFIG_SITE.local");
+		
+		chdir "..";
+	}
+	
+	if ($HAVE_HIDAPI eq "NO")
+	{
+		`perl -pi -e "s/HAVE_HIDAPI=YES/HAVE_HIDAPI=NO/g" ./configure/CONFIG_SITE*`;
+	}
+	
+	chdir "..";
+}
+
+if (exists($modules{MCA}))
+{
+	chdir "mca-$modules{MCA}";
+	add_line("SCALER=", "./configure/RELEASE");
+	
+	unlink("configure/CONFIG_SITE.linux-x86.linux-arm");
+	unlink("configure/CONFIG_SITE.linux-x86_64.linux-arm");
+	add_line("LINUX_LIBUSB-1.0_INSTALLED = NO", "./configure/CONFIG_SITE.linux-x86_64.linux-arm");
+	add_line("LINUX_LIBUSB-1.0_INSTALLED = NO", "./configure/CONFIG_SITE.linux-x86.linux-arm");
+	chdir "..";
+}
+
+if (exists($modules{MOTOR}))
+{
+	chdir "motor-$modules{MOTOR}";
+	`git submodule init`;
+	`git submodule update`;
+	
+	if (exists($modules{LUA}))
+	{
+		`perl -pi -e "s/#!LUA=/LUA=/g" ./configure/RELEASE`;
+	}
+	
+	chdir "..";
+}
+
+if (exists($modules{STREAM}))
+{
+	my $FILTER_TAG=$modules{STREAM};
+	
+	$FILTER_TAG =~ s/\./-/g;
+	
+	chdir "StreamDevice-${FILTER_TAG}";
+	
+	unlink("GNUmakefile");
+	
+	`perl -pi -e "s/PCRE=/#PCRE=/g" ./configure/RELEASE`;
+	
+	if (exists($modules{SNCSEQ}))
+	{
+		add_line("SNCSEQ=", "./configure/RELEASE");
+	}
+	
+	add_line("SSCAN=", "./configure/RELEASE");
+	add_line("STREAM=", "./configure/RELEASE");
+	
+	chdir "..";
+}
+
+# Temporarily use mdavidsaver's mirror repo
+#if (exists($modules{SNCSEQ}))
+#{
+#	my $TAG=$modules{SNCSEQ};
+#	my $FILTER_TAG=$modules{SNCSEQ};
+#	
+#	$FILTER_TAG =~ s/\./-/g;
+#	
+#	rmtree("seq-${FILTER_TAG}");
+#	say $RELEASE "SNCSEQ=\$(SUPPORT)/seq-${FILTER_TAG}";
+#	
+#	`curl -LO https://www-csr.bessy.de/control/SoftDist/sequencer/releases/seq-${TAG}.tar.gz`;
+#	
+#	`tar zxf seq-${TAG}.tar.gz`;
+#	move("seq-${TAG}", "seq-${FILTER_TAG}");
+#	unlink "seq-${TAG}.tar.gz";
+#}
+
+`make release`;

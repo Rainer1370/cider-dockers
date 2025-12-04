@@ -1,0 +1,16 @@
+services:
+  tucsen-old:
+    container_name: tucsen-old
+    image: sigray/tucsen:$TAG
+    extends:
+      file: $CIDER_REPO/components/tucsen/common-services.yml
+      service: tucsen-common
+    build:
+      context: $CIDER_REPO/components/tucsen/common
+      dockerfile: $CIDER_REPO/components/tucsen/Dockerfile.Tucsen
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+        breakpt: 1
+        EPICS_CA_SERVER_PORT: $TUCSEN1_PORT

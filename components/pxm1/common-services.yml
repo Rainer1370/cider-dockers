@@ -1,0 +1,45 @@
+services:
+  # abstract service of common configurations that should never be run
+  pxm1-common:
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+
+    # Build arguments
+    build:
+      dockerfile: $CIDER_REPO/components/pxm1/Dockerfile.pxm1_ioc
+      target: pxm1-variation
+      network: host
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        breakpt: 1
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+
+    # Run arguments
+    privileged: true
+    network_mode: "host"
+    ports:
+      - $PXM1_PORT:$PXM1_PORT
+      - $DAGE_PORT:$DAGE_PORT
+      - $MOXTEK_PORT:$MOXTEK_PORT
+      - $DAGE_PORT:$DAGE_PORT/udp
+      - $MOXTEK_PORT:$MOXTEK_PORT/udp
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    volumes:
+      - /data:/data1
+      - /data1:/data1
+      - /dev:/dev
+      - $IOC_DATA/pxm1/autosave:/opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1/autosave
+      - $IOC_DATA/tomoscan/autosave:/opt/epics/synApps/support/tomoscan/iocBoot/iocTomoScan_prisma/autosave
+      - $IOC_DATA/pxm1/iocInfo:/opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1/iocInfo
+      - $IOC_DATA/tomoscan/iocInfo:/opt/epics/synApps/support/tomoscan/iocBoot/iocTomoScan_prisma/iocInfo
+    command: ["bash", "-c", "/opt/epics/start_iocs.sh"]
+    healthcheck:
+      test: "echo -e '\x1dclose\x0d' | telnet localhost $MOTION_TL_PORT"
+      interval: 5s
+      timeout: 5s
+      retries: 1
+    depends_on:
+      - pxm1-base

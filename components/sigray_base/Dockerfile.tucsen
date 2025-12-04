@@ -1,0 +1,63 @@
+ARG SIGRAY_BASE_TAG
+
+
+FROM sigray/base:$SIGRAY_BASE_TAG as variation
+
+# Create the sigray user
+ARG SIGRAY_GID=1000
+RUN addgroup --gid $SIGRAY_GID sigray
+RUN adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+# Defining a default port so that non-compose build scripts will still work
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Clone Tucsen IOC from BitBucket
+ARG BITBUCKET_APP_PASSWORD
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14
+COPY --from=iocs adtucsen ADTucsen
+
+# Add SDK tarball and install
+RUN mkdir -p /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/tucsenSupport/sdk_2024
+ADD sdk_2024/ubuntu18.04_20240628.tar.gz /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/tucsenSupport/sdk_2024
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/tucsenSupport/sdk_2024/ubuntu18.04_20240628/sdk
+RUN ./install.sh
+# Fix ADTucsen failing to compile because install.sh did not copy this file into /usr/lib
+RUN cp libphxapi-x86_64.so /usr/lib # Fixes failure in ADTucsen
+
+# Compile the demo program TUCamSample for debugging
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/tucsenSupport/sdk_2024/ubuntu18.04_20240628/TUCamSample
+RUN qmake && make -j
+
+# Update support with the new SDK's header files, install them, and recompile the source code
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/tucsenSupport
+RUN cp sdk_2024/ubuntu18.04_20240628/TUCamSample/sdk/inc/* .
+RUN make
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/tucsenApp
+RUN make clean && make CPPFLAGS+="-DTUCAM_TARGETOS_IS_LINUX"
+
+# Compile the IOC
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/iocs
+RUN make clean && make -j
+
+# Go to bin folder and run 'make' to compile Tucsen executable
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/iocs/tucsenIOC
+RUN make
+
+# Go back to IOC folder and copy over common plugins file & comment out anything referring to JPEG plugin
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen/iocs/tucsenIOC/iocBoot/iocTucsen
+RUN cp ../../../../../ADCore/iocBoot/EXAMPLE_commonPlugins.cmd ./commonPlugins_Tucsen.cmd && \
+    sed -i 's/NDFileJPEGConfigure/#NDFileJPEGConfigure/' commonPlugins_Tucsen.cmd && \
+    sed -i 's/dbLoadRecords("NDFileJPEG.template"/#dbLoadRecords("NDFileJPEG.template"/' commonPlugins_Tucsen.cmd && \
+    sed -i 's/file "NDFileJPEG_settings.req"/#file "NDFileJPEG_settings.req"/' commonPlugin_settings.req && \
+    # Uncomment loading of sseq record for acquisition sequence
+    sed -i 's/#dbLoadRecords("$(CALC)/dbLoadRecords("$(CALC)/' commonPlugins_Tucsen.cmd && \
+    sed -i 's/#set_requestfile_path("$(CALC)/set_requestfile_path("$(CALC)/' commonPlugins_Tucsen.cmd && \
+    # Fixes bug where commonPlugins were resetting to auto_settings.sav instead of auto_settings1.sav
+    sed -i 's/auto_settings/${AUTOSAVE_REQUEST_FILE=auto_settings}/' commonPlugins_Tucsen.cmd
+
+# Finally, make a directory where the images will be saved and change its privileges
+RUN chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-R3-14/ADTucsen
+
+USER sigray

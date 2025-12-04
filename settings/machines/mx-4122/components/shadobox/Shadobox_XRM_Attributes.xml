@@ -1,0 +1,217 @@
+<?xml version="1.0" standalone="no" ?>
+<!-- Attributes -->
+<Attributes
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://github.com/areaDetector/ADCore/blob/master/XML_schema/NDAttributes.xsd"
+    >
+<!-- In the order as they appear in Structures file -->
+    <Attribute name="SaveDest"                  type="EPICS_PV"     source="TELE1:cam1:FrameType"          dbrtype="DBR_STRING"    description="Data save destination"/>
+    <Attribute name="theta"                     type="EPICS_PV"     source="pxm1:m1.RBV"                    dbrtype="DBR_DOUBLE"    description="theta"/>
+    <!--Attribute name="grid1_x"                    type="EPICS_PV"     source="DMC02:A.RBV"                   dbrtype="DBR_DOUBLE"    description="grid1_x"/>
+    <Attribute name="grid1_x_units"              type="EPICS_PV"     source="DMC02:A.EGU"                   dbrtype="DBR_STRING"    description="grid1_x_units"/>
+    <Attribute name="Piezo"                     type="EPICS_PV"     source="pxm1:m2.RBV"                    dbrtype="DBR_DOUBLE"    description="Piezo"/>
+    <Attribute name="Piezo_units"                     type="EPICS_PV"     source="pxm1:m2.EGU"                    dbrtype="DBR_DOUBLE"    description="Piezo_units"/>
+    <Attribute name="grid1_y"                    type="EPICS_PV"     source="DMC02:B.RBV"                   dbrtype="DBR_DOUBLE"    description="grid1_y"/>
+    <Attribute name="grid1_y_units"              type="EPICS_PV"     source="DMC02:B.EGU"                   dbrtype="DBR_STRING"    description="grid1_y_units"/-->
+    <Attribute name="grid1_z"                    type="EPICS_PV"     source="DMC02:C.RBV"                   dbrtype="DBR_DOUBLE"    description="grid1_z"/>
+    <Attribute name="grid1_z_units"              type="EPICS_PV"     source="DMC02:C.EGU"                   dbrtype="DBR_STRING"    description="grid1_z_units"/>
+    <!--Attribute name="grid1_x_offset"             type="EPICS_PV"     source="DMC02:A.OFF"                   dbrtype="DBR_DOUBLE"    description="grid1_x_offset"/>
+    <Attribute name="Piezo_offset"                     type="EPICS_PV"     source="pxm1:m2.OFF"                    dbrtype="DBR_DOUBLE"    description="Piezo_offset"/>
+    <Attribute name="grid1_y_offset"             type="EPICS_PV"     source="DMC02:B.OFF"                   dbrtype="DBR_DOUBLE"    description="grid1_y_offset"/-->
+    <Attribute name="grid1_z_offset"             type="EPICS_PV"     source="DMC02:C.OFF"                   dbrtype="DBR_DOUBLE"    description="grid1_z_offset"/>
+    <!--Attribute name="grid2_x"               	 type="EPICS_PV"     source="DMC02:D.RBV"                    dbrtype="DBR_DOUBLE"    description="grid2_x"/>
+    <Attribute name="grid2_x_units"        	 type="EPICS_PV"     source="DMC02:D.EGU"                    dbrtype="DBR_STRING"    description="grid2_x_units"/>
+    <Attribute name="grid2_y_fine"               type="EPICS_PV"     source="DMC02:E.RBV"                    dbrtype="DBR_DOUBLE"    description="grid2_y_fine"/>
+    <Attribute name="grid2_y_fine_units"         type="EPICS_PV"     source="DMC02:E.EGU"                    dbrtype="DBR_STRING"    description="grid2_y_fine_units"/>
+    <Attribute name="grid2_y"               type="EPICS_PV"     source="DMC02:F.RBV"                    dbrtype="DBR_DOUBLE"    description="grid2_y"/>
+    <Attribute name="grid2_y_units"         type="EPICS_PV"     source="DMC02:F.EGU"                    dbrtype="DBR_STRING"    description="grid2_y_units"/>
+    <Attribute name="grid2_z"               type="EPICS_PV"     source="DMC02:G.RBV"                    dbrtype="DBR_DOUBLE"    description="grid2_z"/>
+    <Attribute name="grid2_z_units"         type="EPICS_PV"     source="DMC02:G.EGU"                    dbrtype="DBR_STRING"    description="grid2_z_units"/>
+    <Attribute name="grid2_x_offset"        type="EPICS_PV"     source="DMC02:D.OFF"                    dbrtype="DBR_DOUBLE"    description="grid2_x_offset"/>
+    <Attribute name="grid2_y_fine_offset"        type="EPICS_PV"     source="DMC02:E.OFF"                    dbrtype="DBR_DOUBLE"    description="grid2_y_fine_offset"/>
+    <Attribute name="grid2_y_offset"        type="EPICS_PV"     source="DMC02:F.OFF"                    dbrtype="DBR_DOUBLE"    description="grid2_y_offset"/>
+    <Attribute name="grid2_z_offset"        type="EPICS_PV"     source="DMC02:G.OFF"                    dbrtype="DBR_DOUBLE"    description="grid2_z_offset"/>
+    <Attribute name="grid1_roll"           type="EPICS_PV"     source="DMC04:A.RBV"                    dbrtype="DBR_DOUBLE"    description="grid1_roll"/>
+    <Attribute name="grid1_roll_units"     type="EPICS_PV"     source="DMC04:A.EGU"                    dbrtype="DBR_STRING"    description="grid1_roll_units"/>
+    <Attribute name="grid1_pitch"           type="EPICS_PV"     source="DMC04:B.RBV"                    dbrtype="DBR_DOUBLE"    description="grid1_pitch"/>
+    <Attribute name="grid1_pitch_units"     type="EPICS_PV"     source="DMC04:B.EGU"                    dbrtype="DBR_STRING"    description="grid1_pitch_units"/>
+    <Attribute name="grid1_yaw"             type="EPICS_PV"     source="DMC04:C.RBV"                    dbrtype="DBR_DOUBLE"    description="grid1_yaw"/>
+    <Attribute name="grid1_yaw_units"       type="EPICS_PV"     source="DMC04:C.EGU"                    dbrtype="DBR_STRING"    description="grid1_yaw_units"/>
+    <Attribute name="grid2_roll"           type="EPICS_PV"     source="DMC04:D.RBV"                    dbrtype="DBR_DOUBLE"    description="grid2roll"/>
+    <Attribute name="grid2_roll_units"     type="EPICS_PV"     source="DMC04:D.EGU"                    dbrtype="DBR_STRING"    description="grid2_roll_units"/>
+    <Attribute name="grid2_pitch"           type="EPICS_PV"     source="DMC04:E.RBV"                    dbrtype="DBR_DOUBLE"    description="grid2_pitch"/>
+    <Attribute name="grid2_pitch_units"     type="EPICS_PV"     source="DMC04:E.EGU"                    dbrtype="DBR_STRING"    description="grid2_pitch_units"/>
+    <Attribute name="grid2_yaw"             type="EPICS_PV"     source="DMC04:F.RBV"                    dbrtype="DBR_DOUBLE"    description="grid2_yaw"/>
+    <Attribute name="grid2_yaw_units"       type="EPICS_PV"     source="DMC04:F.EGU"                    dbrtype="DBR_STRING"    description="grid2_yaw_units"/>
+    <Attribute name="grid1_roll_offset"    type="EPICS_PV"     source="DMC04:A.OFF"                    dbrtype="DBR_DOUBLE"    description="grid1_roll_offset"/>
+    <Attribute name="grid1_pitch_offset"    type="EPICS_PV"     source="DMC04:B.OFF"                    dbrtype="DBR_DOUBLE"    description="grid1_pitch_offset"/>
+    <Attribute name="grid1_yaw_offset"      type="EPICS_PV"     source="DMC04:C.OFF"                    dbrtype="DBR_DOUBLE"    description="grid1_yaw_offset"/>
+    <Attribute name="grid2_roll_offset"    type="EPICS_PV"     source="DMC04:D.OFF"                    dbrtype="DBR_DOUBLE"    description="grid2_roll_offset"/>
+    <Attribute name="grid2_pitch_offset"    type="EPICS_PV"     source="DMC04:E.OFF"                    dbrtype="DBR_DOUBLE"    description="grid2_pitch_offset"/>
+    <Attribute name="grid2_yaw_offset"      type="EPICS_PV"     source="DMC04:F.OFF"                    dbrtype="DBR_DOUBLE"    description="grid2_yaw_offset"/-->
+    <!-- Dithering parameters -->
+    <!--Attribute name="pixel_shift_x"       type="EPICS_PV"     source="pxm1:dith:pixel_shift_x" dbrtype="DBR_DOUBLE"    description="dithering_pixel_shifts"/>
+    <Attribute name="pixel_shift_y"       type="EPICS_PV"     source="pxm1:dith:pixel_shift_y" dbrtype="DBR_DOUBLE"    description="dithering_pixel_shifts"/-->
+    <!-- Detector specific parameters -->
+    <Attribute name="actual_pixel_size_x"       type="EPICS_PV"     source="TELE1:cam1:pixel_size_x.VAL"                       dbrtype="DBR_DOUBLE"    description="actual_pixel_size_x"/>
+    <Attribute name="actual_pixel_size_x_units" type="EPICS_PV"     source="TELE1:cam1:physical_pixel_size.EGU"                dbrtype="DBR_STRING"    description="actual_pixel_size_x_units"/>
+    <Attribute name="actual_pixel_size_y"       type="EPICS_PV"     source="TELE1:cam1:pixel_size_y.VAL"                       dbrtype="DBR_DOUBLE"    description="actual_pixel_size_y"/>
+    <Attribute name="actual_pixel_size_y_units" type="EPICS_PV"     source="TELE1:cam1:physical_pixel_size.EGU"                dbrtype="DBR_STRING"    description="actual_pixel_size_y_units"/>
+    <Attribute name="physical_pixel_size"       type="EPICS_PV"     source="TELE1:cam1:physical_pixel_size.VAL"                dbrtype="DBR_DOUBLE"    description="physical_pixel_size"/>
+    <Attribute name="objective_name"            type="EPICS_PV"     source="TELE1:cam1:objective_name.VAL"                     dbrtype="DBR_STRING"    description="name of currently selected objective"/>
+    <Attribute name="objective_magnification"   type="EPICS_PV"     source="TELE1:cam1:objective_magnificiation.VAL"           dbrtype="DBR_DOUBLE"    description="actual magnification of currently selected objective"/>
+    <Attribute name="geometric_magnification"   type="EPICS_PV"     source="TELE1:cam1:geo_mag.VAL"                            dbrtype="DBR_DOUBLE"    description="Geometric magnification"/>
+    <Attribute name="num_objectives"            type="EPICS_PV"     source="TELE1:cam1:num_objectives.VAL"                     dbrtype="DBR_DOUBLE"    description="Number of objectives installed"/>
+    <Attribute name="objective1_name"           type="EPICS_PV"     source="TELE1:cam1:objective1_name.VAL"                     dbrtype="DBR_STRING"    description="name of objective 1"/>
+    <Attribute name="objective1_magnification"  type="EPICS_PV"     source="TELE1:cam1:objective1_magnificiation.VAL"           dbrtype="DBR_DOUBLE"    description="actual magnification of objective 1"/>
+    <Attribute name="objective2_name"           type="EPICS_PV"     source="TELE1:cam1:objective2_name.VAL"                     dbrtype="DBR_STRING"    description="name of objective 2"/>
+    <Attribute name="objective2_magnification"  type="EPICS_PV"     source="TELE1:cam1:objective2_magnificiation.VAL"           dbrtype="DBR_DOUBLE"    description="actual magnification of objective 2"/>
+    <Attribute name="objective3_name"           type="EPICS_PV"     source="TELE1:cam1:objective3_name.VAL"                     dbrtype="DBR_STRING"    description="name of objective 3"/>
+    <Attribute name="objective3_magnification"  type="EPICS_PV"     source="TELE1:cam1:objective3_magnificiation.VAL"           dbrtype="DBR_DOUBLE"    description="actual magnification of objective 3"/>
+    <Attribute name="objective4_name"           type="EPICS_PV"     source="TELE1:cam1:objective4_name.VAL"                     dbrtype="DBR_STRING"    description="name of objective 4"/>
+    <Attribute name="objective4_magnification"  type="EPICS_PV"     source="TELE1:cam1:objective4_magnificiation.VAL"           dbrtype="DBR_DOUBLE"    description="actual magnification of objective 4"/>
+    <Attribute name="objective5_name"           type="EPICS_PV"     source="TELE1:cam1:objective5_name.VAL"                     dbrtype="DBR_STRING"    description="name of objective 5"/>
+    <Attribute name="objective5_magnification"  type="EPICS_PV"     source="TELE1:cam1:objective5_magnificiation.VAL"           dbrtype="DBR_DOUBLE"    description="actual magnification of objective 5"/>
+    <Attribute name="binning_x"                 type="EPICS_PV"     source="TELE1:ROI1:BinX_RBV"           dbrtype="DBR_INT"       description="binning_x"/>
+    <Attribute name="binning_y"                 type="EPICS_PV"     source="TELE1:ROI1:BinY_RBV"           dbrtype="DBR_INT"       description="binning_y"/>
+    <Attribute name="dimension_x"               type="EPICS_PV"     source="TELE1:ROI1:ArraySizeX_RBV"     dbrtype="DBR_DOUBLE"    description="dimension_x"/>
+    <Attribute name="dimension_y"               type="EPICS_PV"     source="TELE1:ROI1:ArraySizeY_RBV"     dbrtype="DBR_DOUBLE"    description="dimension_y"/>
+    <Attribute name="exposure_time"             type="EPICS_PV"     source="TELE1:cam1:AcquireTime_RBV"    dbrtype="DBR_DOUBLE"    description="exposure_time"/>
+    <Attribute name="manufacturer"              type="EPICS_PV"     source="TELE1:cam1:Manufacturer_RBV"   dbrtype="DBR_STRING"    description="manufacturer"/>
+    <Attribute name="operating_temperature"     type="EPICS_PV"     source="TELE1:cam1:TemperatureActual"  dbrtype="DBR_DOUBLE"    description="operating_temperature"/>
+    <!--<Attribute name="pixel_size_x"              type="EPICS_PV"     source=""                               dbrtype="DBR_DOUBLE"    description="actual_pixel_size_x"/>-->
+    <!--<Attribute name="pixel_size_x_units"        type="EPICS_PV"     source=""                               dbrtype="DBR_STRING"    description="actual_pixel_size_x_units"/>-->
+    <!--<Attribute name="pixel_size_y"              type="EPICS_PV"     source=""                               dbrtype="DBR_DOUBLE"    description="actual_pixel_size_y"/>-->
+    <!--<Attribute name="pixel_size_y_units"        type="EPICS_PV"     source=""                               dbrtype="DBR_STRING"    description="actual_pixel_size_y_units"/>-->
+    <Attribute name="detector_x"                type="EPICS_PV"     source="DMC02:A.RBV"                    dbrtype="DBR_DOUBLE"    description="detector_x"/>
+    <Attribute name="detector_x_units"          type="EPICS_PV"     source="DMC02:A.EGU"                    dbrtype="DBR_STRING"    description="detector_x_units"/>
+    <Attribute name="detector_z"                type="EPICS_PV"     source="DMC02:B.RBV"                    dbrtype="DBR_DOUBLE"    description="detector_z"/>
+    <Attribute name="detector_z_units"          type="EPICS_PV"     source="DMC02:B.EGU"                    dbrtype="DBR_STRING"    description="detector_z_units"/>
+    <!--Attribute name="TELE_z"                type="EPICS_PV"     source="DMC03:C.RBV"                    dbrtype="DBR_DOUBLE"    description="TELE_z"/>
+    <Attribute name="TELE_z_units"          type="EPICS_PV"     source="DMC03:C.EGU"                    dbrtype="DBR_STRING"    description="TELE_z_units"/>
+    <Attribute name="TELE_y"                type="EPICS_PV"     source="DMC03:D.RBV"                    dbrtype="DBR_DOUBLE"    description="TELE_y"/>
+    <Attribute name="TELE_y_units"          type="EPICS_PV"     source="DMC03:D.EGU"                    dbrtype="DBR_STRING"    description="TELE_y_units"/-->
+    <Attribute name="focus_x"            type="EPICS_PV"     source="DMC02:E.RBV"                    dbrtype="DBR_DOUBLE"    description="focus_x"/>
+    <Attribute name="focus_x_units"      type="EPICS_PV"     source="DMC02:E.EGU"                    dbrtype="DBR_STRING"    description="focus_x_units"/>
+    <Attribute name="focus_y"            type="EPICS_PV"     source="DMC02:F.RBV"                    dbrtype="DBR_DOUBLE"    description="focus_y"/>
+    <Attribute name="focus_y_units"      type="EPICS_PV"     source="DMC02:F.EGU"                    dbrtype="DBR_STRING"    description="focus_y_units"/>
+    <Attribute name="shadobox_y"                type="EPICS_PV"     source="DMC02:H.RBV"                    dbrtype="DBR_DOUBLE"    description="shadobox_y"/>
+    <Attribute name="shadobox_y_units"          type="EPICS_PV"     source="DMC02:H.EGU"                    dbrtype="DBR_STRING"    description="shadoboxr_y_units"/>
+    <Attribute name="detector_x_offset"         type="EPICS_PV"     source="DMC02:A.OFF"                    dbrtype="DBR_DOUBLE"    description="detector_x_offset"/>
+    <Attribute name="detector_z_offset"         type="EPICS_PV"     source="DMC02:B.OFF"                    dbrtype="DBR_DOUBLE"    description="detector_z_offset"/>
+    <!--Attribute name="TELE_z_offset"                type="EPICS_PV"     source="DMC03:C.OFF"                    dbrtype="DBR_DOUBLE"    description="TELE_z_offset"/>
+    <Attribute name="TELE_y_offset"                type="EPICS_PV"     source="DMC03:D.OFF"                    dbrtype="DBR_DOUBLE"    description="TELE_y_offset"/-->
+    <Attribute name="focus_x_offset"            type="EPICS_PV"     source="DMC02:E.OFF"                    dbrtype="DBR_DOUBLE"    description="focus_x_offset"/>
+    <Attribute name="focus_y_offset"            type="EPICS_PV"     source="DMC02:F.OFF"                    dbrtype="DBR_DOUBLE"    description="focus_y_offset"/>
+    <Attribute name="shadobox_y_offset"                type="EPICS_PV"     source="DMC02:H.OFF"                    dbrtype="DBR_DOUBLE"    description="shadobox_y_offset"/>
+    <!--Attribute name="pinhole_x"                 type="EPICS_PV"     source="DMC02:H.RBV"                    dbrtype="DBR_DOUBLE"    description="pinhole_x"/>
+    <Attribute name="pinhole_x_units"           type="EPICS_PV"     source="DMC02:H.EGU"                    dbrtype="DBR_STRING"    description="pinhole_x_units"/>
+    <Attribute name="pinhole_y"                 type="EPICS_PV"     source="DMC01:F.RBV"                    dbrtype="DBR_DOUBLE"    description="pinhole_y"/>
+    <Attribute name="pinhole_y_units"           type="EPICS_PV"     source="DMC01:F.EGU"                    dbrtype="DBR_STRING"    description="pinhole_y_units"/>
+    <Attribute name="pinhole_x_offset"          type="EPICS_PV"     source="DMC02:H.OFF"                    dbrtype="DBR_DOUBLE"    description="pinhole_x_offset"/>
+    <Attribute name="pinhole_y_offset"          type="EPICS_PV"     source="DMC01:F.OFF"                    dbrtype="DBR_DOUBLE"    description="pinhole_y_offset"/>-->
+    <Attribute name="sample_x"                  type="EPICS_PV"     source="DMC01:D.RBV"                   dbrtype="DBR_DOUBLE"    description="sample_x"/>
+    <Attribute name="sample_x_units"            type="EPICS_PV"     source="DMC01:D.EGU"                   dbrtype="DBR_STRING"    description="sample_x_units"/>
+    <Attribute name="sample_y"                  type="EPICS_PV"     source="DMC01:E.RBV"                   dbrtype="DBR_DOUBLE"    description="sample_y"/>
+    <Attribute name="sample_y_units"            type="EPICS_PV"     source="DMC01:E.EGU"                   dbrtype="DBR_STRING"    description="sample_y_units"/>
+    <Attribute name="sample_z"                  type="EPICS_PV"     source="DMC01:F.RBV"                   dbrtype="DBR_DOUBLE"    description="sample_z"/>
+    <Attribute name="sample_z_units"            type="EPICS_PV"     source="DMC01:F.EGU"                   dbrtype="DBR_STRING"    description="sample_z_units"/>
+    <Attribute name="sample_theta"              type="EPICS_PV"     source="pxm1:m1.RBV"                    dbrtype="DBR_DOUBLE"    description="sample_theta"/>
+    <Attribute name="sample_theta_units"        type="EPICS_PV"     source="pxm1:m1.EGU"                    dbrtype="DBR_STRING"    description="sample_theta_units"/>
+    <!--Attribute name="piezo_x"                  type="EPICS_PV"     source="pxm1:m2.RBV"                    dbrtype="DBR_DOUBLE"    description="piezo_x"/>
+    <Attribute name="piezo_x_units"            type="EPICS_PV"     source="pxm1:m2.EGU"                    dbrtype="DBR_STRING"    description="piezo_x_units"/-->
+    <Attribute name="sample_x_offset"           type="EPICS_PV"     source="DMC01:D.OFF"                   dbrtype="DBR_DOUBLE"    description="sample_x_offset"/>
+    <Attribute name="sample_y_offset"           type="EPICS_PV"     source="DMC01:E.OFF"                   dbrtype="DBR_DOUBLE"    description="sample_y_offset"/>
+    <Attribute name="sample_z_offset"           type="EPICS_PV"     source="DMC01:F.OFF"                   dbrtype="DBR_DOUBLE"    description="sample_z_offset"/>
+    <Attribute name="sample_theta_offset"       type="EPICS_PV"     source="pxm1:m1.OFF"                    dbrtype="DBR_DOUBLE"    description="sample_theta_offset"/>
+    <!--Attribute name="piezo_x_offset"           type="EPICS_PV"     source="pxm1:m2.OFF"                    dbrtype="DBR_DOUBLE"    description="piezo_x_offset"/-->
+    
+    <!-- Source specific parameters -->
+    <Attribute name="voltage_setpoint"          type="EPICS_PV"     source="pxm1:srps:Voltage.VAL"          dbrtype="DBR_DOUBLE"    description="voltage_setpoint"/>
+    <Attribute name="voltage_readback"          type="EPICS_PV"     source="pxm1:srps:Voltage_RBV.VAL"      dbrtype="DBR_DOUBLE"    description="voltage_rbv"/>
+    <Attribute name="current_setpoint"          type="EPICS_PV"     source="pxm1:srps:Current.VAL"          dbrtype="DBR_DOUBLE"    description="current_setpoint"/>
+    <Attribute name="current_readback"          type="EPICS_PV"     source="pxm1:srps:Current_RBV.VAL"      dbrtype="DBR_DOUBLE"    description="current_rbv"/>
+    <Attribute name="power_setpoint"            type="EPICS_PV"     source="pxm1:srps:Power.VAL"            dbrtype="DBR_DOUBLE"    description="power_setpoint"/>
+    <Attribute name="power_readback"            type="EPICS_PV"     source="pxm1:srps:Power_RBV.VAL"        dbrtype="DBR_DOUBLE"    description="power_rbv"/>
+    <Attribute name="filament_voltage"          type="EPICS_PV"     source="pxm1:srps:Filament_RBV.VAL"     dbrtype="DBR_DOUBLE"    description="filament_voltage"/>
+    <Attribute name="g1"                        type="EPICS_PV"     source="pxm1:srps:G1_RBV.VAL"           dbrtype="DBR_DOUBLE"    description="g1"/>
+    <Attribute name="g2"                        type="EPICS_PV"     source="pxm1:srps:G2_RBV.VAL"           dbrtype="DBR_DOUBLE"    description="g2"/>
+    <Attribute name="g3"                        type="EPICS_PV"     source="pxm1:srps:G3_RBV.VAL"           dbrtype="DBR_DOUBLE"    description="g3"/>
+    <Attribute name="target"                    type="EPICS_PV"     source="pxm1:srps:Material_RBV.VAL"     dbrtype="DBR_STRING"    description="target"/>
+    <Attribute name="source_on"                 type="EPICS_PV"     source="pxm1:srps:State_RBV.VAL"        dbrtype="DBR_INT"       description="source_on"/>
+    <Attribute name="vacuum_pressure"           type="EPICS_PV"     source="pxm1:srps:Pressure_RBV.VAL"     dbrtype="DBR_DOUBLE"    description="vacuum_pressure"/>
+    <Attribute name="spot_index"                type="EPICS_PV"     source="pxm1:srps:SpotIndex"            dbrtype="DBR_INT"       description="spot_index"/>
+    <Attribute name="interlock_status"          type="EPICS_PV"     source="pxm1:srps:InterlockClosed"      dbrtype="DBR_INT"       description="interlock_status"/>
+
+    <Attribute name="source_x"                  type="EPICS_PV"     source="DMC01:A.RBV"                dbrtype="DBR_DOUBLE"    description="source_x"/>
+    <Attribute name="source_x_units"            type="EPICS_PV"     source="DMC01:A.EGU"                dbrtype="DBR_STRING"    description="source_x_units"/>
+    <!--<Attribute name="source_y"                  type="EPICS_PV"     source="DMC01:B.RBV"                    dbrtype="DBR_DOUBLE"    description="source_y"/>
+    <Attribute name="source_y_units"            type="EPICS_PV"     source="DMC01:B.EGU"                    dbrtype="DBR_STRING"    description="source_y_units"/>-->
+    <Attribute name="source_z"                  type="EPICS_PV"     source="DMC01:B.RBV"                    dbrtype="DBR_DOUBLE"    description="source_z"/>
+    <Attribute name="source_z_units"            type="EPICS_PV"     source="DMC01:B.EGU"                    dbrtype="DBR_STRING"    description="source_z_units"/>
+    <!--<Attribute name="source_phi"                type="EPICS_PV"     source="DMC03:D.RBV"                    dbrtype="DBR_DOUBLE"    description="source_phi"/>
+    <Attribute name="source_phi_units"          type="EPICS_PV"     source="DMC03:D.EGU"                    dbrtype="DBR_STRING"    description="source_phi_units"/>
+    <Attribute name="source_chi"                type="EPICS_PV"     source="DMC03:E.RBV"                    dbrtype="DBR_DOUBLE"    description="source_chi"/>
+    <Attribute name="source_chi_units"          type="EPICS_PV"     source="DMC03:E.EGU"                    dbrtype="DBR_STRING"    description="source_chi_units"/>
+    <Attribute name="source_pitch"              type="EPICS_PV"     source="DMC03:F.RBV"                    dbrtype="DBR_DOUBLE"    description="source_pitch"/>
+    <Attribute name="source_pitch_units"        type="EPICS_PV"     source="DMC03:F.EGU"                    dbrtype="DBR_STRING"    description="source_pitch_units"/>
+    <Attribute name="filter_x"                  type="EPICS_PV"     source="DMC01:G.RBV"                    dbrtype="DBR_DOUBLE"    description="filter_x"/>
+    <Attribute name="filter_x_units"            type="EPICS_PV"     source="DMC01:G.EGU"                    dbrtype="DBR_STRING"    description="filter_x_units"/>-->
+    <Attribute name="source_x_offset"           type="EPICS_PV"     source="DMC01:A.OFF"                    dbrtype="DBR_DOUBLE"    description="source_x_offset"/>
+    <!--<Attribute name="source_y_offset"           type="EPICS_PV"     source="DMC01:B.OFF"                    dbrtype="DBR_DOUBLE"    description="source_y_offset"/>-->
+    <Attribute name="source_z_offset"           type="EPICS_PV"     source="DMC01:B.OFF"                    dbrtype="DBR_DOUBLE"    description="source_z_offset"/>
+    <!--<Attribute name="source_phi_offset"         type="EPICS_PV"     source="DMC03:D.OFF"                    dbrtype="DBR_DOUBLE"    description="source_phi_offset"/>
+    <Attribute name="source_chi_offset"         type="EPICS_PV"     source="DMC03:E.OFF"                    dbrtype="DBR_DOUBLE"    description="source_chi_offset"/>
+    <Attribute name="source_pitch_offset"       type="EPICS_PV"     source="DMC03:F.OFF"                    dbrtype="DBR_DOUBLE"    description="source_pitch_offset"/>
+    <Attribute name="filter_x_offset"           type="EPICS_PV"     source="DMC01:G.OFF"                    dbrtype="DBR_DOUBLE"    description="filter_x_offset"/>
+    <Attribute name="zernike_x"                 type="EPICS_PV"     source="pxm1:m2.RBV"                    dbrtype="DBR_DOUBLE"    description="zernike_x"/>
+    <Attribute name="zernike_x_units"           type="EPICS_PV"     source="pxm1:m2.EGU"                    dbrtype="DBR_STRING"    description="zernike_x_units"/>
+    <Attribute name="zernike_y"                 type="EPICS_PV"     source="pxm1:m3.RBV"                    dbrtype="DBR_DOUBLE"    description="zernike_y"/>
+    <Attribute name="zernike_y_units"           type="EPICS_PV"     source="pxm1:m3.EGU"                    dbrtype="DBR_STRING"    description="zernike_y_units"/>
+    <Attribute name="zernike_z"                 type="EPICS_PV"     source="pxm1:m4.RBV"                    dbrtype="DBR_DOUBLE"    description="zernike_z"/>
+    <Attribute name="zernike_z_units"           type="EPICS_PV"     source="pxm1:m4.EGU"                    dbrtype="DBR_STRING"    description="zernike_z_units"/>
+    <Attribute name="zernike_x_offset"          type="EPICS_PV"     source="pxm1:m2.OFF"                    dbrtype="DBR_DOUBLE"    description="zernike_x_offset"/>
+    <Attribute name="zernike_y_offset"          type="EPICS_PV"     source="pxm1:m3.OFF"                    dbrtype="DBR_DOUBLE"    description="zernike_y_offset"/>
+    <Attribute name="zernike_z_offset"          type="EPICS_PV"     source="pxm1:m4.OFF"                    dbrtype="DBR_DOUBLE"    description="zernike_z_offset"/>
+    <Attribute name="zone_plate_x"              type="EPICS_PV"     source="DMC02:C.RBV"                    dbrtype="DBR_DOUBLE"    description="zone_plate_x"/>
+    <Attribute name="zone_plate_x_units"        type="EPICS_PV"     source="DMC02:C.EGU"                    dbrtype="DBR_STRING"    description="zone_plate_x_units"/>
+    <Attribute name="zone_plate_y"              type="EPICS_PV"     source="DMC03:C.RBV"                    dbrtype="DBR_DOUBLE"    description="zone_plate_y"/>
+    <Attribute name="zone_plate_y_units"        type="EPICS_PV"     source="DMC03:C.EGU"                    dbrtype="DBR_STRING"    description="zone_plate_y_units"/>
+    <Attribute name="zone_plate_z"              type="EPICS_PV"     source="DMC02:D.RBV"                    dbrtype="DBR_DOUBLE"    description="zone_plate_z"/>
+    <Attribute name="zone_plate_z_units"        type="EPICS_PV"     source="DMC02:D.EGU"                    dbrtype="DBR_STRING"    description="zone_plate_z_units"/>
+    <Attribute name="lfov_bl_x"                 type="EPICS_PV"     source="pxm1:m5.RBV"                    dbrtype="DBR_DOUBLE"    description="lfov_bl_x"/>
+    <Attribute name="lfov_bl_x_units"           type="EPICS_PV"     source="pxm1:m5.EGU"                    dbrtype="DBR_STRING"    description="lfov_bl_x_units"/>
+    <Attribute name="lfov_bl_y"                 type="EPICS_PV"     source="pxm1:m6.RBV"                    dbrtype="DBR_DOUBLE"    description="lfov_bl_y"/>
+    <Attribute name="lfov_bl_y_units"           type="EPICS_PV"     source="pxm1:m6.EGU"                    dbrtype="DBR_STRING"    description="lfov_bl_y_units"/>
+    <Attribute name="lfov_bl_z"                 type="EPICS_PV"     source="pxm1:m7.RBV"                    dbrtype="DBR_DOUBLE"    description="lfov_bl_z"/>
+    <Attribute name="lfov_bl_z_units"           type="EPICS_PV"     source="pxm1:m7.EGU"                    dbrtype="DBR_STRING"    description="lfov_bl_z_units"/>
+    <Attribute name="zone_plate_x_offset"       type="EPICS_PV"     source="DMC02:C.OFF"                    dbrtype="DBR_DOUBLE"    description="zone_plate_x_offset"/>
+    <Attribute name="zone_plate_y_offset"       type="EPICS_PV"     source="DMC03:C.OFF"                    dbrtype="DBR_DOUBLE"    description="zone_plate_y_offset"/>
+    <Attribute name="zone_plate_z_offset"       type="EPICS_PV"     source="DMC02:D.OFF"                    dbrtype="DBR_DOUBLE"    description="zone_plate_z_offset"/>
+    <Attribute name="lfov_bl_x_offset"          type="EPICS_PV"     source="pxm1:m5.OFF"                    dbrtype="DBR_DOUBLE"    description="lfov_bl_x_offset"/>
+    <Attribute name="lfov_bl_y_offset"          type="EPICS_PV"     source="pxm1:m6.OFF"                    dbrtype="DBR_DOUBLE"    description="lfov_bl_y_offset"/>
+    <Attribute name="lfov_bl_z_offset"          type="EPICS_PV"     source="pxm1:m7.OFF"                    dbrtype="DBR_DOUBLE"    description="lfov_bl_z_offset"/>-->
+    <!-- Process group -->
+    <!--<Attribute name="mode"                      type="EPICS_PV"     source="TELE1:HDF1:FileName"           dbrtype="DBR_STRING"    description="mode"/>-->
+    <Attribute name="image_exposure_time"       type="EPICS_PV"     source="TELE1:cam1:AcquireTime_RBV"    dbrtype="DBR_DOUBLE"    description="image_exposure_time"/>
+    <Attribute name="image_is_complete"         type="EPICS_PV"     source="TELE1:cam1:Acquire"            dbrtype="DBR_INT"       description="image_is_complete"/>
+    <Attribute name="image_theta"               type="EPICS_PV"     source="pxm1:m1.RBV"                    dbrtype="DBR_DOUBLE"    description="image_theta"/>
+    <!--<Attribute name="sample_image_shift_x"      type="EPICS_PV"     source="TELE1:cam1:AcquireTime"        dbrtype="DBR_DOUBLE"    description="sample_image_shift_x"/>-->
+    <!--<Attribute name="sample_image_shift_y"      type="EPICS_PV"     source="TELE1:cam1:AcquireTime"        dbrtype="DBR_DOUBLE"    description="sample_image_shift_y"/>-->
+    <Attribute name="angular_step"              type="EPICS_PV"     source="pxm1:scan1.P1SI"            dbrtype="DBR_DOUBLE"    description="angular_step"/>
+    <Attribute name="number_of_projections"     type="EPICS_PV"     source="pxm1:scan1.NPTS"    	    dbrtype="DBR_LONG"       description="number_of_projections"/>
+    <Attribute name="rotation_start_angle"      type="EPICS_PV"     source="pxm1:scan1.P1SP"            dbrtype="DBR_DOUBLE"    description="rotation_start_angle"/>
+    <Attribute name="rotation_end_angle"        type="EPICS_PV"     source="pxm1:scan1.P1EP"            dbrtype="DBR_DOUBLE"    description="rotation_end_angle"/>
+    <!-- System-specific parameters -->
+    <Attribute name="scan_mode"       		type="EPICS_PV"     source="pxm1:TomoScan:ScanMode"   	   	     dbrtype="DBR_STRING"    description="scan_mode"/>
+    <Attribute name="contrast_mode"       	type="EPICS_PV"     source="pxm1:TomoScan:ContrastMode"    	     dbrtype="DBR_STRING"    description="contrast_mode"/>
+    <Attribute name="system_type"       	type="EPICS_PV"     source="pxm1:SystemType"   		   	     dbrtype="DBR_STRING"    description="system_type"/>
+    <Attribute name="theta_direction_ccw"   type="EPICS_PV"     source="pxm1:m1.DIR"   		   	     dbrtype="DBR_ENUM"    description="theta_direction_ccw"/>
+    </Attributes>
+
+
+
+
+
+
+

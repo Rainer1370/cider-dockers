@@ -1,0 +1,1 @@
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="067b", GROUP="sigray", SYMLINK+="zebra"

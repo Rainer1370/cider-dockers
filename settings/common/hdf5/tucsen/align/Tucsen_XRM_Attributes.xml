@@ -1,0 +1,120 @@
+<?xml version="1.0" standalone="no" ?>
+<!-- Attributes -->
+<Attributes
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/areaDetector/ADCore/master/XML_schema/NDAttributes.xsd"
+    >
+<!-- In the order as they appear in Structures file -->
+    <!-- Dithering parameters -->
+    <Attribute name="pixel_shift_x"       	type="EPICS_PV"     source="pxm1:dith:pixel_shift_x" 	dbrtype="DBR_DOUBLE"    description="dithering_pixel_shifts"/>
+    <Attribute name="pixel_shift_y"       	type="EPICS_PV"     source="pxm1:dith:pixel_shift_y" 	dbrtype="DBR_DOUBLE"    description="dithering_pixel_shifts"/>
+    <!-- Detector specific parameters -->
+    <Attribute name="SaveDest"                  type="EPICS_PV"     source="TUCSEN1:cam1:FrameType"      		    dbrtype="DBR_STRING"    description="Data save destination"/>
+    <Attribute name="actual_pixel_size_x"       type="EPICS_PV"     source="TUCSEN1:cam1:pixel_size_x.VAL"        	dbrtype="DBR_DOUBLE"    description="actual_pixel_size_x"/>
+    <Attribute name="actual_pixel_size_x_units" type="EPICS_PV"     source="TUCSEN1:cam1:physical_pixel_size.EGU" 	dbrtype="DBR_STRING"    description="actual_pixel_size_x_units"/>
+    <Attribute name="actual_pixel_size_y"       type="EPICS_PV"     source="TUCSEN1:cam1:pixel_size_y.VAL"        	dbrtype="DBR_DOUBLE"    description="actual_pixel_size_y"/>
+    <Attribute name="actual_pixel_size_y_units" type="EPICS_PV"     source="TUCSEN1:cam1:physical_pixel_size.EGU" 	dbrtype="DBR_STRING"    description="actual_pixel_size_y_units"/>
+    <Attribute name="physical_pixel_size"       type="EPICS_PV"     source="TUCSEN1:cam1:physical_pixel_size.VAL" 	dbrtype="DBR_DOUBLE"    description="physical_pixel_size"/>
+    <Attribute name="objective_name"            type="EPICS_PV"     source="TUCSEN1:cam1:objective_name.VAL"      	dbrtype="DBR_STRING"    description="name of currently selected objective"/>
+    <Attribute name="objective_magnification"   type="EPICS_PV"     source="TUCSEN1:cam1:objective_magnification.VAL"    dbrtype="DBR_DOUBLE"    description="actual magnification of currently selected objective"/>
+    <Attribute name="geometric_magnification"   type="EPICS_PV"     source="TUCSEN1:cam1:geo_mag.VAL"			        dbrtype="DBR_DOUBLE"    description="Geometric magnification"/>
+    <Attribute name="num_objectives"            type="EPICS_PV"     source="TUCSEN1:cam1:num_objectives.VAL"             dbrtype="DBR_DOUBLE"    description="Number of objectives installed"/>
+    <Attribute name="objective1_name"           type="EPICS_PV"     source="TUCSEN1:cam1:objective1_name.VAL"            dbrtype="DBR_STRING"    description="name of objective 1"/>
+    <Attribute name="objective1_magnification"  type="EPICS_PV"     source="TUCSEN1:cam1:objective1_magnification.VAL"   dbrtype="DBR_DOUBLE"    description="actual magnification of objective 1"/>
+    <Attribute name="objective2_name"           type="EPICS_PV"     source="TUCSEN1:cam1:objective2_name.VAL"            dbrtype="DBR_STRING"    description="name of objective 2"/>
+    <Attribute name="objective2_magnification"  type="EPICS_PV"     source="TUCSEN1:cam1:objective2_magnification.VAL"   dbrtype="DBR_DOUBLE"    description="actual magnification of objective 2"/>
+    <Attribute name="objective3_name"           type="EPICS_PV"     source="TUCSEN1:cam1:objective3_name.VAL"            dbrtype="DBR_STRING"    description="name of objective 3"/>
+    <Attribute name="objective3_magnification"  type="EPICS_PV"     source="TUCSEN1:cam1:objective3_magnification.VAL"   dbrtype="DBR_DOUBLE"    description="actual magnification of objective 3"/>
+    <Attribute name="objective4_name"           type="EPICS_PV"     source="TUCSEN1:cam1:objective4_name.VAL"            dbrtype="DBR_STRING"    description="name of objective 4"/>
+    <Attribute name="objective4_magnification"  type="EPICS_PV"     source="TUCSEN1:cam1:objective4_magnification.VAL"   dbrtype="DBR_DOUBLE"    description="actual magnification of objective 4"/>
+    <Attribute name="objective5_name"           type="EPICS_PV"     source="TUCSEN1:cam1:objective5_name.VAL"            dbrtype="DBR_STRING"    description="name of objective 5"/>
+    <Attribute name="objective5_magnification"  type="EPICS_PV"     source="TUCSEN1:cam1:objective5_magnification.VAL"   dbrtype="DBR_DOUBLE"    description="actual magnification of objective 5"/>
+    <Attribute name="binning_x"                 type="EPICS_PV"     source="TUCSEN1:ROI1:BinX_RBV"           	dbrtype="DBR_INT"       description="binning_x"/>
+    <Attribute name="binning_y"                 type="EPICS_PV"     source="TUCSEN1:ROI1:BinY_RBV"           	dbrtype="DBR_INT"       description="binning_y"/>
+    <Attribute name="dimension_x"               type="EPICS_PV"     source="TUCSEN1:ROI1:ArraySizeX_RBV"     	dbrtype="DBR_DOUBLE"    description="dimension_x"/>
+    <Attribute name="dimension_y"               type="EPICS_PV"     source="TUCSEN1:ROI1:ArraySizeY_RBV"     	dbrtype="DBR_DOUBLE"    description="dimension_y"/>
+    <Attribute name="exposure_time"             type="EPICS_PV"     source="TUCSEN1:cam1:AcquireTime_RBV"    	dbrtype="DBR_DOUBLE"    description="exposure_time"/>
+    <Attribute name="manufacturer"              type="EPICS_PV"     source="TUCSEN1:cam1:Manufacturer_RBV"   	dbrtype="DBR_STRING"    description="manufacturer"/>
+    <Attribute name="operating_temperature"     type="EPICS_PV"     source="TUCSEN1:cam1:TemperatureActual"  	dbrtype="DBR_DOUBLE"    description="operating_temperature"/>
+   
+    <Attribute name="tusen_x"                   type="EPICS_PV"     source="DMC02:D.RBV"                    	dbrtype="DBR_DOUBLE"    description="tucsen_x"/>
+    <Attribute name="tucsen_x_units"            type="EPICS_PV"     source="DMC02:D.EGU"                    	dbrtype="DBR_STRING"    description="tucsen_x_units"/>
+    <Attribute name="tucsen_x_offset"           type="EPICS_PV"     source="DMC02:D.OFF"                    	dbrtype="DBR_DOUBLE"    description="tucsen_x_offset"/>
+    <Attribute name="tusen_z"                   type="EPICS_PV"     source="DMC02:E.RBV"                    	dbrtype="DBR_DOUBLE"    description="tucsen_z"/>
+    <Attribute name="tucsen_z_units"            type="EPICS_PV"     source="DMC02:E.EGU"                    	dbrtype="DBR_STRING"    description="tucsen_z_units"/>
+    <Attribute name="tucsen_z_offset"           type="EPICS_PV"     source="DMC02:E.OFF"                    	dbrtype="DBR_DOUBLE"    description="tucsen_z_offset"/>	
+    <Attribute name="detector_z"                type="EPICS_PV"     source="DMC02:A.RBV"                    	dbrtype="DBR_DOUBLE"    description="detector_z"/>
+    <Attribute name="detector_z_units"          type="EPICS_PV"     source="DMC02:A.EGU"                    	dbrtype="DBR_STRING"    description="detector_z_units"/>
+    <Attribute name="detector_z_offset"         type="EPICS_PV"     source="DMC02:A.OFF"                    	dbrtype="DBR_DOUBLE"    description="detector_z_offset"/>
+    <Attribute name="detector_wedge"            type="EPICS_PV"     source="DMC02:B.RBV"                    	dbrtype="DBR_DOUBLE"    description="detector_wedge"/>
+    <Attribute name="detector_wedge_units"      type="EPICS_PV"     source="DMC02:B.EGU"                    	dbrtype="DBR_STRING"    description="detector_wedge_units"/>
+    <Attribute name="detector_wedge_offset"     type="EPICS_PV"     source="DMC02:B.OFF"                    	dbrtype="DBR_DOUBLE"    description="detector_wedge_offset"/>
+    <Attribute name="tucsen_focus_x"            type="EPICS_PV"     source="DMC02:F.RBV"                    	dbrtype="DBR_DOUBLE"    description="tucsen_focus_x"/>
+    <Attribute name="tucsen_focus_x_units"      type="EPICS_PV"     source="DMC02:F.EGU"                    	dbrtype="DBR_STRING"    description="tucsen_focus_x_units"/>
+    <Attribute name="tucsen_focus_x_offset"     type="EPICS_PV"     source="DMC02:F.OFF"                    	dbrtype="DBR_DOUBLE"    description="tucsen_focus_x_offset"/>
+    <Attribute name="objective_x"	            type="EPICS_PV"     source="DMC02:G.RBV"                    	dbrtype="DBR_DOUBLE"    description="objective_x"/>
+    <Attribute name="objective_x_units"         type="EPICS_PV"     source="DMC02:G.EGU"                    	dbrtype="DBR_STRING"    description="objective_x_units"/>
+    <Attribute name="objective_x_offset"      	type="EPICS_PV"     source="DMC02:G.OFF"                    	dbrtype="DBR_DOUBLE"    description="objective_x_offset"/>
+	<!-- Grid Stage -->
+	<Attribute name="g1_phase"                  type="EPICS_PV"     source="pxm1:m2.RBV"                    	dbrtype="DBR_DOUBLE"    description="g1_phase"/>
+    <Attribute name="g1_phase_units"            type="EPICS_PV"     source="pxm1:m2.EGU"                    	dbrtype="DBR_STRING"    description="g1_phase_units"/>
+    <Attribute name="g1_phase_offset"           type="EPICS_PV"     source="pxm1:m2.OFF"                    	dbrtype="DBR_DOUBLE"    description="g1_phase_offset"/>	
+	<Attribute name="g0_yaw"                    type="EPICS_PV"     source="DMC03:A.RBV"                    	dbrtype="DBR_DOUBLE"    description="g0_yaw"/>
+    <Attribute name="g0_yaw_units"              type="EPICS_PV"     source="DMC03:A.EGU"                    	dbrtype="DBR_STRING"    description="g0_yaw_units"/>
+    <Attribute name="g0_yaw_offset"             type="EPICS_PV"     source="DMC03:A.OFF"                    	dbrtype="DBR_DOUBLE"    description="g0_yaw_offset"/>
+    <Attribute name="g1_z"                   	type="EPICS_PV"     source="DMC03:B.RBV"                    	dbrtype="DBR_DOUBLE"    description="g1_z"/>
+    <Attribute name="g1_z_units"         	    type="EPICS_PV"     source="DMC03:B.EGU"                    	dbrtype="DBR_STRING"    description="g1_z_units"/>
+    <Attribute name="g1_z_offset"    	        type="EPICS_PV"     source="DMC03:B.OFF"                    	dbrtype="DBR_DOUBLE"    description="g1_z_offset"/>	
+    <Attribute name="g1_roll"                   type="EPICS_PV"     source="DMC03:C.RBV"                    	dbrtype="DBR_DOUBLE"    description="g1_roll_z"/>
+    <Attribute name="g1_roll_units"             type="EPICS_PV"     source="DMC03:C.EGU"                    	dbrtype="DBR_STRING"    description="g1_roll_z_units"/>
+    <Attribute name="g1_roll_offset"            type="EPICS_PV"     source="DMC03:C.OFF"                    	dbrtype="DBR_DOUBLE"    description="g1_roll_z_offset"/>
+    <Attribute name="g1_yaw"                    type="EPICS_PV"     source="DMC03:D.RBV"                    	dbrtype="DBR_DOUBLE"    description="g1_yaw"/>
+    <Attribute name="g1_yaw_units"              type="EPICS_PV"     source="DMC03:D.EGU"                    	dbrtype="DBR_STRING"    description="g1_yaw_units"/>
+    <Attribute name="g1_yaw_offset"             type="EPICS_PV"     source="DMC03:D.OFF"                    	dbrtype="DBR_DOUBLE"    description="g1_yaw_offset"/>
+    <Attribute name="g2_roll"                   type="EPICS_PV"     source="DMC02:C.RBV"                    	dbrtype="DBR_DOUBLE"    description="g2_roll"/>
+    <Attribute name="g2_roll_units"             type="EPICS_PV"     source="DMC02:C.EGU"                    	dbrtype="DBR_STRING"    description="g2_roll_units"/>
+    <Attribute name="g2_roll_offset"            type="EPICS_PV"     source="DMC02:C.OFF"                    	dbrtype="DBR_DOUBLE"    description="g2_roll_offset"/>
+    <Attribute name="g2_yaw"	                type="EPICS_PV"     source="DMC02:H.RBV"                    	dbrtype="DBR_DOUBLE"    description="g2_yaw"/>
+    <Attribute name="g2_yaw_units"              type="EPICS_PV"     source="DMC02:H.EGU"                    	dbrtype="DBR_STRING"    description="g2_yaw_units"/>
+    <Attribute name="g2_yaw_offset"          	type="EPICS_PV"     source="DMC02:H.OFF"                    	dbrtype="DBR_DOUBLE"    description="g2_yaw_offset"/>	
+    <!-- Sample Stage -->
+    <Attribute name="sample_y"                  type="EPICS_PV"     source="DMC01:D.RBV"        dbrtype="DBR_DOUBLE"    description="sample_y"/>
+    <Attribute name="sample_y_units"            type="EPICS_PV"     source="DMC01:D.EGU"        dbrtype="DBR_STRING"    description="sample_y_units"/>
+    <Attribute name="sample_y_offset"           type="EPICS_PV"     source="DMC01:D.OFF"        dbrtype="DBR_DOUBLE"    description="sample_y_offset"/>
+    <Attribute name="sample_z"                  type="EPICS_PV"     source="DMC01:E.RBV"        dbrtype="DBR_DOUBLE"    description="sample_z"/>
+    <Attribute name="sample_z_units"            type="EPICS_PV"     source="DMC01:E.EGU"        dbrtype="DBR_STRING"    description="sample_z_units"/>
+    <Attribute name="sample_z_offset"           type="EPICS_PV"     source="DMC01:E.OFF"        dbrtype="DBR_DOUBLE"    description="sample_z_offset"/>
+    <Attribute name="sample_x"                  type="EPICS_PV"     source="DMC01:C.RBV"        dbrtype="DBR_DOUBLE"    description="sample_x"/>
+    <Attribute name="sample_x_units"            type="EPICS_PV"     source="DMC01:C.EGU"        dbrtype="DBR_STRING"    description="sample_x_units"/>
+    <Attribute name="sample_x_offset"           type="EPICS_PV"     source="DMC01:C.OFF"        dbrtype="DBR_DOUBLE"    description="sample_x_offset"/>
+    <Attribute name="sample_theta"              type="EPICS_PV"     source="DMC01:F.RBV"        dbrtype="DBR_DOUBLE"    description="sample_theta"/>
+    <Attribute name="sample_theta_units"        type="EPICS_PV"     source="DMC01:F.EGU"        dbrtype="DBR_STRING"    description="sample_theta_units"/>
+    <Attribute name="sample_theta_offset"       type="EPICS_PV"     source="DMC01:F.OFF"        dbrtype="DBR_DOUBLE"    description="sample_theta_offset"/>
+    <!-- Source specific parameters -->
+    <Attribute name="source_x"                       type="EPICS_PV"     source="DMC01:B.RBV"                	dbrtype="DBR_DOUBLE"    description="source_x"/>
+    <Attribute name="source_x_units"                 type="EPICS_PV"     source="DMC01:B.EGU"                	dbrtype="DBR_STRING"    description="source_x_units"/>
+    <Attribute name="source_x_offset"                type="EPICS_PV"     source="DMC01:B.OFF"                	dbrtype="DBR_DOUBLE"    description="source_x_offset"/>
+    <Attribute name="source_z"                       type="EPICS_PV"     source="DMC01:A.RBV"                	dbrtype="DBR_DOUBLE"    description="source_z"/>
+    <Attribute name="source_z_units"                 type="EPICS_PV"     source="DMC01:A.EGU"                	dbrtype="DBR_STRING"    description="source_z_units"/>
+    <Attribute name="source_z_offset"                type="EPICS_PV"     source="DMC01:A.OFF"                	dbrtype="DBR_DOUBLE"    description="source_z_offset"/>
+    <Attribute name="source_anode_x"                 type="EPICS_PV"     source="DMC01:G.RBV"                	dbrtype="DBR_DOUBLE"    description="source_anode_x"/>
+    <Attribute name="source_anode_x_units"           type="EPICS_PV"     source="DMC01:G.EGU"                	dbrtype="DBR_STRING"    description="source_anode_x_units"/>
+    <Attribute name="source_anode_x_offset"          type="EPICS_PV"     source="DMC01:G.OFF"                	dbrtype="DBR_DOUBLE"    description="source_anode_x_offset"/>
+    <Attribute name="source_anode_z"                 type="EPICS_PV"     source="DMC01:H.RBV"                	dbrtype="DBR_DOUBLE"    description="source_anode_z"/>
+    <Attribute name="source_anode_z_units"           type="EPICS_PV"     source="DMC01:H.EGU"                	dbrtype="DBR_STRING"    description="source_anode_z_units"/>
+    <Attribute name="source_anode_z_offset"          type="EPICS_PV"     source="DMC01:H.OFF"                	dbrtype="DBR_DOUBLE"    description="source_anode_z_offset"/>	
+    <!-- Process group -->
+    <Attribute name="image_exposure_time"       type="EPICS_PV"     source="TUCSEN1:cam1:AcquireTime_RBV"   	dbrtype="DBR_DOUBLE"    description="image_exposure_time"/>
+    <Attribute name="image_is_complete"         type="EPICS_PV"     source="TUCSEN1:cam1:Acquire"           	dbrtype="DBR_INT"       description="image_is_complete"/>
+    <Attribute name="image_theta"               type="EPICS_PV"     source="pxm1:m1.RBV"                   	dbrtype="DBR_DOUBLE"    description="image_theta"/>
+    <Attribute name="angular_step"              type="EPICS_PV"     source="pxm1:scan1.P1SI"               	dbrtype="DBR_DOUBLE"    description="angular_step"/>
+    <Attribute name="number_of_projections"     type="EPICS_PV"     source="pxm1:scan1.NPTS"    	   	dbrtype="DBR_LONG"      description="number_of_projections"/>
+    <Attribute name="rotation_start_angle"      type="EPICS_PV"     source="pxm1:scan1.P1SP"               	dbrtype="DBR_DOUBLE"    description="rotation_start_angle"/>
+    <Attribute name="rotation_end_angle"        type="EPICS_PV"     source="pxm1:scan1.P1EP"               	dbrtype="DBR_DOUBLE"    description="rotation_end_angle"/>
+    <!-- System-specific parameters -->
+    <Attribute name="scan_mode"       		type="EPICS_PV"     source="pxm1:TomoScan:ScanMode"   	   	     dbrtype="DBR_STRING"    description="scan_mode"/>
+    <Attribute name="contrast_mode"       	type="EPICS_PV"     source="pxm1:TomoScan:ContrastMode"    	     dbrtype="DBR_STRING"    description="contrast_mode"/>
+    <Attribute name="system_type"       	type="EPICS_PV"     source="pxm1:SystemType"   		   	     dbrtype="DBR_STRING"    description="system_type"/>
+    <Attribute name="pincushion_factor"     type="EPICS_PV"     source="TUCSEN1:cam1:objective_pincushion"   dbrtype="DBR_DOUBLE"    description="pincushion_factor"/>
+    <Attribute name="theta_direction_ccw"   type="EPICS_PV"     source="pxm1:m1.DIR"   		   	            dbrtype="DBR_ENUM"    description="theta_direction_ccw"/>
+    </Attributes>

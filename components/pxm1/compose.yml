@@ -1,0 +1,112 @@
+services:
+  pxm1-base:
+    container_name: pxm1-base
+    image: sigray/pxm1:$REMOTE_TAG-base
+    build:
+      context: $CIDER_REPO/components/pxm1/common
+      dockerfile: $CIDER_REPO/components/pxm1/Dockerfile.pxm1_ioc
+      target: pxm1-base
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+        EPICS_CA_SERVER_PORT: $PXM1_PORT
+        breakpt: 1
+
+  pxm1-gen1:
+    container_name: pxm1-gen1
+    image: sigray/pxm1:$TAG-gen1
+    extends:
+      file: $CIDER_REPO/components/pxm1/common-services.yml
+      service: pxm1-common
+    build:
+      context: $CIDER_REPO/components/pxm1/common
+      args:
+        IOC_REPO: pxm1
+        USE_MOTOR_PIGCS2: true
+
+  pxm1-gen2:
+    container_name: pxm1-gen2
+    image: sigray/pxm1:$TAG-gen2
+    extends:
+      file: $CIDER_REPO/components/pxm1/common-services.yml
+      service: pxm1-common
+    build:
+      context: $CIDER_REPO/components/pxm1/gen2
+      args:
+        IOC_REPO: pxm1_gen2
+        USE_MOTOR_PIGCS2: true
+        OVERWRITE_SRPS: true
+        breakpt: 5
+    volumes:
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/pxm1/st.cmd:/opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1/st.cmd
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/pxm1/srps.txt:/opt/epics/synApps/iocs/pxm1/pxm1App/src/srps.txt
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/pxm1/auto_positions.req:/opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1/auto_positions.req
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/pxm1/auto_settings.req:/opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1/auto_settings.req
+
+  # TODO: CTS-75 - Eventually remove as it's been migrated to sigray-base
+  pxm1-gen2-iocs:
+    container_name: pxm1-gen2-iocs
+    image: sigray/pxm1:$TAG-gen2
+    extends:
+      service: pxm1-gen2
+    build:
+      context: $CIDER_REPO/components/pxm1/gen2
+      additional_contexts:
+        common: $CIDER_REPO/components/pxm1/common
+        iocs: $CIDER_REPO/iocs
+      dockerfile: $CIDER_REPO/components/pxm1/Dockerfile.iocs
+      target: variation
+      args:
+        SIGRAY_BASE_TAG: $SIGRAY_BASE_TAG
+        EPICS_CA_SERVER_PORT: $PXM1_PORT
+#    depends_on:
+#      - sigray-iocs
+
+  pxm1-merck-stage:
+    container_name: pxm1-merck-stage
+    image: sigray/pxm1:$TAG-merck-stage
+    extends:
+      service: pxm1-gen2
+    build:
+      context: $CIDER_REPO/components/pxm1/merck-stage
+      target: pxm1-merck-stage
+      args:
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+    # Append the mcs2 volumes      
+    volumes:
+      - $IOC_DATA/mcs2/autosave:/opt/epics/synApps/iocs/mcs2/iocBoot/ioc-mx-mcs2/autosave
+      - $IOC_DATA/mcs2/iocInfo:/opt/epics/synApps/iocs/mcs2/iocBoot/ioc-mx-mcs2/iocInfo
+
+  pxm1-manch:
+    container_name: pxm1-manch
+    image: sigray/pxm1:$TAG-manch
+    extends:
+      file: $CIDER_REPO/components/pxm1/common-services.yml
+      service: pxm1-common
+    build:
+      context: $CIDER_REPO/components/pxm1/gen2
+      args:
+        IOC_REPO: pxm1_manch
+        USE_MOTOR_PIGCS2: false
+
+  pxm1-chroma:
+    container_name: pxm1-chroma
+    image: sigray/pxm1:$TAG-chroma
+    extends:
+      service: pxm1-gen1
+    build:
+      context: $CIDER_REPO/components/pxm1/chroma
+      args:
+        breakpt: 1
+        IOC_REPO: pxm1_chroma
+        OVERWRITE_SRPS: true
+
+  pxm1-talbot:
+    container_name: pxm1-talbot
+    image: sigray/pxm1:$TAG-talbot
+    extends:
+      service: pxm1-gen1
+    build:
+      args:
+        breakpt: 4
+        IOC_REPO: pxm1_sheraz

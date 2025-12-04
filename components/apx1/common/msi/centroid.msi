@@ -1,0 +1,6 @@
+file "Db/centroid.template"
+{
+pattern
+{   P  }
+ {  "IOC01:" }
+}

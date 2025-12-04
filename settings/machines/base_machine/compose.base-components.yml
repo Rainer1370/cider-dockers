@@ -1,0 +1,38 @@
+services:
+  andor-base:
+    extends:
+      file: ../../../components/andor/compose.yml
+      service: andor-base
+
+  aravis-base:
+    tty: 'false'
+    stdin_open: 'false'
+    extends:
+      file: ../../../components/aravis/compose.yml
+      service: aravis-base
+
+  apx1-base:
+    extends:
+      file: ../../../components/apx1/compose.yml
+      service: apx1-base
+
+  epics:
+    container_name: epics
+    extends:
+      file: ../../../components/epics/compose.yml
+      service: epics
+
+  labjack-base:
+    extends:
+      file: ../../../components/labjack/compose.yml
+      service: labjack-base
+
+  pxm1-base:
+    extends:
+      file: ../../../components/pxm1/compose.yml
+      service: pxm1-base
+
+  xrf1-base:
+    extends:
+      file: ../../../components/xrf1/compose.yml
+      service: xrf1-base

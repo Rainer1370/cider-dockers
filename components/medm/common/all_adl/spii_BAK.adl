@@ -1,0 +1,341 @@
+
+file {
+	name="/opt/epics/synApps/ioc/xrm1/xrm1App/op/adl/elmo.adl"
+	version=030114
+}
+display {
+	object {
+		x=0
+		y=0
+		width=400
+		height=200
+	}
+	clr=14
+	bclr=4
+	cmap=""
+	gridSpacing=5
+	gridOn=0
+	snapToGrid=0
+}
+"color map" {
+	ncolors=65
+	colors {
+		ffffff,
+		ececec,
+		dadada,
+		c8c8c8,
+		bbbbbb,
+		aeaeae,
+		9e9e9e,
+		919191,
+		858585,
+		787878,
+		696969,
+		5a5a5a,
+		464646,
+		2d2d2d,
+		000000,
+		00d800,
+		1ebb00,
+		339900,
+		2d7f00,
+		216c00,
+		fd0000,
+		de1309,
+		be190b,
+		a01207,
+		820400,
+		5893ff,
+		597ee1,
+		4b6ec7,
+		3a5eab,
+		27548d,
+		fbf34a,
+		f9da3c,
+		eeb62b,
+		e19015,
+		cd6100,
+		ffb0ff,
+		d67fe2,
+		ae4ebc,
+		8b1a96,
+		610a75,
+		a4aaff,
+		8793e2,
+		6a73c1,
+		4d52a4,
+		343386,
+		c7bb6d,
+		b79d5c,
+		a47e3c,
+		7d5627,
+		58340f,
+		99ffff,
+		73dfff,
+		4ea5f9,
+		2a63e4,
+		0a00b8,
+		ebf1b5,
+		d4db9d,
+		bbc187,
+		a6a462,
+		8b8239,
+		73ff6b,
+		52da3b,
+		3cb420,
+		289315,
+		1a7309,
+	}
+}
+composite {
+	object {
+		x=25
+		y=10
+		width=325
+		height=103
+	}
+	"composite name"=""
+	children {
+		composite {
+			object {
+				x=25
+				y=84
+				width=325
+				height=29
+			}
+			"composite name"=""
+			children {
+				composite {
+					object {
+						x=86
+						y=84
+						width=264
+						height=29
+					}
+					"composite name"=""
+					children {
+						"text entry" {
+							object {
+								x=86
+								y=84
+								width=109
+								height=29
+							}
+							control {
+								chan="xrm1:elmo:Position"
+								clr=2
+								bclr=13
+							}
+							clrmod="alarm"
+							limits {
+							}
+						}
+						"text update" {
+							object {
+								x=200
+								y=88
+								width=150
+								height=20
+							}
+							monitor {
+								chan="xrm1:elmo:Position_RBV"
+								clr=4
+								bclr=13
+							}
+							clrmod="alarm"
+							align="horiz. centered"
+							limits {
+							}
+						}
+					}
+				}
+				text {
+					object {
+						x=25
+						y=86
+						width=56
+						height=24
+					}
+					"basic attribute" {
+						clr=14
+					}
+					textix="Position"
+				}
+			}
+		}
+		composite {
+			object {
+				x=25
+				y=10
+				width=316
+				height=40
+			}
+			"composite name"=""
+			children {
+				"choice button" {
+					object {
+						x=86
+						y=10
+						width=100
+						height=40
+					}
+					control {
+						chan="xrm1:elmo:ServoState"
+						clr=14
+						bclr=10
+					}
+					clrmod="alarm"
+				}
+				"text update" {
+					object {
+						x=191
+						y=20
+						width=150
+						height=20
+					}
+					monitor {
+						chan="xrm1:elmo:ServoState_RBV"
+						clr=4
+						bclr=13
+					}
+					clrmod="alarm"
+					align="horiz. centered"
+					limits {
+					}
+				}
+				text {
+					object {
+						x=25
+						y=18
+						width=56
+						height=24
+					}
+					"basic attribute" {
+						clr=14
+					}
+					textix="Servo"
+				}
+			}
+		}
+		composite {
+			object {
+				x=25
+				y=55
+				width=211
+				height=24
+			}
+			"composite name"=""
+			children {
+				text {
+					object {
+						x=25
+						y=55
+						width=56
+						height=24
+					}
+					"basic attribute" {
+						clr=14
+					}
+					textix="Status"
+				}
+				"text update" {
+					object {
+						x=86
+						y=57
+						width=150
+						height=20
+					}
+					monitor {
+						chan="xrm1:elmo:MoveStatus_RBV"
+						clr=4
+						bclr=13
+					}
+					clrmod="alarm"
+					align="horiz. centered"
+					limits {
+					}
+				}
+			}
+		}
+	}
+}
+"message button" {
+	object {
+		x=15
+		y=117
+		width=115
+		height=27
+	}
+	control {
+		chan="xrm1:elmo:BeginMove"
+		clr=0
+		bclr=11
+	}
+	xrm1el="Go!"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=155
+		y=164
+		width=115
+		height=27
+	}
+	control {
+		chan="xrm1:elmo:Stop"
+		clr=0
+		bclr=20
+	}
+	xrm1el="Stop!"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=132
+		y=117
+		width=115
+		height=27
+	}
+	control {
+		chan="xrm1:elmo:PerfectC"
+		clr=0
+		bclr=11
+	}
+	xrm1el="PerfectC"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=250
+		y=117
+		width=115
+		height=27
+	}
+	control {
+		chan="xrm1:elmo:Home"
+		clr=0
+		bclr=11
+	}
+	xrm1el="Home"
+	press_msg="1"
+	release_msg="0"
+}
+"related display" {
+	object {
+		x=306
+		y=165
+		width=49
+		height=18
+	}
+	display[0] {
+		xrm1el="Asyn"
+		name="asynRecord.adl"
+		args="P=xrm1:,R=asyn,PORT=ELMO1"
+	}
+	clr=14
+	bclr=4
+	xrm1el="Asyn"
+}

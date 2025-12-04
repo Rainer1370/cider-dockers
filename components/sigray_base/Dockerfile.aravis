@@ -1,0 +1,104 @@
+ARG SIGRAY_BASE_TAG
+
+
+FROM sigray/base:$SIGRAY_BASE_TAG
+
+ARG SIGRAY_GID
+RUN addgroup --gid $SIGRAY_GID sigray
+RUN adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+# Get GenICam & Aravis IOCs from Github
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14
+RUN git submodule update ADGenICam
+RUN git submodule update ADAravis
+RUN #git clone https://github.com/areaDetector/ADAravis.git
+
+# Edit areaDetector-master/configure files
+RUN sed -i 's:.*ARAVIS_INCLUDE.*:ARAVIS_INCLUDE  = /usr/local/include/aravis-0.8:' configure/CONFIG_SITE.local && \
+    sed -i 's:.*GLIB_INCLUDE.*:GLIB_INCLUDE = /usr/include/glib-2.0 /usr/include/glib-2.0/glib /usr/lib/x86_64-linux-gnu/glib-2.0/include:' configure/CONFIG_SITE.local && \
+    sed -i 's:.*glib-2.0_DIR.*:glib-2.0_DIR = /usr/lib/x86_64-linux-gnu:' configure/CONFIG_SITE.local && \
+    sed -i 's:.*ADGENICAM.*:ADGENICAM=$(AREA_DETECTOR)/ADGenICam:' configure/RELEASE.local && \
+    sed -i 's:.*ADARAVIS.*:ADARAVIS=$(AREA_DETECTOR)/ADAravis:' configure/RELEASE.local && \
+    sed -i 's:.*ADSIMDETECTOR.*:#ADSIMDETECTOR=$(AREA_DETECTOR)/ADSimDetector:' configure/RELEASE.local && \
+    # Edit Makefile to have correct architecture
+    sed -i 's:ARCH = linux-x86_64-ub18:ARCH = linux-x86_64:' ADAravis/iocs/aravisIOC/iocBoot/iocAravis/Makefile && \
+    make clean && make -j
+
+# Edit things in GenICam directory
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADGenICam
+
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+ARG DETECTOR_NAME
+ENV DETECTOR_NAME=$DETECTOR_NAME
+ENV XML_FILE=xml/$DETECTOR_NAME.xml
+
+# RUN /usr/local/bin/arv-tool-0.8 -a $DETECTOR_IP genicam > $XML_FILE
+COPY $DETECTOR_NAME.xml $XML_FILE
+
+RUN sed -i 's:genicam_lines = open.*:genicam_lines = open(args[0], encoding="utf-8").readlines():' scripts/makeDb.py && \
+    sed -i 's:genicam_lines = open.*:genicam_lines = open(args[0], encoding="utf-8").readlines():' scripts/makeAdl.py && \
+    sed -i 's|.*"Integer", "IntConverter", "IntSwissKnife".*|    if node.nodeName in \["Integer", "IntConverter", "IntSwissKnife", "IntReg"\]:|' scripts/makeDb.py && \
+    ./addCamera.sh $DETECTOR_NAME
+
+# Edit ADAravis.cpp & st.cmd files in ADAravis directory
+ARG checkpt
+WORKDIR ../ADAravis/
+
+# Edit ADAravis driver to use packet size of 9000 (jumbo size)
+# Not using jumbo size seemed to make it unable to acquire images
+# RUN sed -i '425 s:.://&:' aravisApp/src/ADAravis.cpp && \ 
+RUN sed -i 's:.*arv_gv_device_set_packet_size.*:	arv_gv_device_set_packet_size(ARV_GV_DEVICE(this->device), 9000, NULL);:' aravisApp/src/ADAravis.cpp
+
+# Change the names and IP addresses in st.cmd
+RUN make clean && make -j
+WORKDIR iocs/aravisIOC/iocBoot/iocAravis/
+
+# Make st.cmd use runtime environment variables to start the IOC
+RUN mv st.cmd.manta_G507C st.cmd && \
+    rm -rf st.cmd.*_* && \
+    sed -i 's/epicsEnvSet("PREFIX", "13ARV1:")/epicsEnvSet("PREFIX", "${IOC_PREFIX}:")/' st.cmd.base && \
+    sed -i 's/epicsEnvSet("PORT",   "ARV1")/epicsEnvSet("PORT", "${PORT_NAME}")/' st.cmd.base && \
+    sed -i 's:epicsEnvSet("CAMERA_NAME".*:epicsEnvSet("CAMERA_NAME", ${DETECTOR_IP}):' st.cmd && \
+    sed -i 's/"XSIZE",  "2464"/"XSIZE", "4096"/g' st.cmd && \
+    sed -i 's/"YSIZE",  "2056"/"YSIZE", "4096"/g' st.cmd && \
+    sed -i 's/"NELEMENTS", "15197952"/"NELEMENTS", "50331648"/g' st.cmd && \
+    sed -i 's:epicsEnvSet("GENICAM_DB_FILE".*:epicsEnvSet("GENICAM_DB_FILE", "$(ADGENICAM)/GenICamApp/Db/${DETECTOR_NAME}.template"):' st.cmd && \
+    # Allows us to have multiple cameras with different autosave files to avoid values being lost based on camera startup order
+    sed -i 's/auto_settings/${AUTOSAVE_REQUEST_FILE=auto_settings}/' st.cmd.base && \
+    sed -i 's/auto_settings/${AUTOSAVE_REQUEST_FILE=auto_settings}/' /opt/epics/synApps/support/areaDetector-R3-14/ADCore/iocBoot/commonPlugins.cmd
+
+# Add post.cfg to st.cmd
+RUN touch post.cfg
+RUN echo "< post.cfg\n" >> st.cmd
+
+# Add ADSpinnaker
+WORKDIR  /opt/epics/synApps/support/areaDetector-R3-14 
+RUN git submodule update ADSpinnaker
+WORKDIR ADSpinnaker
+# (TODO: Remove when Github adds this) Allow cameras with max buffer restrictions less than 10 to connect
+RUN sed -i 's/if (numSPBuffers_ < 10) numSPBuffers_ = 10;/if (numSPBuffers_ < 10) numSPBuffers_ = 5;/' spinnakerApp/src/ADSpinnaker.cpp
+RUN make clean && make -j
+
+# Allow user sigray to access the IOC
+RUN chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-R3-14/ADAravis && \
+    chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-R3-14/ADGenICam && \
+    chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-R3-14/ADSpinnaker
+
+# Add (optional) system-specific attributes and structures f1iles for HDF5 layout
+ARG HDF5_XML_PREFIX=""
+COPY ${HDF5_XML_PREFIX}_Attributes.xml* /opt/epics
+COPY ${HDF5_XML_PREFIX}_Structure.xml* /opt/epics
+
+ENV LD_LIBRARY_PATH=/opt/epics/synApps/support/areaDetector-R3-14/ADSpinnaker/lib/linux-x86_64 
+
+# Fix Makefile arch so that envPaths is generated
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker
+RUN sed -i "s/linux-x86_64-ub18/linux-x86_64/" Makefile
+RUN make clean && make
+
+# WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/
+
+USER sigray

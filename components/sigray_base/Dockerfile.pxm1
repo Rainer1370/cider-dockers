@@ -1,0 +1,79 @@
+ARG SIGRAY_BASE_TAG
+
+FROM sigray/base:$SIGRAY_BASE_TAG
+
+ARG SIGRAY_GID
+RUN addgroup --gid $SIGRAY_GID sigray && \
+    adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+#Install tomoscan module
+ARG beakpoint=ABCDE
+WORKDIR /opt/epics/synApps/support
+COPY --from=iocs tomoscan tomoscan
+WORKDIR tomoscan
+
+COPY --from=common tomoScan.substitutions iocBoot/iocTomoScan_prisma
+COPY --from=common st.cmd.tomoscan iocBoot/iocTomoScan_prisma/st.cmd
+COPY --from=common start_tomoscan_prisma.py iocBoot/iocTomoScan_prisma
+# RUN sed -i 's:EPICS_BASE=/opt/epics/base-3.15.6:EPICS_BASE=/opt/epics/base:' configure/RELEASE && \
+RUN sed -i 's:autosave-R5-10-2:autosave-R5-11:' configure/RELEASE && \
+    sed -i 's:asyn-R4-41:asyn-R4-44-2:' configure/RELEASE && \
+    sed -i 's:busy-R1-7-3:busy-R1-7-4:' configure/RELEASE && \
+    make clean && make -j
+RUN mkdir -p /opt/epics/synApps/support/tomoscan/iocBoot/iocTomoScan_prisma/autosave
+
+# Add the script for starting all the IOCs to clean up our command
+COPY --from=common start_iocs.sh /opt/epics
+COPY --from=common meer_usb.iocsh /opt/epics
+### TODO: Move this section into a base build stage
+
+# # Only copy this file if it exists
+COPY postprocess_flat_and_dark.py* tomoscan/
+RUN python3 setup.py install
+
+# Install IOC: motorPIGCS2
+WORKDIR /opt/epics/synApps/support/motor-R7-3-1/modules/motorPIGCS2
+RUN make -j && cd iocs/pigcs2IOC && make -j
+
+# Install IOC: pxm1_gen2
+RUN mkdir -p /opt/epics/synApps/iocs
+WORKDIR /opt/epics/synApps/iocs/
+COPY --from=iocs --chown=sigray:sigray pxm1_gen2 pxm1
+WORKDIR pxm1
+RUN make clean && make -j
+
+WORKDIR /opt/epics/synApps/iocs/pxm1
+
+# Add new srps.txt file for dual source switching if it exists
+COPY srps.txt* /opt/epics
+ARG OVERWRITE_SRPS
+RUN if [ $OVERWRITE_SRPS = true ]; then \
+    mv /opt/epics/srps.txt /opt/epics/synApps/iocs/pxm1/pxm1App/src; \
+    fi
+
+# Replace hard-coded motor PVs in srps with environment variables
+RUN if [ $(ls pxm1App/src/srps.st) != "" ]; then \
+    sed -i -E 's/AnodeX=([^",]+)/AnodeX=$(ANODE_X)/' iocBoot/iocpxm1/srps.cmd && \
+    sed -i -E 's/AnodeZ=([^",]+)/AnodeZ=$(ANODE_Z)/' iocBoot/iocpxm1/srps.cmd && \
+    sed -i -E 's/seq \&srps/seq \&srps, "AnodeXPV=$(ANODE_X), AnodeZPV=$(ANODE_Z)"/' iocBoot/iocpxm1/srps.cmd; \
+    fi
+
+RUN make clean && make -j
+
+# Finally, go to the IOC startup directory
+WORKDIR /opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1
+
+# TODO: Move this into the IOC
+COPY post.cfg* .
+RUN cp /opt/epics/meer_usb.iocsh /opt/epics/synApps/iocs/pxm1/iocBoot/iocpxm1
+
+# Make the IOCs be owned by user sigray
+RUN chown -R sigray:sigray /opt/epics/synApps/support/tomoscan && \
+    chown -R sigray:sigray /opt/epics/synApps/iocs
+
+# Log in as sigray
+USER sigray

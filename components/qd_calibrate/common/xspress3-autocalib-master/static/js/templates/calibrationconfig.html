@@ -1,0 +1,91 @@
+<h1>Data Modules</h1>
+
+<select multiple="multiple" name="module"></select>
+<a href="#" class="button update"><i class="fa fa-refresh"></i> <span>Update Data</span></a> 
+
+<h1>Calibration Steps</h1>
+
+
+<div>
+	Directory: <select name="cwd"></select>
+	&nbsp; <input type="text" name="wdname" /> <a href="#" class="button createwd"><i class="fa fa-plus"></i> New</a>
+</div>
+
+<div>
+	Cards: <select name="cards"></select> 
+	Channels: <select name="channels"></select> 
+	Element: <select name="element"></select>
+	<br />
+	First Ch: <select name="first_ch"></select> 
+	Last Ch: <select name="last_ch"></select> 
+</div>
+
+<ol class="steps">
+	<% if (GENERATION == 2 || GENERATION == 3) { %>
+	<li>
+		<a href="#" class="button go"><i class="fa fa-cog"></i></a> Set Gain / Offset 
+		<a href="#" class="button gor r"><i class="fa fa-line-chart"></i></a> <br />
+		<div class="gos"></div>
+	</li>
+	<% } %>
+	<li>
+		<a href="#" class="button tt"><i class="fa fa-cog"></i></a> Measure Trigger Threshold 
+		<a href="#" class="button ttp r"><i class="fa fa-line-chart"></i></a> <br />
+		&nbsp; Event Tol: <input type="text" name="evtol" value="50" /> codes <br /> 
+		&nbsp; Trigger Width: <input type="text" name="evwidth" /> ticks <br /> 
+		&nbsp; Ignore Other Channels: <input type="checkbox" name="ignore" value="1" /> <br /> 
+	</li>
+	<li>
+		<a href="#" class="button et"><i class="fa fa-cog"></i></a> Measure Event Timing <br /> 
+		<a href="#" class="button etp r"><i class="fa fa-line-chart"></i></a> 
+		&nbsp; Min Event: <input type="text" name="minev" value="90" /> codes <br /> 
+		&nbsp; Max Event: <input type="text" name="maxev" value="800" /> codes <br /> 
+		<br />In: <span class="incounts"></span> Out: <span class="outcounts"></span> Ratio: <span class="countratio"></span>
+	</li>
+	<li>
+		<a href="#" class="button es"><i class="fa fa-cog"></i></a> Measure Event Shape 
+		<a href="#" class="button esp r"><i class="fa fa-line-chart"></i></a>
+	</li>
+	<% if (GENERATION == 3) { %>
+	<li>
+		<a href="#" class="button extk"><i class="fa fa-cog"></i></a> Measure Event Crosstalk
+		<a href="#" class="button extkp r"><i class="fa fa-line-chart"></i></a> <br />
+		&nbsp; Crosstalk Map: <select name="xtkmap"></select> <br />
+		&nbsp; Min Event: <input type="text" name="xtkminev" /> codes <br /> 
+		&nbsp; Max Event: <input type="text" name="xtkmaxev" /> codes <br /> 
+		&nbsp; <label><input type="checkbox" name="xtkcor" value="1" /> Enable Event Xtk Correction</label> <br />
+		&nbsp; <label><input type="checkbox" name="rstcor" value="1" /> Enable Reset Xtk Correction</label>
+	</li>
+	<% } %>
+	<li>
+		<a href="#" class="button rt"><i class="fa fa-cog"></i></a> Measure Reset Tail 
+		<a href="#" class="button rtp r"><i class="fa fa-line-chart"></i></a> 
+		<a href="#" class="button rhist r"><i class="fa fa-bar-chart"></i></a> 
+		<a href="#" class="button redit r"><i class="fa fa-edit"></i></a> <br /> 
+		&nbsp; Iterate: <input type="checkbox" name="siterate" value="1" checked="checked" /> Threshold: <input type="text" name="sthresh" value="3" /> std <br /> 
+		&nbsp; Search Delay: <input type="text" name="sdelay" value="35" /> Sigma: <input type="text" name="sscale" value="1.5" /> 
+		
+	</li>
+	<li>
+		<a href="#" class="button eg"><i class="fa fa-cog"></i></a> Measure Event Gain <br />
+		&nbsp; bin/keV: <input type="text" name="bpkv" value="100" /> <br />
+		&nbsp; Custom Peak: <input type="text" name="peak" /> keV <br />
+		&nbsp; Bin Range: <input type="text" name="bstart" /> to <input type="text" name="bstop" />
+	</li>
+	<li>
+		<a href="#" class="button ss"><i class="fa fa-cog"></i></a> Save Settings <br />
+		&nbsp; <label><input type="checkbox" name="epics" value="1" /> Create EPICS Links</label>
+	</li>
+	<li>
+		<label><input type="checkbox" name="runav" value="1" /> Shorten Running Avg</label>
+	</li>
+</ol>
+
+<h1>Advanced Configuration</h1>
+<div>
+	<select name="calibsettings"></select> 
+	<a href="#" class="button edit-calib"><i class="fa fa-pencil"></i> Edit</a> 
+	<a href="<%=APIURL%>/server/calibration/download" class="button dlc"><i class="fa fa-download"></i> Download Config</a>
+</div>
+
+<div class="pb"></div>

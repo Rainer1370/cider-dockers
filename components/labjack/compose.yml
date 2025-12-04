@@ -1,0 +1,22 @@
+services:
+  labjack-base:
+    container_name: labjack-base
+    image: sigray/labjack:$REMOTE_TAG-base
+
+    # Build arguments
+    build:
+      dockerfile: $CIDER_REPO/components/labjack/Dockerfile
+      context: $CIDER_REPO/components/labjack/common
+      target: labjack-base
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+        EPICS_CA_SERVER_PORT: $LABJACK_PORT
+        breakpt: 1
+
+  labjack-old:
+    container_name: labjack-old
+    image: sigray/labjack:$TAG
+    extends:
+      file: $CIDER_REPO/components/labjack/common-services.yml
+      service: labjack-common

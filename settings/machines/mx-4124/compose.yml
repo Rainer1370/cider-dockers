@@ -1,0 +1,54 @@
+services:
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  sigray-iocs:
+    container_name: sigray_iocs
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-iocs
+
+  epics:
+    container_name: epics
+    extends:
+      file: ../../../components/epics/compose.yml
+      service: epics
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm
+
+  shadobox:
+    container_name: shadobox
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: shadobox
+
+  pxm1:
+    container_name: pxm1
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: pxm1
+
+  manta:
+    container_name: manta
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: manta-align
+
+  meer:
+    container_name: meer
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: meer-tcp
+
+  andor:
+    container_name: andor
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: andor-gen2

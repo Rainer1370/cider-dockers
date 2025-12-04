@@ -1,0 +1,29 @@
+services:
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  sigray-iocs:
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-iocs
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm
+
+  plc:
+    container_name: plc
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: plc
+
+  zebra:
+    container_name: zebra
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: zebra

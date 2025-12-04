@@ -1,0 +1,48 @@
+ARG SIGRAY_BASE_TAG
+
+
+FROM sigray/base:$SIGRAY_BASE_TAG AS variation
+
+# Create the sigray user
+ARG SIGRAY_GID
+RUN addgroup --gid $SIGRAY_GID sigray
+RUN adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+# Defining a default port so that non-compose build scripts will still work
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Compile ADVimba
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADVimba
+RUN make -j
+
+# Make changes to the st.cmd files
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADVimba/iocs/vimbaIOC/iocBoot/iocVimba
+RUN rm -rf st.cmd.GC1380CH
+RUN rm -rf st.cmd
+RUN mv st.cmd.manta_G507C st.cmd
+
+# Using double quotes instead of single quotes to allow for variable substitution
+RUN sed -i "s/epicsEnvSet(\"CAMERA_ID\", \"164.54.160.3\")/epicsEnvSet(\"CAMERA_ID\", \"\$(CAMERA_ID)\")/" st.cmd
+RUN sed -i "s/epicsEnvSet(\"XSIZE\",  \"2464\")/epicsEnvSet(\"XSIZE\", \"4112\")/" st.cmd
+RUN sed -i "s/epicsEnvSet(\"YSIZE\",  \"2056\")/epicsEnvSet(\"YSIZE\", \"2176\")/" st.cmd
+RUN sed -i "s/epicsEnvSet(\"NELEMENTS\", \"15197952\")/epicsEnvSet(\"NELEMENTS\", \"\$(NELEMENTS)\")/" st.cmd
+RUN sed -i "s/epicsEnvSet(\"PREFIX\", \"13VMB1:\")/epicsEnvSet(\"PREFIX\", \"\$(IOC_PREFIX):\")/" st.cmd.base
+RUN sed -i "s/epicsEnvSet(\"PORT\",   \"VMB1\")/epicsEnvSet(\"PORT\", \"\$(IOC_PREFIX)\")/" st.cmd.base
+RUN sed -i "/epicsEnvSet(\"PORT/i epicsEnvSet(\"EPICS_CA_SERVER_PORT\",\"\$(EPICS_CA_SERVER_PORT)\")" st.cmd.base
+
+# Attempting at fixing a bug where the ROI RBV was not updated despite the input PV being set
+RUN echo 'dbpf $(PREFIX)cam1:MinX.PROC 1\ndbpf $(PREFIX)cam1:MinY.PROC 1\n' >> st.cmd.base
+
+# Add system-specific attributes & structures files
+COPY Manta_XRM_Attributes.xml /opt/epics
+COPY Manta_XRM_Structure.xml /opt/epics
+
+# Finally, make a directory where the images will be saved and change its privileges
+RUN mkdir /opt/epics/MantaImages
+RUN chown sigray:sigray /opt/epics/MantaImages && \
+    chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-R3-14/ADVimba && \
+    chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-R3-14/ADGenICam
+
+USER sigray

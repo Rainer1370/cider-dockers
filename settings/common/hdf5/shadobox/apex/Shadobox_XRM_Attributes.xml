@@ -1,0 +1,113 @@
+<?xml version="1.0" standalone="no" ?>
+<!-- Attributes -->
+<Attributes
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/areaDetector/ADCore/master/XML_schema/NDAttributes.xsd"
+    >
+<!-- In the order as they appear in Structures file -->
+
+    <!-- Dithering parameters no dithering in APEX, might use with andor--> 
+    <!--
+    <Attribute name="pixel_shift_x"       	type="EPICS_PV"     source="apx1:dith:pixel_shift_x" 	dbrtype="DBR_DOUBLE"    description="dithering_pixel_shifts"/>
+    <Attribute name="pixel_shift_y"       	type="EPICS_PV"     source="apx1:dith:pixel_shift_y" 	dbrtype="DBR_DOUBLE"    description="dithering_pixel_shifts"/>
+    -->
+
+    <!-- Detector specific parameters -->
+    <Attribute name="SaveDest"                  type="EPICS_PV"     source="TELE1:cam1:FrameType"                dbrtype="DBR_STRING"    description="Data save destination"/>
+    <Attribute name="actual_pixel_size_x"       type="EPICS_PV"     source="TELE1:cam1:pixel_size_x.VAL"         dbrtype="DBR_DOUBLE"    description="actual_pixel_size_x"/>
+    <Attribute name="actual_pixel_size_x_units" type="EPICS_PV"     source="TELE1:cam1:physical_pixel_size.EGU"  dbrtype="DBR_STRING"    description="actual_pixel_size_x_units"/>
+    <Attribute name="actual_pixel_size_y"       type="EPICS_PV"     source="TELE1:cam1:pixel_size_y.VAL"         dbrtype="DBR_DOUBLE"    description="actual_pixel_size_y"/>
+    <Attribute name="actual_pixel_size_y_units" type="EPICS_PV"     source="TELE1:cam1:physical_pixel_size.EGU"  dbrtype="DBR_STRING"    description="actual_pixel_size_y_units"/>
+    <Attribute name="physical_pixel_size"       type="EPICS_PV"     source="TELE1:cam1:physical_pixel_size.VAL"  dbrtype="DBR_DOUBLE"    description="physical_pixel_size"/>
+    <Attribute name="geometric_magnification"   type="EPICS_PV"     source="TELE1:cam1:geo_mag.VAL"              dbrtype="DBR_DOUBLE"    description="Geometric magnification"/>
+    <Attribute name="binning_x"                 type="EPICS_PV"     source="TELE1:ROI1:BinX_RBV"                 dbrtype="DBR_INT"       description="binning_x"/>
+    <Attribute name="binning_y"                 type="EPICS_PV"     source="TELE1:ROI1:BinY_RBV"                 dbrtype="DBR_INT"       description="binning_y"/>
+    <Attribute name="dimension_x"               type="EPICS_PV"     source="TELE1:ROI1:ArraySizeX_RBV"           dbrtype="DBR_DOUBLE"    description="dimension_x"/>
+    <Attribute name="dimension_y"               type="EPICS_PV"     source="TELE1:ROI1:ArraySizeY_RBV"           dbrtype="DBR_DOUBLE"    description="dimension_y"/>
+    <Attribute name="exposure_time"             type="EPICS_PV"     source="TELE1:cam1:AcquireTime_RBV"          dbrtype="DBR_DOUBLE"    description="exposure_time"/>
+    <Attribute name="manufacturer"              type="EPICS_PV"     source="TELE1:cam1:Manufacturer_RBV"         dbrtype="DBR_STRING"    description="manufacturer"/>
+    <Attribute name="operating_temperature"     type="EPICS_PV"     source="TELE1:cam1:TemperatureActual"        dbrtype="DBR_DOUBLE"    description="operating_temperature"/>
+   
+
+    <Attribute name="detector_x"                type="EPICS_PV"     source="DMC02:A.RBV"                    	dbrtype="DBR_DOUBLE"    description="detector_x"/>
+    <Attribute name="detector_x_units"          type="EPICS_PV"     source="DMC02:A.EGU"                    	dbrtype="DBR_STRING"    description="detector_x_units"/>
+    <Attribute name="detector_x_offset"         type="EPICS_PV"     source="DMC02:A.OFF"                    	dbrtype="DBR_DOUBLE"    description="detector_x_offset"/>
+    <Attribute name="detector_y"                type="EPICS_PV"     source="DMC02:B.RBV"                    	dbrtype="DBR_DOUBLE"    description="detector_y"/>
+    <Attribute name="detector_y_units"          type="EPICS_PV"     source="DMC02:B.EGU"                    	dbrtype="DBR_STRING"    description="detector_y_units"/>
+    <Attribute name="detector_y_offset"         type="EPICS_PV"     source="DMC02:B.OFF"                    	dbrtype="DBR_DOUBLE"    description="detector_y_offset"/>
+    <Attribute name="detector_z"                type="EPICS_PV"     source="DMC02:C.RBV"                    	dbrtype="DBR_DOUBLE"    description="detector_z"/>
+    <Attribute name="detector_z_units"          type="EPICS_PV"     source="DMC02:C.EGU"                    	dbrtype="DBR_STRING"    description="detector_z_units"/>
+    <Attribute name="detector_z_offset"         type="EPICS_PV"     source="DMC02:C.OFF"                    	dbrtype="DBR_DOUBLE"    description="detector_z_offset"/>
+    <Attribute name="goniometer_linear"         type="EPICS_PV"     source="DMC02:D.RBV"                    	dbrtype="DBR_DOUBLE"    description="goniometer_linear"/>
+    <Attribute name="goniometer_linear_units"   type="EPICS_PV"     source="DMC02:D.EGU"                    	dbrtype="DBR_STRING"    description="goniometer_linear_units"/>
+    <Attribute name="goniometer_linear_offset"  type="EPICS_PV"     source="DMC02:D.OFF"                    	dbrtype="DBR_DOUBLE"    description="goniometer_linear_offset"/>
+    <Attribute name="detector_angle"            type="EPICS_PV"     source="DMC02:L.RBV"                    	dbrtype="DBR_DOUBLE"    description="detector_angle"/>
+    <Attribute name="detector_angle_units"      type="EPICS_PV"     source="DMC02:L.EGU"                    	dbrtype="DBR_STRING"    description="detector_angle_units"/>
+    <Attribute name="detector_angle_offset"     type="EPICS_PV"     source="DMC02:L.OFF"                    	dbrtype="DBR_DOUBLE"    description="detector_angle_offset"/>
+    
+    <!-- Sample Stage -->
+    <Attribute name="sample_x"                     type="EPICS_PV"     source="DMC01:E.RBV"                     dbrtype="DBR_DOUBLE"    description="sample_z"/>
+    <Attribute name="sample_x_units"               type="EPICS_PV"     source="DMC01:E.EGU"                     dbrtype="DBR_STRING"    description="sample_z_units"/>
+    <Attribute name="sample_x_offset"              type="EPICS_PV"     source="DMC01:E.OFF"                     dbrtype="DBR_DOUBLE"    description="sample_z_offset"/>
+    <Attribute name="sample_y"                     type="EPICS_PV"     source="DMC01:F.RBV"                     dbrtype="DBR_DOUBLE"    description="sample_y"/>
+    <Attribute name="sample_y_units"               type="EPICS_PV"     source="DMC01:F.EGU"                     dbrtype="DBR_STRING"    description="sample_y_units"/>
+    <Attribute name="sample_y_offset"              type="EPICS_PV"     source="DMC01:F.OFF"                     dbrtype="DBR_DOUBLE"    description="sample_y_offset"/>
+    <Attribute name="sample_z"                     type="EPICS_PV"     source="DMC01:G.RBV"                     dbrtype="DBR_DOUBLE"    description="sample_x"/>
+    <Attribute name="sample_z_units"               type="EPICS_PV"     source="DMC01:G.EGU"                     dbrtype="DBR_STRING"    description="sample_x_units"/>
+    <Attribute name="sample_z_offset"              type="EPICS_PV"     source="DMC01:G.OFF"                     dbrtype="DBR_DOUBLE"    description="sample_x_offset"/>
+    <Attribute name="sample_theta"                 type="EPICS_PV"     source="apx1:m1.RBV"                     dbrtype="DBR_DOUBLE"    description="sample_theta"/>
+    <Attribute name="sample_theta_units"           type="EPICS_PV"     source="apx1:m1.EGU"                     dbrtype="DBR_STRING"    description="sample_theta_units"/>
+    <Attribute name="sample_theta_offset"          type="EPICS_PV"     source="apx1:m1.OFF"                     dbrtype="DBR_DOUBLE"    description="sample_theta_offset"/> 
+    
+    <!-- Source specific parameters -->
+    <Attribute name="dage_voltage_setpoint"        type="EPICS_PV"     source="dage:mk4:Voltage"                dbrtype="DBR_DOUBLE"    description="voltage_setpoint"/>
+    <Attribute name="dage_voltage_readback"        type="EPICS_PV"     source="dage:mk4:Voltage_RBV"            dbrtype="DBR_DOUBLE"    description="voltage_rbv"/>
+    <Attribute name="dage_filament_voltage"        type="EPICS_PV"     source="dage:mk4:Filament_RBV"           dbrtype="DBR_DOUBLE"    description="filament_voltage"/>
+    <Attribute name="dage_power_setpoint"          type="EPICS_PV"     source="dage:mk4:TargetPower_RBV"        dbrtype="DBR_DOUBLE"    description="power_setpoint"/>
+    <Attribute name="dage_power_readback"          type="EPICS_PV"     source="dage:mk4:TargetPowerMeas_RBV"    dbrtype="DBR_DOUBLE"    description="power_rbv"/>
+    <Attribute name="dage_source_on"               type="EPICS_PV"     source="dage:mk4:kVDetect_RBV"           dbrtype="DBR_INT"       description="source_on"/>
+    <Attribute name="dage_focus_current_setpoint"  type="EPICS_PV"     source="dage:mk4:Focus_RBV"              dbrtype="DBR_DOUBLE"    description="focus_current_setpoint"/>
+    <Attribute name="dage_focus_current_readback"  type="EPICS_PV"     source="dage:mk4:FocusMeas_RBV"          dbrtype="DBR_DOUBLE"    description="focus_current_rbv"/>
+    <Attribute name="dage_spot_index"              type="EPICS_PV"     source="dage:mk4:SpotIndex_RBV"          dbrtype="DBR_INT"       description="target_spot_index"/>
+    <Attribute name="dage_interlock_status"        type="EPICS_PV"     source="dage:mk4:Interlock_RBV"          dbrtype="DBR_INT"       description="interlock_status"/>
+    
+
+    <Attribute name="source_x"                     type="EPICS_PV"     source="DMC01:A.RBV"                    	dbrtype="DBR_DOUBLE"    description="source_x"/> 
+    <Attribute name="source_x_units"               type="EPICS_PV"     source="DMC01:A.EGU"                    	dbrtype="DBR_STRING"    description="source_x_units"/>
+    <Attribute name="source_x_offset"              type="EPICS_PV"     source="DMC01:A.OFF"                    	dbrtype="DBR_DOUBLE"    description="source_x_offset"/> 
+    <Attribute name="source_y"                     type="EPICS_PV"     source="DMC01:B.RBV"                    	dbrtype="DBR_DOUBLE"    description="source_y"/>
+    <Attribute name="source_y_units"               type="EPICS_PV"     source="DMC01:B.EGU"                    	dbrtype="DBR_STRING"    description="source_y_units"/>
+    <Attribute name="source_y_offset"              type="EPICS_PV"     source="DMC01:B.OFF"                    	dbrtype="DBR_DOUBLE"    description="source_y_offset"/>
+    <Attribute name="source_z_horizontal"          type="EPICS_PV"     source="DMC01:C.RBV"                    	dbrtype="DBR_DOUBLE"    description="source_z_horizontal"/>
+    <Attribute name="source_z_horizontal_units"    type="EPICS_PV"     source="DMC01:C.EGU"                    	dbrtype="DBR_STRING"    description="source_z_horizontal_units"/>
+    <Attribute name="source_z_horizontal_offset"   type="EPICS_PV"     source="DMC01:C.OFF"                    	dbrtype="DBR_DOUBLE"    description="source_z_horizontal_offset"/>
+    <Attribute name="filter_wheel"                 type="EPICS_PV"     source="DMC01:D.RBV"                     dbrtype="DBR_DOUBLE"    description="filter_x"/>
+    <Attribute name="filter_wheel_units"           type="EPICS_PV"     source="DMC01:D.EGU"                     dbrtype="DBR_STRING"    description="filter_x_units"/>
+    <Attribute name="filter_wheel_offset"          type="EPICS_PV"     source="DMC01:D.OFF"                     dbrtype="DBR_DOUBLE"    description="filter_x_offset"/>
+    <Attribute name="source_z"                     type="EPICS_PV"     source="DMC01:I.RBV"                    	dbrtype="DBR_DOUBLE"    description="source_z"/>
+    <Attribute name="source_z_units"               type="EPICS_PV"     source="DMC01:I.EGU"                    	dbrtype="DBR_STRING"    description="source_z_units"/>
+    <Attribute name="source_z_offset"              type="EPICS_PV"     source="DMC01:I.OFF"                    	dbrtype="DBR_DOUBLE"    description="source_z_offset"/>
+
+    <!--
+    <Attribute name="aperture_x"                     type="EPICS_PV"     source="DMC02:F.RBV"                	dbrtype="DBR_DOUBLE"    description="aperture_x"/>
+    <Attribute name="aperture_x_units"               type="EPICS_PV"     source="DMC02:F.EGU"                	dbrtype="DBR_STRING"    description="aperture_x_units"/>
+    <Attribute name="aperture_x_offset"              type="EPICS_PV"     source="DMC02:F.OFF"                	dbrtype="DBR_DOUBLE"    description="aperture_x_offset"/>
+    <Attribute name="aperture_y"                     type="EPICS_PV"     source="apx1:m1.RBV"                	dbrtype="DBR_DOUBLE"    description="aperture_y"/>
+    <Attribute name="aperture_y_units"               type="EPICS_PV"     source="apx1:m1.EGU"                	dbrtype="DBR_STRING"    description="aperture_y_units"/>
+    <Attribute name="aperture_y_offset"              type="EPICS_PV"     source="apx1:m1.OFF"                	dbrtype="DBR_DOUBLE"    description="aperture_y_offset"/>
+    -->
+
+    <!-- Process group -->
+    <Attribute name="image_exposure_time"          type="EPICS_PV"     source="TELE1:cam1:AcquireTime_RBV"      dbrtype="DBR_DOUBLE"    description="image_exposure_time"/>
+    <Attribute name="image_is_complete"            type="EPICS_PV"     source="TELE1:cam1:Acquire"              dbrtype="DBR_INT"       description="image_is_complete"/>
+    <Attribute name="image_theta"                  type="EPICS_PV"     source="apx1:m1"                         dbrtype="DBR_DOUBLE"    description="image_theta"/>
+    
+    <Attribute name="angular_step"                 type="EPICS_PV"     source="apx1:scan1.P1SI"               	dbrtype="DBR_DOUBLE"    description="angular_step"/>
+    <Attribute name="number_of_projections"        type="EPICS_PV"     source="apx1:scan1.NPTS"                 dbrtype="DBR_LONG"      description="number_of_projections"/>
+    <Attribute name="rotation_start_angle"         type="EPICS_PV"     source="apx1:scan1.P1SP"               	dbrtype="DBR_DOUBLE"    description="rotation_start_angle"/>
+    <Attribute name="rotation_end_angle"           type="EPICS_PV"     source="apx1:scan1.P1EP"               	dbrtype="DBR_DOUBLE"    description="rotation_end_angle"/>
+    <!-- System-specific parameters -->
+    <Attribute name="scan_mode"                    type="EPICS_PV"     source="apx1:TomoScan:ScanMode"          dbrtype="DBR_STRING"    description="scan_mode"/>
+    <Attribute name="contrast_mode"                type="EPICS_PV"     source="apx1:TomoScan:ContrastMode"      dbrtype="DBR_STRING"    description="contrast_mode"/>
+    <Attribute name="system_type"                  type="EPICS_PV"     source="apx1:SystemType"                 dbrtype="DBR_STRING"    description="system_type"/>
+    </Attributes>

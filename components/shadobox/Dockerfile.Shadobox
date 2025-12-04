@@ -1,0 +1,132 @@
+ARG REMOTE_TAG
+
+FROM ubuntu:18.04 AS epics
+
+# Set EPICS environment variables
+ENV PATH=${PATH}:/opt/epics/base/bin/linux-x86_64:/opt/epics/synApps/support/utils:/opt/epics/extensions/bin/linux-x86_64
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Run some updates and install EPICS dependencies
+RUN apt-get update && apt-get install -y \
+    autoconf \
+    build-essential \
+    cmake \
+    ethtool \
+    expect \
+    git \
+    iputils-ping \
+    libcap2 \
+    libglade2-dev \
+    libgtk-3-dev \
+    libnet1-dev \
+    libpcap0.8-dev \
+    libreadline-dev \
+    libtool \
+    libxext-dev \
+    libusb-dev \
+    libusb-1.0-0-dev \
+    libx11-dev \
+    libzmq3-dev \
+    iproute2 \
+    pkg-config \
+    re2c \
+    screen \
+    sudo \
+    tzdata \
+    usbutils \
+    vim \
+    wget && \
+    mkdir -p /opt/epics
+
+# Install procServ to run the IOC in the background with telnet connection
+WORKDIR /opt
+RUN wget https://github.com/ralphlange/procServ/releases/download/v2.8.0/procServ-2.8.0.tar.gz && \
+    tar xvf procServ-2.8.0.tar.gz
+WORKDIR /opt/procServ-2.8.0
+RUN sh configure --enable-access-from-anywhere && \
+    make && make install && \
+    cd ..; rm -rf procServ-2.8.0*
+
+# Compile EPICS base
+WORKDIR /opt/epics
+RUN wget https://epics.anl.gov/download/base/base-3.15.6.tar.gz && \
+    tar xvzf base-3.15.6.tar.gz && \
+    ln -sf base-3.15.6 base
+WORKDIR /opt/epics/base
+RUN make clean && make -j
+WORKDIR /opt/epics
+
+ARG SIGRAY_GID=1000
+RUN addgroup --gid $SIGRAY_GID sigray && \
+    adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+
+FROM epics AS shadobox-base
+
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Compile synApps from frozen file
+COPY --chown=sigray:sigray ../assemble_synApps.sh /opt/epics
+RUN /bin/bash assemble_synApps.sh
+WORKDIR /opt/epics/synApps/support
+RUN make 
+
+# Copy over and install driver
+COPY --chown=sigray:sigray ../DALSA /opt/DALSA
+WORKDIR /opt/DALSA
+RUN ./corinstall
+# Compile some useful examples
+ENV GENICAM_ROOT=/opt/genicam_v3_0  
+ENV GENICAM_ROOT_V3_0=/opt/genicam_v3_0  
+ENV GENICAM_CACHE=/var/opt/genicam/xml/cache  
+ENV GENICAM_LOG_CONFIG=/opt/genicam_v3_0/log/config-unix  
+ENV GIGEV_XML_DOWNLOAD=/usr/dalsa/GigeV
+WORKDIR /opt/DALSA/GigeV/examples
+RUN cd dump_features && make && \
+    cd ../gevconsoledemo && make && \
+    cd ../genicam_c_demo && make
+
+# Clone necessary logging package
+WORKDIR /opt
+RUN git clone https://github.com/gabime/spdlog.git spdlog
+RUN cd spdlog && git reset --hard v1.11.0
+WORKDIR /opt/spdlog/build
+RUN cmake .. && make -j
+
+# Clone necessary IOC from BitBucket
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1
+ARG BITBUCKET_APP_PASSWORD
+ARG breakpt
+RUN git clone https://sigraydeployment:$BITBUCKET_APP_PASSWORD@bitbucket.org/sigray/adteledyne.git ADTeledyne
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne
+RUN make clean && make
+
+# Clone the defect files repository
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne/teledyneSupport/defect_correction_data
+RUN git clone https://sigraydeployment:$BITBUCKET_APP_PASSWORD@bitbucket.org/sigray/shadobox_config_files.git
+
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne
+RUN mkdir -p log
+RUN mkdir -p autosave
+RUN mkdir -p /opt/epics/fly_scan
+
+# Add a generic camera_properties iocsh and generic script for switching to the correct defect files
+COPY --chown=sigray:sigray camera_properties.iocsh .
+COPY --chown=sigray:sigray start_iocs.sh .
+
+# Print all PVs
+RUN echo "dbl > all_pvs.txt" >> /opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne/st.cmd
+
+
+# FROM sigray/shadobox:$REMOTE_TAG-base AS shadobox-variation
+
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne
+
+# Make sure user sigray can read and write to the IOC
+RUN chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-R3-12-1/ADTeledyne
+RUN chown -R sigray:sigray /opt/epics/fly_scan
+
+#log in as sigray
+USER sigray

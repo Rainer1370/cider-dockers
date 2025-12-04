@@ -1,0 +1,4 @@
+file "basic_motor_settings.req" P=$(P), M=m1
+file "basic_motor_settings.req" P=$(P), M=m2
+file "basic_motor_settings.req" P=$(P), M=m3
+file "basic_motor_settings.req" P=$(P), M=m4

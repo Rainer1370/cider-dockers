@@ -1,0 +1,4365 @@
+pxm1:scan1.ATIME 0
+pxm1:scan1.COPYTO 0
+pxm1:scan1.AAWAIT 1
+pxm1:scan1.FLNK 0
+pxm1:scan1.NPTS 1
+pxm1:scan1.ACQT 0
+pxm1:scan1.ACQM 0
+pxm1:scan1.PASM 0
+pxm1:scan1.BSPV scanseq:userStringSeq1.PROC
+pxm1:scan1.BSCD 1
+pxm1:scan1.BSWAIT 0
+pxm1:scan1.ASPV scanseq:userStringSeq2.PROC
+pxm1:scan1.ASCD 0
+pxm1:scan1.ASWAIT 0
+pxm1:scan1.T1PV pxm1:dmm:D1:done_read.VAL
+pxm1:scan1.T1CD 1
+pxm1:scan1.T2PV 
+pxm1:scan1.T2CD 1
+pxm1:scan1.T3PV 
+pxm1:scan1.T3CD 1
+pxm1:scan1.T4PV 
+pxm1:scan1.T4CD 1
+pxm1:scan1.P1PV 
+pxm1:scan1.R1PV 
+pxm1:scan1.P1SM 0
+pxm1:scan1.P1SP -10
+pxm1:scan1.P1EP 10
+pxm1:scan1.P1AR 1
+pxm1:scan1.P2PV 
+pxm1:scan1.R2PV 
+pxm1:scan1.P2SM 0
+pxm1:scan1.P2SP 0
+pxm1:scan1.P2EP 0
+pxm1:scan1.P2AR 0
+pxm1:scan1.P3PV 
+pxm1:scan1.R3PV 
+pxm1:scan1.P3SM 0
+pxm1:scan1.P3SP 0
+pxm1:scan1.P3EP 0
+pxm1:scan1.P3AR 0
+pxm1:scan1.P4PV 
+pxm1:scan1.R4PV 
+pxm1:scan1.P4SM 0
+pxm1:scan1.P4SP 0
+pxm1:scan1.P4EP 0
+pxm1:scan1.P4AR 0
+pxm1:scan1.PDLY 0.2
+pxm1:scan1.DDLY 0
+pxm1:scan1.REFD 1
+pxm1:scan1.AWCT 0
+pxm1:scan1.A1PV 
+pxm1:scan1.A1CD 1
+pxm1:scan1.D01PV pxm1:dmm:D1:Ch10_raw.VAL
+pxm1:scan1.D02PV 
+pxm1:scan1.D03PV 
+pxm1:scan1.D04PV 
+pxm1:scan1.D05PV 
+pxm1:scan1.D06PV 
+pxm1:scan1.D07PV 
+pxm1:scan1.D08PV 
+pxm1:scan1.D09PV 
+pxm1:scan1.D10PV 
+pxm1:scan1.D11PV 
+pxm1:scan1.D12PV 
+pxm1:scan1.D13PV 
+pxm1:scan1.D14PV 
+pxm1:scan1.D15PV 
+pxm1:scan1.D16PV 
+pxm1:scan1.D17PV 
+pxm1:scan1.D18PV 
+pxm1:scan1.D19PV 
+pxm1:scan1.D20PV 
+pxm1:scan1.D21PV 
+pxm1:scan1.D22PV 
+pxm1:scan1.D23PV 
+pxm1:scan1.D24PV 
+pxm1:scan1.D25PV 
+pxm1:scan1.D26PV 
+pxm1:scan1.D27PV 
+pxm1:scan1.D28PV 
+pxm1:scan1.D29PV 
+pxm1:scan1.D30PV 
+pxm1:scan1.D31PV 
+pxm1:scan1.D32PV 
+pxm1:scan1.D33PV 
+pxm1:scan1.D34PV 
+pxm1:scan1.D35PV 
+pxm1:scan1.D36PV 
+pxm1:scan1.D37PV 
+pxm1:scan1.D38PV 
+pxm1:scan1.D39PV 
+pxm1:scan1.D40PV 
+pxm1:scan1.D41PV 
+pxm1:scan1.D42PV 
+pxm1:scan1.D43PV 
+pxm1:scan1.D44PV 
+pxm1:scan1.D45PV 
+pxm1:scan1.D46PV 
+pxm1:scan1.D47PV 
+pxm1:scan1.D48PV 
+pxm1:scan1.D49PV 
+pxm1:scan1.D50PV 
+pxm1:scan1.D51PV 
+pxm1:scan1.D52PV 
+pxm1:scan1.D53PV 
+pxm1:scan1.D54PV 
+pxm1:scan1.D55PV 
+pxm1:scan1.D56PV 
+pxm1:scan1.D57PV 
+pxm1:scan1.D58PV 
+pxm1:scan1.D59PV 
+pxm1:scan1.D60PV 
+pxm1:scan1.D61PV 
+pxm1:scan1.D62PV 
+pxm1:scan1.D63PV 
+pxm1:scan1.D64PV 
+pxm1:scan1.D65PV 
+pxm1:scan1.D66PV 
+pxm1:scan1.D67PV 
+pxm1:scan1.D68PV 
+pxm1:scan1.D69PV 
+pxm1:scan1.D70PV 
+pxm1:scan2.ATIME 0
+pxm1:scan2.COPYTO 0
+pxm1:scan2.AAWAIT 1
+pxm1:scan2.FLNK 0
+pxm1:scan2.NPTS 881
+pxm1:scan2.ACQT 0
+pxm1:scan2.ACQM 0
+pxm1:scan2.PASM 2
+pxm1:scan2.BSPV 
+pxm1:scan2.BSCD 1
+pxm1:scan2.BSWAIT 0
+pxm1:scan2.ASPV 
+pxm1:scan2.ASCD 1
+pxm1:scan2.ASWAIT 0
+pxm1:scan2.T1PV pxm1:scan1.EXSC
+pxm1:scan2.T1CD 1
+pxm1:scan2.T2PV 
+pxm1:scan2.T2CD 1
+pxm1:scan2.T3PV 
+pxm1:scan2.T3CD 1
+pxm1:scan2.T4PV 
+pxm1:scan2.T4CD 1
+pxm1:scan2.P1PV pxm1:PM1.VAL
+pxm1:scan2.R1PV 
+pxm1:scan2.P1SM 0
+pxm1:scan2.P1SP 2.55
+pxm1:scan2.P1EP -2.55
+pxm1:scan2.P1AR 1
+pxm1:scan2.P2PV DMC01:B.VAL
+pxm1:scan2.R2PV 
+pxm1:scan2.P2SM 0
+pxm1:scan2.P2SP -6.618155
+pxm1:scan2.P2EP -6.618155
+pxm1:scan2.P2AR 0
+pxm1:scan2.P3PV 
+pxm1:scan2.R3PV 
+pxm1:scan2.P3SM 0
+pxm1:scan2.P3SP 0
+pxm1:scan2.P3EP 0
+pxm1:scan2.P3AR 0
+pxm1:scan2.P4PV 
+pxm1:scan2.R4PV 
+pxm1:scan2.P4SM 0
+pxm1:scan2.P4SP 0
+pxm1:scan2.P4EP 0
+pxm1:scan2.P4AR 0
+pxm1:scan2.PDLY 0.2
+pxm1:scan2.DDLY 0
+pxm1:scan2.REFD 1
+pxm1:scan2.AWCT 0
+pxm1:scan2.A1PV 
+pxm1:scan2.A1CD 1
+pxm1:scan2.D01PV 
+pxm1:scan2.D02PV 
+pxm1:scan2.D03PV 
+pxm1:scan2.D04PV 
+pxm1:scan2.D05PV 
+pxm1:scan2.D06PV 
+pxm1:scan2.D07PV 
+pxm1:scan2.D08PV 
+pxm1:scan2.D09PV 
+pxm1:scan2.D10PV 
+pxm1:scan2.D11PV 
+pxm1:scan2.D12PV 
+pxm1:scan2.D13PV 
+pxm1:scan2.D14PV 
+pxm1:scan2.D15PV 
+pxm1:scan2.D16PV 
+pxm1:scan2.D17PV 
+pxm1:scan2.D18PV 
+pxm1:scan2.D19PV 
+pxm1:scan2.D20PV 
+pxm1:scan2.D21PV 
+pxm1:scan2.D22PV 
+pxm1:scan2.D23PV 
+pxm1:scan2.D24PV 
+pxm1:scan2.D25PV 
+pxm1:scan2.D26PV 
+pxm1:scan2.D27PV 
+pxm1:scan2.D28PV 
+pxm1:scan2.D29PV 
+pxm1:scan2.D30PV 
+pxm1:scan2.D31PV 
+pxm1:scan2.D32PV 
+pxm1:scan2.D33PV 
+pxm1:scan2.D34PV 
+pxm1:scan2.D35PV 
+pxm1:scan2.D36PV 
+pxm1:scan2.D37PV 
+pxm1:scan2.D38PV 
+pxm1:scan2.D39PV 
+pxm1:scan2.D40PV 
+pxm1:scan2.D41PV 
+pxm1:scan2.D42PV 
+pxm1:scan2.D43PV 
+pxm1:scan2.D44PV 
+pxm1:scan2.D45PV 
+pxm1:scan2.D46PV 
+pxm1:scan2.D47PV 
+pxm1:scan2.D48PV 
+pxm1:scan2.D49PV 
+pxm1:scan2.D50PV 
+pxm1:scan2.D51PV 
+pxm1:scan2.D52PV 
+pxm1:scan2.D53PV 
+pxm1:scan2.D54PV 
+pxm1:scan2.D55PV 
+pxm1:scan2.D56PV 
+pxm1:scan2.D57PV 
+pxm1:scan2.D58PV 
+pxm1:scan2.D59PV 
+pxm1:scan2.D60PV 
+pxm1:scan2.D61PV 
+pxm1:scan2.D62PV 
+pxm1:scan2.D63PV 
+pxm1:scan2.D64PV 
+pxm1:scan2.D65PV 
+pxm1:scan2.D66PV 
+pxm1:scan2.D67PV 
+pxm1:scan2.D68PV 
+pxm1:scan2.D69PV 
+pxm1:scan2.D70PV 
+pxm1:scan3.ATIME 0
+pxm1:scan3.COPYTO 0
+pxm1:scan3.AAWAIT 1
+pxm1:scan3.FLNK 0
+pxm1:scan3.NPTS 10
+pxm1:scan3.ACQT 0
+pxm1:scan3.ACQM 0
+pxm1:scan3.PASM 0
+pxm1:scan3.BSPV 
+pxm1:scan3.BSCD 1
+pxm1:scan3.BSWAIT 0
+pxm1:scan3.ASPV 
+pxm1:scan3.ASCD 1
+pxm1:scan3.ASWAIT 0
+pxm1:scan3.T1PV pxm1:scan2.EXSC
+pxm1:scan3.T1CD 1
+pxm1:scan3.T2PV 
+pxm1:scan3.T2CD 1
+pxm1:scan3.T3PV 
+pxm1:scan3.T3CD 1
+pxm1:scan3.T4PV 
+pxm1:scan3.T4CD 1
+pxm1:scan3.P1PV 
+pxm1:scan3.R1PV 
+pxm1:scan3.P1SM 0
+pxm1:scan3.P1SP 0
+pxm1:scan3.P1EP 0
+pxm1:scan3.P1AR 0
+pxm1:scan3.P2PV 
+pxm1:scan3.R2PV 
+pxm1:scan3.P2SM 0
+pxm1:scan3.P2SP 0
+pxm1:scan3.P2EP 0
+pxm1:scan3.P2AR 0
+pxm1:scan3.P3PV 
+pxm1:scan3.R3PV 
+pxm1:scan3.P3SM 0
+pxm1:scan3.P3SP 0
+pxm1:scan3.P3EP 0
+pxm1:scan3.P3AR 0
+pxm1:scan3.P4PV 
+pxm1:scan3.R4PV 
+pxm1:scan3.P4SM 0
+pxm1:scan3.P4SP 0
+pxm1:scan3.P4EP 0
+pxm1:scan3.P4AR 0
+pxm1:scan3.PDLY 0
+pxm1:scan3.DDLY 0
+pxm1:scan3.REFD 1
+pxm1:scan3.AWCT 0
+pxm1:scan3.A1PV 
+pxm1:scan3.A1CD 1
+pxm1:scan3.D01PV 
+pxm1:scan3.D02PV 
+pxm1:scan3.D03PV 
+pxm1:scan3.D04PV 
+pxm1:scan3.D05PV 
+pxm1:scan3.D06PV 
+pxm1:scan3.D07PV 
+pxm1:scan3.D08PV 
+pxm1:scan3.D09PV 
+pxm1:scan3.D10PV 
+pxm1:scan3.D11PV 
+pxm1:scan3.D12PV 
+pxm1:scan3.D13PV 
+pxm1:scan3.D14PV 
+pxm1:scan3.D15PV 
+pxm1:scan3.D16PV 
+pxm1:scan3.D17PV 
+pxm1:scan3.D18PV 
+pxm1:scan3.D19PV 
+pxm1:scan3.D20PV 
+pxm1:scan3.D21PV 
+pxm1:scan3.D22PV 
+pxm1:scan3.D23PV 
+pxm1:scan3.D24PV 
+pxm1:scan3.D25PV 
+pxm1:scan3.D26PV 
+pxm1:scan3.D27PV 
+pxm1:scan3.D28PV 
+pxm1:scan3.D29PV 
+pxm1:scan3.D30PV 
+pxm1:scan3.D31PV 
+pxm1:scan3.D32PV 
+pxm1:scan3.D33PV 
+pxm1:scan3.D34PV 
+pxm1:scan3.D35PV 
+pxm1:scan3.D36PV 
+pxm1:scan3.D37PV 
+pxm1:scan3.D38PV 
+pxm1:scan3.D39PV 
+pxm1:scan3.D40PV 
+pxm1:scan3.D41PV 
+pxm1:scan3.D42PV 
+pxm1:scan3.D43PV 
+pxm1:scan3.D44PV 
+pxm1:scan3.D45PV 
+pxm1:scan3.D46PV 
+pxm1:scan3.D47PV 
+pxm1:scan3.D48PV 
+pxm1:scan3.D49PV 
+pxm1:scan3.D50PV 
+pxm1:scan3.D51PV 
+pxm1:scan3.D52PV 
+pxm1:scan3.D53PV 
+pxm1:scan3.D54PV 
+pxm1:scan3.D55PV 
+pxm1:scan3.D56PV 
+pxm1:scan3.D57PV 
+pxm1:scan3.D58PV 
+pxm1:scan3.D59PV 
+pxm1:scan3.D60PV 
+pxm1:scan3.D61PV 
+pxm1:scan3.D62PV 
+pxm1:scan3.D63PV 
+pxm1:scan3.D64PV 
+pxm1:scan3.D65PV 
+pxm1:scan3.D66PV 
+pxm1:scan3.D67PV 
+pxm1:scan3.D68PV 
+pxm1:scan3.D69PV 
+pxm1:scan3.D70PV 
+pxm1:scan4.ATIME 0
+pxm1:scan4.COPYTO 0
+pxm1:scan4.AAWAIT 1
+pxm1:scan4.FLNK 0
+pxm1:scan4.NPTS 10
+pxm1:scan4.ACQT 0
+pxm1:scan4.ACQM 0
+pxm1:scan4.PASM 0
+pxm1:scan4.BSPV 
+pxm1:scan4.BSCD 1
+pxm1:scan4.BSWAIT 0
+pxm1:scan4.ASPV 
+pxm1:scan4.ASCD 1
+pxm1:scan4.ASWAIT 0
+pxm1:scan4.T1PV pxm1:scan3.EXSC
+pxm1:scan4.T1CD 1
+pxm1:scan4.T2PV 
+pxm1:scan4.T2CD 1
+pxm1:scan4.T3PV 
+pxm1:scan4.T3CD 1
+pxm1:scan4.T4PV 
+pxm1:scan4.T4CD 1
+pxm1:scan4.P1PV 
+pxm1:scan4.R1PV 
+pxm1:scan4.P1SM 0
+pxm1:scan4.P1SP 0
+pxm1:scan4.P1EP 0
+pxm1:scan4.P1AR 0
+pxm1:scan4.P2PV 
+pxm1:scan4.R2PV 
+pxm1:scan4.P2SM 0
+pxm1:scan4.P2SP 0
+pxm1:scan4.P2EP 0
+pxm1:scan4.P2AR 0
+pxm1:scan4.P3PV 
+pxm1:scan4.R3PV 
+pxm1:scan4.P3SM 0
+pxm1:scan4.P3SP 0
+pxm1:scan4.P3EP 0
+pxm1:scan4.P3AR 0
+pxm1:scan4.P4PV 
+pxm1:scan4.R4PV 
+pxm1:scan4.P4SM 0
+pxm1:scan4.P4SP 0
+pxm1:scan4.P4EP 0
+pxm1:scan4.P4AR 0
+pxm1:scan4.PDLY 0
+pxm1:scan4.DDLY 0
+pxm1:scan4.REFD 1
+pxm1:scan4.AWCT 0
+pxm1:scan4.A1PV 
+pxm1:scan4.A1CD 1
+pxm1:scan4.D01PV 
+pxm1:scan4.D02PV 
+pxm1:scan4.D03PV 
+pxm1:scan4.D04PV 
+pxm1:scan4.D05PV 
+pxm1:scan4.D06PV 
+pxm1:scan4.D07PV 
+pxm1:scan4.D08PV 
+pxm1:scan4.D09PV 
+pxm1:scan4.D10PV 
+pxm1:scan4.D11PV 
+pxm1:scan4.D12PV 
+pxm1:scan4.D13PV 
+pxm1:scan4.D14PV 
+pxm1:scan4.D15PV 
+pxm1:scan4.D16PV 
+pxm1:scan4.D17PV 
+pxm1:scan4.D18PV 
+pxm1:scan4.D19PV 
+pxm1:scan4.D20PV 
+pxm1:scan4.D21PV 
+pxm1:scan4.D22PV 
+pxm1:scan4.D23PV 
+pxm1:scan4.D24PV 
+pxm1:scan4.D25PV 
+pxm1:scan4.D26PV 
+pxm1:scan4.D27PV 
+pxm1:scan4.D28PV 
+pxm1:scan4.D29PV 
+pxm1:scan4.D30PV 
+pxm1:scan4.D31PV 
+pxm1:scan4.D32PV 
+pxm1:scan4.D33PV 
+pxm1:scan4.D34PV 
+pxm1:scan4.D35PV 
+pxm1:scan4.D36PV 
+pxm1:scan4.D37PV 
+pxm1:scan4.D38PV 
+pxm1:scan4.D39PV 
+pxm1:scan4.D40PV 
+pxm1:scan4.D41PV 
+pxm1:scan4.D42PV 
+pxm1:scan4.D43PV 
+pxm1:scan4.D44PV 
+pxm1:scan4.D45PV 
+pxm1:scan4.D46PV 
+pxm1:scan4.D47PV 
+pxm1:scan4.D48PV 
+pxm1:scan4.D49PV 
+pxm1:scan4.D50PV 
+pxm1:scan4.D51PV 
+pxm1:scan4.D52PV 
+pxm1:scan4.D53PV 
+pxm1:scan4.D54PV 
+pxm1:scan4.D55PV 
+pxm1:scan4.D56PV 
+pxm1:scan4.D57PV 
+pxm1:scan4.D58PV 
+pxm1:scan4.D59PV 
+pxm1:scan4.D60PV 
+pxm1:scan4.D61PV 
+pxm1:scan4.D62PV 
+pxm1:scan4.D63PV 
+pxm1:scan4.D64PV 
+pxm1:scan4.D65PV 
+pxm1:scan4.D66PV 
+pxm1:scan4.D67PV 
+pxm1:scan4.D68PV 
+pxm1:scan4.D69PV 
+pxm1:scan4.D70PV 
+pxm1:scanH.ATIME 0
+pxm1:scanH.COPYTO 0
+pxm1:scanH.AAWAIT 1
+pxm1:scanH.FLNK 0
+pxm1:scanH.NPTS 10
+pxm1:scanH.ACQT 1
+pxm1:scanH.ACQM 0
+pxm1:scanH.PASM 0
+pxm1:scanH.BSPV 
+pxm1:scanH.BSCD 1
+pxm1:scanH.BSWAIT 0
+pxm1:scanH.ASPV 
+pxm1:scanH.ASCD 1
+pxm1:scanH.ASWAIT 0
+pxm1:scanH.T1PV XSPRESS3-EXAMPLE:det1:Acquire
+pxm1:scanH.T1CD 1
+pxm1:scanH.T2PV 
+pxm1:scanH.T2CD 1
+pxm1:scanH.T3PV 
+pxm1:scanH.T3CD 1
+pxm1:scanH.T4PV 
+pxm1:scanH.T4CD 1
+pxm1:scanH.P1PV 
+pxm1:scanH.R1PV 
+pxm1:scanH.P1SM 0
+pxm1:scanH.P1SP 0
+pxm1:scanH.P1EP 0
+pxm1:scanH.P1AR 0
+pxm1:scanH.P2PV 
+pxm1:scanH.R2PV 
+pxm1:scanH.P2SM 0
+pxm1:scanH.P2SP 0
+pxm1:scanH.P2EP 0
+pxm1:scanH.P2AR 0
+pxm1:scanH.P3PV 
+pxm1:scanH.R3PV 
+pxm1:scanH.P3SM 0
+pxm1:scanH.P3SP 0
+pxm1:scanH.P3EP 0
+pxm1:scanH.P3AR 0
+pxm1:scanH.P4PV 
+pxm1:scanH.R4PV 
+pxm1:scanH.P4SM 0
+pxm1:scanH.P4SP 0
+pxm1:scanH.P4EP 0
+pxm1:scanH.P4AR 0
+pxm1:scanH.PDLY 0
+pxm1:scanH.DDLY 0
+pxm1:scanH.REFD 1
+pxm1:scanH.AWCT 0
+pxm1:scanH.A1PV 
+pxm1:scanH.A1CD 1
+pxm1:scanH.D01PV 
+pxm1:scanH.D02PV 
+pxm1:scanH.D03PV 
+pxm1:scanH.D04PV 
+pxm1:scanH.D05PV 
+pxm1:scanH.D06PV 
+pxm1:scanH.D07PV 
+pxm1:scanH.D08PV 
+pxm1:scanH.D09PV 
+pxm1:scanH.D10PV 
+pxm1:scanH.D11PV 
+pxm1:scanH.D12PV 
+pxm1:scanH.D13PV 
+pxm1:scanH.D14PV 
+pxm1:scanH.D15PV 
+pxm1:scanH.D16PV 
+pxm1:scanH.D17PV 
+pxm1:scanH.D18PV 
+pxm1:scanH.D19PV 
+pxm1:scanH.D20PV 
+pxm1:scanH.D21PV 
+pxm1:scanH.D22PV 
+pxm1:scanH.D23PV 
+pxm1:scanH.D24PV 
+pxm1:scanH.D25PV 
+pxm1:scanH.D26PV 
+pxm1:scanH.D27PV 
+pxm1:scanH.D28PV 
+pxm1:scanH.D29PV 
+pxm1:scanH.D30PV 
+pxm1:scanH.D31PV 
+pxm1:scanH.D32PV 
+pxm1:scanH.D33PV 
+pxm1:scanH.D34PV 
+pxm1:scanH.D35PV 
+pxm1:scanH.D36PV 
+pxm1:scanH.D37PV 
+pxm1:scanH.D38PV 
+pxm1:scanH.D39PV 
+pxm1:scanH.D40PV 
+pxm1:scanH.D41PV 
+pxm1:scanH.D42PV 
+pxm1:scanH.D43PV 
+pxm1:scanH.D44PV 
+pxm1:scanH.D45PV 
+pxm1:scanH.D46PV 
+pxm1:scanH.D47PV 
+pxm1:scanH.D48PV 
+pxm1:scanH.D49PV 
+pxm1:scanH.D50PV 
+pxm1:scanH.D51PV 
+pxm1:scanH.D52PV 
+pxm1:scanH.D53PV 
+pxm1:scanH.D54PV 
+pxm1:scanH.D55PV 
+pxm1:scanH.D56PV 
+pxm1:scanH.D57PV 
+pxm1:scanH.D58PV 
+pxm1:scanH.D59PV 
+pxm1:scanH.D60PV 
+pxm1:scanH.D61PV 
+pxm1:scanH.D62PV 
+pxm1:scanH.D63PV 
+pxm1:scanH.D64PV 
+pxm1:scanH.D65PV 
+pxm1:scanH.D66PV 
+pxm1:scanH.D67PV 
+pxm1:scanH.D68PV 
+pxm1:scanH.D69PV 
+pxm1:scanH.D70PV 
+pxm1:saveData_fileSystem /data1
+pxm1:saveData_subDir 
+pxm1:saveData_baseName Test
+pxm1:saveData_scanNumber 1050
+pxm1:saveData_realTime1D 0
+pxm1:saveData_maxAllowedRetries 10
+pxm1:saveData_retryWaitInSecs 15
+pxm1:dmm:D1:dmm_chan.VAL 0
+pxm1:dmm:D1:ch_mode_sel.VAL 6
+pxm1:dmm:D1:init_string.VAL *rst
+pxm1:dmm:D1:onesh_cont.VAL 0
+pxm1:dmm:D1:single_multi.VAL 0
+pxm1:dmm:D1:scanner.SCAN 5
+pxm1:dmm:D1:Dmm_raw.DESC Dmm raw desc
+pxm1:dmm:D1:Dmm_calc.DESC Dmm Units
+pxm1:dmm:D1:Dmm_calc.PREC 4
+pxm1:dmm:D1:Dmm_calc.SCAN 0
+pxm1:dmm:D1:Dmm_calc.CALC A
+pxm1:dmm:D1:Dmm_calc.INPA pxm1:dmm:D1:Dmm_raw.VAL NPP NMS
+pxm1:dmm:D1:Dmm_calc.INPB 
+pxm1:dmm:D1:Dmm_calc.INPC 
+pxm1:dmm:D1:Dmm_calc.INPD 
+pxm1:dmm:D1:Dmm_calc.INPE 
+pxm1:dmm:D1:Dmm_calc.INPF 
+pxm1:dmm:D1:Dmm_calc.INPG 
+pxm1:dmm:D1:Dmm_calc.INPH 
+pxm1:dmm:D1:Dmm_calc.INPI 
+pxm1:dmm:D1:Dmm_calc.INPJ 
+pxm1:dmm:D1:Dmm_calc.INPK 
+pxm1:dmm:D1:Dmm_calc.INPL 
+pxm1:dmm:D1:Dmm_calc.A 0
+pxm1:dmm:D1:Dmm_calc.B 0
+pxm1:dmm:D1:Dmm_calc.C 0
+pxm1:dmm:D1:Dmm_calc.D 0
+pxm1:dmm:D1:Dmm_calc.E 0
+pxm1:dmm:D1:Dmm_calc.F 0
+pxm1:dmm:D1:Dmm_calc.G 0
+pxm1:dmm:D1:Dmm_calc.H 0
+pxm1:dmm:D1:Dmm_calc.I 0
+pxm1:dmm:D1:Dmm_calc.J 0
+pxm1:dmm:D1:Dmm_calc.K 0
+pxm1:dmm:D1:Dmm_calc.L 0
+pxm1:dmm:D1:Ch1_on_off.VAL 0
+pxm1:dmm:D1:ch1_mode_sel.VAL 6
+pxm1:dmm:D1:Ch1_raw.DESC SS2 Readback T
+pxm1:dmm:D1:Ch1_calc.A 0
+pxm1:dmm:D1:Ch1_calc.B 0
+pxm1:dmm:D1:Ch1_calc.C 0
+pxm1:dmm:D1:Ch1_calc.D 0
+pxm1:dmm:D1:Ch1_calc.E 0
+pxm1:dmm:D1:Ch1_calc.F 0
+pxm1:dmm:D1:Ch1_calc.G 0
+pxm1:dmm:D1:Ch1_calc.H 0
+pxm1:dmm:D1:Ch1_calc.I 0
+pxm1:dmm:D1:Ch1_calc.J 0
+pxm1:dmm:D1:Ch1_calc.K 0
+pxm1:dmm:D1:Ch1_calc.L 0
+pxm1:dmm:D1:Ch1_calc.INPA pxm1:dmm:D1:Ch1_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch1_calc.INPB 
+pxm1:dmm:D1:Ch1_calc.INPC 
+pxm1:dmm:D1:Ch1_calc.INPD 
+pxm1:dmm:D1:Ch1_calc.INPE 
+pxm1:dmm:D1:Ch1_calc.INPF 
+pxm1:dmm:D1:Ch1_calc.INPG 
+pxm1:dmm:D1:Ch1_calc.INPH 
+pxm1:dmm:D1:Ch1_calc.INPI 
+pxm1:dmm:D1:Ch1_calc.INPJ 
+pxm1:dmm:D1:Ch1_calc.INPK 
+pxm1:dmm:D1:Ch1_calc.INPL 
+pxm1:dmm:D1:Ch1_calc.CALC$ A
+pxm1:dmm:D1:Ch1_calc.OCAL$ 0
+pxm1:dmm:D1:Ch1_calc.SCAN 0
+pxm1:dmm:D1:Ch1_calc.PREC 4
+pxm1:dmm:D1:Ch1_calc.ODLY 0
+pxm1:dmm:D1:Ch1_calc.OEVT 
+pxm1:dmm:D1:Ch1_calc.OOPT 0
+pxm1:dmm:D1:Ch1_calc.DOPT 0
+pxm1:dmm:D1:Ch1_calc.IVOA 0
+pxm1:dmm:D1:Ch1_calc.IVOV 0
+pxm1:dmm:D1:Ch1_calc.OUT 
+pxm1:dmm:D1:Ch1_calc.FLNK 0
+pxm1:dmm:D1:Ch1_calc.DESC Ch1 Units
+pxm1:dmm:D1:Ch1_calc.EVNT 
+pxm1:dmm:D1:Ch1_calc.EGU 
+pxm1:dmm:D1:Ch2_on_off.VAL 1
+pxm1:dmm:D1:ch2_mode_sel.VAL 0
+pxm1:dmm:D1:Ch2_raw.DESC SS2 Pressure
+pxm1:dmm:D1:Ch2_calc.A 0
+pxm1:dmm:D1:Ch2_calc.B 0
+pxm1:dmm:D1:Ch2_calc.C 0
+pxm1:dmm:D1:Ch2_calc.D 0
+pxm1:dmm:D1:Ch2_calc.E 0
+pxm1:dmm:D1:Ch2_calc.F 0
+pxm1:dmm:D1:Ch2_calc.G 0
+pxm1:dmm:D1:Ch2_calc.H 0
+pxm1:dmm:D1:Ch2_calc.I 0
+pxm1:dmm:D1:Ch2_calc.J 0
+pxm1:dmm:D1:Ch2_calc.K 0
+pxm1:dmm:D1:Ch2_calc.L 0
+pxm1:dmm:D1:Ch2_calc.INPA pxm1:dmm:D1:Ch2_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch2_calc.INPB 
+pxm1:dmm:D1:Ch2_calc.INPC 
+pxm1:dmm:D1:Ch2_calc.INPD 
+pxm1:dmm:D1:Ch2_calc.INPE 
+pxm1:dmm:D1:Ch2_calc.INPF 
+pxm1:dmm:D1:Ch2_calc.INPG 
+pxm1:dmm:D1:Ch2_calc.INPH 
+pxm1:dmm:D1:Ch2_calc.INPI 
+pxm1:dmm:D1:Ch2_calc.INPJ 
+pxm1:dmm:D1:Ch2_calc.INPK 
+pxm1:dmm:D1:Ch2_calc.INPL 
+pxm1:dmm:D1:Ch2_calc.CALC$ A
+pxm1:dmm:D1:Ch2_calc.OCAL$ 0
+pxm1:dmm:D1:Ch2_calc.SCAN 0
+pxm1:dmm:D1:Ch2_calc.PREC 4
+pxm1:dmm:D1:Ch2_calc.ODLY 0
+pxm1:dmm:D1:Ch2_calc.OEVT 
+pxm1:dmm:D1:Ch2_calc.OOPT 0
+pxm1:dmm:D1:Ch2_calc.DOPT 0
+pxm1:dmm:D1:Ch2_calc.IVOA 0
+pxm1:dmm:D1:Ch2_calc.IVOV 0
+pxm1:dmm:D1:Ch2_calc.OUT 
+pxm1:dmm:D1:Ch2_calc.FLNK 0
+pxm1:dmm:D1:Ch2_calc.DESC Ch2 Units
+pxm1:dmm:D1:Ch2_calc.EVNT 
+pxm1:dmm:D1:Ch2_calc.EGU 
+pxm1:dmm:D1:Ch3_on_off.VAL 1
+pxm1:dmm:D1:ch3_mode_sel.VAL 6
+pxm1:dmm:D1:Ch3_raw.DESC SS2 ControlBox T
+pxm1:dmm:D1:Ch3_calc.A 0
+pxm1:dmm:D1:Ch3_calc.B 0
+pxm1:dmm:D1:Ch3_calc.C 0
+pxm1:dmm:D1:Ch3_calc.D 0
+pxm1:dmm:D1:Ch3_calc.E 0
+pxm1:dmm:D1:Ch3_calc.F 0
+pxm1:dmm:D1:Ch3_calc.G 0
+pxm1:dmm:D1:Ch3_calc.H 0
+pxm1:dmm:D1:Ch3_calc.I 0
+pxm1:dmm:D1:Ch3_calc.J 0
+pxm1:dmm:D1:Ch3_calc.K 0
+pxm1:dmm:D1:Ch3_calc.L 0
+pxm1:dmm:D1:Ch3_calc.INPA pxm1:dmm:D1:Ch3_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch3_calc.INPB 
+pxm1:dmm:D1:Ch3_calc.INPC 
+pxm1:dmm:D1:Ch3_calc.INPD 
+pxm1:dmm:D1:Ch3_calc.INPE 
+pxm1:dmm:D1:Ch3_calc.INPF 
+pxm1:dmm:D1:Ch3_calc.INPG 
+pxm1:dmm:D1:Ch3_calc.INPH 
+pxm1:dmm:D1:Ch3_calc.INPI 
+pxm1:dmm:D1:Ch3_calc.INPJ 
+pxm1:dmm:D1:Ch3_calc.INPK 
+pxm1:dmm:D1:Ch3_calc.INPL 
+pxm1:dmm:D1:Ch3_calc.CALC$ A
+pxm1:dmm:D1:Ch3_calc.OCAL$ 0
+pxm1:dmm:D1:Ch3_calc.SCAN 0
+pxm1:dmm:D1:Ch3_calc.PREC 4
+pxm1:dmm:D1:Ch3_calc.ODLY 0
+pxm1:dmm:D1:Ch3_calc.OEVT 
+pxm1:dmm:D1:Ch3_calc.OOPT 0
+pxm1:dmm:D1:Ch3_calc.DOPT 0
+pxm1:dmm:D1:Ch3_calc.IVOA 0
+pxm1:dmm:D1:Ch3_calc.IVOV 0
+pxm1:dmm:D1:Ch3_calc.OUT 
+pxm1:dmm:D1:Ch3_calc.FLNK 0
+pxm1:dmm:D1:Ch3_calc.DESC Ch3 Units
+pxm1:dmm:D1:Ch3_calc.EVNT 
+pxm1:dmm:D1:Ch3_calc.EGU 
+pxm1:dmm:D1:Ch4_on_off.VAL 1
+pxm1:dmm:D1:ch4_mode_sel.VAL 6
+pxm1:dmm:D1:Ch4_raw.DESC SS6 OverTemp T
+pxm1:dmm:D1:Ch4_calc.A 0
+pxm1:dmm:D1:Ch4_calc.B 0
+pxm1:dmm:D1:Ch4_calc.C 0
+pxm1:dmm:D1:Ch4_calc.D 0
+pxm1:dmm:D1:Ch4_calc.E 0
+pxm1:dmm:D1:Ch4_calc.F 0
+pxm1:dmm:D1:Ch4_calc.G 0
+pxm1:dmm:D1:Ch4_calc.H 0
+pxm1:dmm:D1:Ch4_calc.I 0
+pxm1:dmm:D1:Ch4_calc.J 0
+pxm1:dmm:D1:Ch4_calc.K 0
+pxm1:dmm:D1:Ch4_calc.L 0
+pxm1:dmm:D1:Ch4_calc.INPA pxm1:dmm:D1:Ch4_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch4_calc.INPB 
+pxm1:dmm:D1:Ch4_calc.INPC 
+pxm1:dmm:D1:Ch4_calc.INPD 
+pxm1:dmm:D1:Ch4_calc.INPE 
+pxm1:dmm:D1:Ch4_calc.INPF 
+pxm1:dmm:D1:Ch4_calc.INPG 
+pxm1:dmm:D1:Ch4_calc.INPH 
+pxm1:dmm:D1:Ch4_calc.INPI 
+pxm1:dmm:D1:Ch4_calc.INPJ 
+pxm1:dmm:D1:Ch4_calc.INPK 
+pxm1:dmm:D1:Ch4_calc.INPL 
+pxm1:dmm:D1:Ch4_calc.CALC$ A
+pxm1:dmm:D1:Ch4_calc.OCAL$ 0
+pxm1:dmm:D1:Ch4_calc.SCAN 0
+pxm1:dmm:D1:Ch4_calc.PREC 4
+pxm1:dmm:D1:Ch4_calc.ODLY 0
+pxm1:dmm:D1:Ch4_calc.OEVT 
+pxm1:dmm:D1:Ch4_calc.OOPT 0
+pxm1:dmm:D1:Ch4_calc.DOPT 0
+pxm1:dmm:D1:Ch4_calc.IVOA 0
+pxm1:dmm:D1:Ch4_calc.IVOV 0
+pxm1:dmm:D1:Ch4_calc.OUT 
+pxm1:dmm:D1:Ch4_calc.FLNK 0
+pxm1:dmm:D1:Ch4_calc.DESC Ch4 Units
+pxm1:dmm:D1:Ch4_calc.EVNT 
+pxm1:dmm:D1:Ch4_calc.EGU 
+pxm1:dmm:D1:Ch5_on_off.VAL 1
+pxm1:dmm:D1:ch5_mode_sel.VAL 0
+pxm1:dmm:D1:Ch5_raw.DESC SS6 OvenCtrl V
+pxm1:dmm:D1:Ch5_calc.A 0
+pxm1:dmm:D1:Ch5_calc.B 0
+pxm1:dmm:D1:Ch5_calc.C 0
+pxm1:dmm:D1:Ch5_calc.D 0
+pxm1:dmm:D1:Ch5_calc.E 0
+pxm1:dmm:D1:Ch5_calc.F 0
+pxm1:dmm:D1:Ch5_calc.G 0
+pxm1:dmm:D1:Ch5_calc.H 0
+pxm1:dmm:D1:Ch5_calc.I 0
+pxm1:dmm:D1:Ch5_calc.J 0
+pxm1:dmm:D1:Ch5_calc.K 0
+pxm1:dmm:D1:Ch5_calc.L 0
+pxm1:dmm:D1:Ch5_calc.INPA pxm1:dmm:D1:Ch5_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch5_calc.INPB 
+pxm1:dmm:D1:Ch5_calc.INPC 
+pxm1:dmm:D1:Ch5_calc.INPD 
+pxm1:dmm:D1:Ch5_calc.INPE 
+pxm1:dmm:D1:Ch5_calc.INPF 
+pxm1:dmm:D1:Ch5_calc.INPG 
+pxm1:dmm:D1:Ch5_calc.INPH 
+pxm1:dmm:D1:Ch5_calc.INPI 
+pxm1:dmm:D1:Ch5_calc.INPJ 
+pxm1:dmm:D1:Ch5_calc.INPK 
+pxm1:dmm:D1:Ch5_calc.INPL 
+pxm1:dmm:D1:Ch5_calc.CALC$ A
+pxm1:dmm:D1:Ch5_calc.OCAL$ 0
+pxm1:dmm:D1:Ch5_calc.SCAN 0
+pxm1:dmm:D1:Ch5_calc.PREC 4
+pxm1:dmm:D1:Ch5_calc.ODLY 0
+pxm1:dmm:D1:Ch5_calc.OEVT 
+pxm1:dmm:D1:Ch5_calc.OOPT 0
+pxm1:dmm:D1:Ch5_calc.DOPT 0
+pxm1:dmm:D1:Ch5_calc.IVOA 0
+pxm1:dmm:D1:Ch5_calc.IVOV 0
+pxm1:dmm:D1:Ch5_calc.OUT 
+pxm1:dmm:D1:Ch5_calc.FLNK 0
+pxm1:dmm:D1:Ch5_calc.DESC Ch5 Units
+pxm1:dmm:D1:Ch5_calc.EVNT 
+pxm1:dmm:D1:Ch5_calc.EGU 
+pxm1:dmm:D1:Ch6_on_off.VAL 1
+pxm1:dmm:D1:ch6_mode_sel.VAL 6
+pxm1:dmm:D1:Ch6_raw.DESC SS6 Readback Temp
+pxm1:dmm:D1:Ch6_calc.A 0
+pxm1:dmm:D1:Ch6_calc.B 0
+pxm1:dmm:D1:Ch6_calc.C 0
+pxm1:dmm:D1:Ch6_calc.D 0
+pxm1:dmm:D1:Ch6_calc.E 0
+pxm1:dmm:D1:Ch6_calc.F 0
+pxm1:dmm:D1:Ch6_calc.G 0
+pxm1:dmm:D1:Ch6_calc.H 0
+pxm1:dmm:D1:Ch6_calc.I 0
+pxm1:dmm:D1:Ch6_calc.J 0
+pxm1:dmm:D1:Ch6_calc.K 0
+pxm1:dmm:D1:Ch6_calc.L 0
+pxm1:dmm:D1:Ch6_calc.INPA pxm1:dmm:D1:Ch6_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch6_calc.INPB 
+pxm1:dmm:D1:Ch6_calc.INPC 
+pxm1:dmm:D1:Ch6_calc.INPD 
+pxm1:dmm:D1:Ch6_calc.INPE 
+pxm1:dmm:D1:Ch6_calc.INPF 
+pxm1:dmm:D1:Ch6_calc.INPG 
+pxm1:dmm:D1:Ch6_calc.INPH 
+pxm1:dmm:D1:Ch6_calc.INPI 
+pxm1:dmm:D1:Ch6_calc.INPJ 
+pxm1:dmm:D1:Ch6_calc.INPK 
+pxm1:dmm:D1:Ch6_calc.INPL 
+pxm1:dmm:D1:Ch6_calc.CALC$ A
+pxm1:dmm:D1:Ch6_calc.OCAL$ 0
+pxm1:dmm:D1:Ch6_calc.SCAN 0
+pxm1:dmm:D1:Ch6_calc.PREC 4
+pxm1:dmm:D1:Ch6_calc.ODLY 0
+pxm1:dmm:D1:Ch6_calc.OEVT 
+pxm1:dmm:D1:Ch6_calc.OOPT 0
+pxm1:dmm:D1:Ch6_calc.DOPT 0
+pxm1:dmm:D1:Ch6_calc.IVOA 0
+pxm1:dmm:D1:Ch6_calc.IVOV 0
+pxm1:dmm:D1:Ch6_calc.OUT 
+pxm1:dmm:D1:Ch6_calc.FLNK 0
+pxm1:dmm:D1:Ch6_calc.DESC Ch6 Units
+pxm1:dmm:D1:Ch6_calc.EVNT 
+pxm1:dmm:D1:Ch6_calc.EGU 
+pxm1:dmm:D1:Ch7_on_off.VAL 1
+pxm1:dmm:D1:ch7_mode_sel.VAL 0
+pxm1:dmm:D1:Ch7_raw.DESC Ch7 desc
+pxm1:dmm:D1:Ch7_calc.A 0
+pxm1:dmm:D1:Ch7_calc.B 0
+pxm1:dmm:D1:Ch7_calc.C 0
+pxm1:dmm:D1:Ch7_calc.D 0
+pxm1:dmm:D1:Ch7_calc.E 0
+pxm1:dmm:D1:Ch7_calc.F 0
+pxm1:dmm:D1:Ch7_calc.G 0
+pxm1:dmm:D1:Ch7_calc.H 0
+pxm1:dmm:D1:Ch7_calc.I 0
+pxm1:dmm:D1:Ch7_calc.J 0
+pxm1:dmm:D1:Ch7_calc.K 0
+pxm1:dmm:D1:Ch7_calc.L 0
+pxm1:dmm:D1:Ch7_calc.INPA pxm1:dmm:D1:Ch7_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch7_calc.INPB 
+pxm1:dmm:D1:Ch7_calc.INPC 
+pxm1:dmm:D1:Ch7_calc.INPD 
+pxm1:dmm:D1:Ch7_calc.INPE 
+pxm1:dmm:D1:Ch7_calc.INPF 
+pxm1:dmm:D1:Ch7_calc.INPG 
+pxm1:dmm:D1:Ch7_calc.INPH 
+pxm1:dmm:D1:Ch7_calc.INPI 
+pxm1:dmm:D1:Ch7_calc.INPJ 
+pxm1:dmm:D1:Ch7_calc.INPK 
+pxm1:dmm:D1:Ch7_calc.INPL 
+pxm1:dmm:D1:Ch7_calc.CALC$ A
+pxm1:dmm:D1:Ch7_calc.OCAL$ 0
+pxm1:dmm:D1:Ch7_calc.SCAN 0
+pxm1:dmm:D1:Ch7_calc.PREC 4
+pxm1:dmm:D1:Ch7_calc.ODLY 0
+pxm1:dmm:D1:Ch7_calc.OEVT 
+pxm1:dmm:D1:Ch7_calc.OOPT 0
+pxm1:dmm:D1:Ch7_calc.DOPT 0
+pxm1:dmm:D1:Ch7_calc.IVOA 0
+pxm1:dmm:D1:Ch7_calc.IVOV 0
+pxm1:dmm:D1:Ch7_calc.OUT 
+pxm1:dmm:D1:Ch7_calc.FLNK 0
+pxm1:dmm:D1:Ch7_calc.DESC Ch7 Units
+pxm1:dmm:D1:Ch7_calc.EVNT 
+pxm1:dmm:D1:Ch7_calc.EGU 
+pxm1:dmm:D1:Ch8_on_off.VAL 1
+pxm1:dmm:D1:ch8_mode_sel.VAL 6
+pxm1:dmm:D1:Ch8_raw.DESC Rm Tc
+pxm1:dmm:D1:Ch8_calc.A 0
+pxm1:dmm:D1:Ch8_calc.B 0
+pxm1:dmm:D1:Ch8_calc.C 0
+pxm1:dmm:D1:Ch8_calc.D 0
+pxm1:dmm:D1:Ch8_calc.E 0
+pxm1:dmm:D1:Ch8_calc.F 0
+pxm1:dmm:D1:Ch8_calc.G 0
+pxm1:dmm:D1:Ch8_calc.H 0
+pxm1:dmm:D1:Ch8_calc.I 0
+pxm1:dmm:D1:Ch8_calc.J 0
+pxm1:dmm:D1:Ch8_calc.K 0
+pxm1:dmm:D1:Ch8_calc.L 0
+pxm1:dmm:D1:Ch8_calc.INPA pxm1:dmm:D1:Ch8_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch8_calc.INPB 
+pxm1:dmm:D1:Ch8_calc.INPC 
+pxm1:dmm:D1:Ch8_calc.INPD 
+pxm1:dmm:D1:Ch8_calc.INPE 
+pxm1:dmm:D1:Ch8_calc.INPF 
+pxm1:dmm:D1:Ch8_calc.INPG 
+pxm1:dmm:D1:Ch8_calc.INPH 
+pxm1:dmm:D1:Ch8_calc.INPI 
+pxm1:dmm:D1:Ch8_calc.INPJ 
+pxm1:dmm:D1:Ch8_calc.INPK 
+pxm1:dmm:D1:Ch8_calc.INPL 
+pxm1:dmm:D1:Ch8_calc.CALC$ A
+pxm1:dmm:D1:Ch8_calc.OCAL$ 0
+pxm1:dmm:D1:Ch8_calc.SCAN 0
+pxm1:dmm:D1:Ch8_calc.PREC 4
+pxm1:dmm:D1:Ch8_calc.ODLY 0
+pxm1:dmm:D1:Ch8_calc.OEVT 
+pxm1:dmm:D1:Ch8_calc.OOPT 0
+pxm1:dmm:D1:Ch8_calc.DOPT 0
+pxm1:dmm:D1:Ch8_calc.IVOA 0
+pxm1:dmm:D1:Ch8_calc.IVOV 0
+pxm1:dmm:D1:Ch8_calc.OUT 
+pxm1:dmm:D1:Ch8_calc.FLNK 0
+pxm1:dmm:D1:Ch8_calc.DESC Ch8 Units
+pxm1:dmm:D1:Ch8_calc.EVNT 
+pxm1:dmm:D1:Ch8_calc.EGU 
+pxm1:dmm:D1:Ch9_on_off.VAL 1
+pxm1:dmm:D1:ch9_mode_sel.VAL 6
+pxm1:dmm:D1:Ch9_raw.DESC Thermocouple Mapping TC
+pxm1:dmm:D1:Ch9_calc.A 0
+pxm1:dmm:D1:Ch9_calc.B 0
+pxm1:dmm:D1:Ch9_calc.C 0
+pxm1:dmm:D1:Ch9_calc.D 0
+pxm1:dmm:D1:Ch9_calc.E 0
+pxm1:dmm:D1:Ch9_calc.F 0
+pxm1:dmm:D1:Ch9_calc.G 0
+pxm1:dmm:D1:Ch9_calc.H 0
+pxm1:dmm:D1:Ch9_calc.I 0
+pxm1:dmm:D1:Ch9_calc.J 0
+pxm1:dmm:D1:Ch9_calc.K 0
+pxm1:dmm:D1:Ch9_calc.L 0
+pxm1:dmm:D1:Ch9_calc.INPA pxm1:dmm:D1:Ch9_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch9_calc.INPB 
+pxm1:dmm:D1:Ch9_calc.INPC 
+pxm1:dmm:D1:Ch9_calc.INPD 
+pxm1:dmm:D1:Ch9_calc.INPE 
+pxm1:dmm:D1:Ch9_calc.INPF 
+pxm1:dmm:D1:Ch9_calc.INPG 
+pxm1:dmm:D1:Ch9_calc.INPH 
+pxm1:dmm:D1:Ch9_calc.INPI 
+pxm1:dmm:D1:Ch9_calc.INPJ 
+pxm1:dmm:D1:Ch9_calc.INPK 
+pxm1:dmm:D1:Ch9_calc.INPL 
+pxm1:dmm:D1:Ch9_calc.CALC$ A
+pxm1:dmm:D1:Ch9_calc.OCAL$ 0
+pxm1:dmm:D1:Ch9_calc.SCAN 0
+pxm1:dmm:D1:Ch9_calc.PREC 4
+pxm1:dmm:D1:Ch9_calc.ODLY 0
+pxm1:dmm:D1:Ch9_calc.OEVT 
+pxm1:dmm:D1:Ch9_calc.OOPT 0
+pxm1:dmm:D1:Ch9_calc.DOPT 0
+pxm1:dmm:D1:Ch9_calc.IVOA 0
+pxm1:dmm:D1:Ch9_calc.IVOV 0
+pxm1:dmm:D1:Ch9_calc.OUT 
+pxm1:dmm:D1:Ch9_calc.FLNK 0
+pxm1:dmm:D1:Ch9_calc.DESC V
+pxm1:dmm:D1:Ch9_calc.EVNT 
+pxm1:dmm:D1:Ch9_calc.EGU 
+pxm1:dmm:D1:Ch10_on_off.VAL 1
+pxm1:dmm:D1:ch10_mode_sel.VAL 6
+pxm1:dmm:D1:Ch10_raw.DESC map Tc
+pxm1:dmm:D1:Ch10_calc.A 0
+pxm1:dmm:D1:Ch10_calc.B 0
+pxm1:dmm:D1:Ch10_calc.C 0
+pxm1:dmm:D1:Ch10_calc.D 0
+pxm1:dmm:D1:Ch10_calc.E 0
+pxm1:dmm:D1:Ch10_calc.F 0
+pxm1:dmm:D1:Ch10_calc.G 0
+pxm1:dmm:D1:Ch10_calc.H 0
+pxm1:dmm:D1:Ch10_calc.I 0
+pxm1:dmm:D1:Ch10_calc.J 0
+pxm1:dmm:D1:Ch10_calc.K 0
+pxm1:dmm:D1:Ch10_calc.L 0
+pxm1:dmm:D1:Ch10_calc.INPA pxm1:dmm:D1:Ch10_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch10_calc.INPB 
+pxm1:dmm:D1:Ch10_calc.INPC 
+pxm1:dmm:D1:Ch10_calc.INPD 
+pxm1:dmm:D1:Ch10_calc.INPE 
+pxm1:dmm:D1:Ch10_calc.INPF 
+pxm1:dmm:D1:Ch10_calc.INPG 
+pxm1:dmm:D1:Ch10_calc.INPH 
+pxm1:dmm:D1:Ch10_calc.INPI 
+pxm1:dmm:D1:Ch10_calc.INPJ 
+pxm1:dmm:D1:Ch10_calc.INPK 
+pxm1:dmm:D1:Ch10_calc.INPL 
+pxm1:dmm:D1:Ch10_calc.CALC$ A
+pxm1:dmm:D1:Ch10_calc.OCAL$ 0
+pxm1:dmm:D1:Ch10_calc.SCAN 0
+pxm1:dmm:D1:Ch10_calc.PREC 4
+pxm1:dmm:D1:Ch10_calc.ODLY 0
+pxm1:dmm:D1:Ch10_calc.OEVT 
+pxm1:dmm:D1:Ch10_calc.OOPT 0
+pxm1:dmm:D1:Ch10_calc.DOPT 0
+pxm1:dmm:D1:Ch10_calc.IVOA 0
+pxm1:dmm:D1:Ch10_calc.IVOV 0
+pxm1:dmm:D1:Ch10_calc.OUT 
+pxm1:dmm:D1:Ch10_calc.FLNK 0
+pxm1:dmm:D1:Ch10_calc.DESC Ch10 Units
+pxm1:dmm:D1:Ch10_calc.EVNT 
+pxm1:dmm:D1:Ch10_calc.EGU 
+pxm1:dmm:D1:Ch11_on_off.VAL 0
+pxm1:dmm:D1:ch11_mode_sel.VAL 0
+pxm1:dmm:D1:Ch11_raw.DESC Ch11 desc
+pxm1:dmm:D1:Ch11_calc.A 0
+pxm1:dmm:D1:Ch11_calc.B 0
+pxm1:dmm:D1:Ch11_calc.C 0
+pxm1:dmm:D1:Ch11_calc.D 0
+pxm1:dmm:D1:Ch11_calc.E 0
+pxm1:dmm:D1:Ch11_calc.F 0
+pxm1:dmm:D1:Ch11_calc.G 0
+pxm1:dmm:D1:Ch11_calc.H 0
+pxm1:dmm:D1:Ch11_calc.I 0
+pxm1:dmm:D1:Ch11_calc.J 0
+pxm1:dmm:D1:Ch11_calc.K 0
+pxm1:dmm:D1:Ch11_calc.L 0
+pxm1:dmm:D1:Ch11_calc.INPA pxm1:dmm:D1:Ch11_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch11_calc.INPB 
+pxm1:dmm:D1:Ch11_calc.INPC 
+pxm1:dmm:D1:Ch11_calc.INPD 
+pxm1:dmm:D1:Ch11_calc.INPE 
+pxm1:dmm:D1:Ch11_calc.INPF 
+pxm1:dmm:D1:Ch11_calc.INPG 
+pxm1:dmm:D1:Ch11_calc.INPH 
+pxm1:dmm:D1:Ch11_calc.INPI 
+pxm1:dmm:D1:Ch11_calc.INPJ 
+pxm1:dmm:D1:Ch11_calc.INPK 
+pxm1:dmm:D1:Ch11_calc.INPL 
+pxm1:dmm:D1:Ch11_calc.CALC$ A
+pxm1:dmm:D1:Ch11_calc.OCAL$ 0
+pxm1:dmm:D1:Ch11_calc.SCAN 0
+pxm1:dmm:D1:Ch11_calc.PREC 4
+pxm1:dmm:D1:Ch11_calc.ODLY 0
+pxm1:dmm:D1:Ch11_calc.OEVT 
+pxm1:dmm:D1:Ch11_calc.OOPT 0
+pxm1:dmm:D1:Ch11_calc.DOPT 0
+pxm1:dmm:D1:Ch11_calc.IVOA 0
+pxm1:dmm:D1:Ch11_calc.IVOV 0
+pxm1:dmm:D1:Ch11_calc.OUT 
+pxm1:dmm:D1:Ch11_calc.FLNK 0
+pxm1:dmm:D1:Ch11_calc.DESC Ch11 Units
+pxm1:dmm:D1:Ch11_calc.EVNT 
+pxm1:dmm:D1:Ch11_calc.EGU 
+pxm1:dmm:D1:Ch12_on_off.VAL 1
+pxm1:dmm:D1:ch12_mode_sel.VAL 0
+pxm1:dmm:D1:Ch12_raw.DESC Ch12 desc
+pxm1:dmm:D1:Ch12_calc.A 0
+pxm1:dmm:D1:Ch12_calc.B 0
+pxm1:dmm:D1:Ch12_calc.C 0
+pxm1:dmm:D1:Ch12_calc.D 0
+pxm1:dmm:D1:Ch12_calc.E 0
+pxm1:dmm:D1:Ch12_calc.F 0
+pxm1:dmm:D1:Ch12_calc.G 0
+pxm1:dmm:D1:Ch12_calc.H 0
+pxm1:dmm:D1:Ch12_calc.I 0
+pxm1:dmm:D1:Ch12_calc.J 0
+pxm1:dmm:D1:Ch12_calc.K 0
+pxm1:dmm:D1:Ch12_calc.L 0
+pxm1:dmm:D1:Ch12_calc.INPA pxm1:dmm:D1:Ch12_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch12_calc.INPB 
+pxm1:dmm:D1:Ch12_calc.INPC 
+pxm1:dmm:D1:Ch12_calc.INPD 
+pxm1:dmm:D1:Ch12_calc.INPE 
+pxm1:dmm:D1:Ch12_calc.INPF 
+pxm1:dmm:D1:Ch12_calc.INPG 
+pxm1:dmm:D1:Ch12_calc.INPH 
+pxm1:dmm:D1:Ch12_calc.INPI 
+pxm1:dmm:D1:Ch12_calc.INPJ 
+pxm1:dmm:D1:Ch12_calc.INPK 
+pxm1:dmm:D1:Ch12_calc.INPL 
+pxm1:dmm:D1:Ch12_calc.CALC$ A
+pxm1:dmm:D1:Ch12_calc.OCAL$ 0
+pxm1:dmm:D1:Ch12_calc.SCAN 0
+pxm1:dmm:D1:Ch12_calc.PREC 4
+pxm1:dmm:D1:Ch12_calc.ODLY 0
+pxm1:dmm:D1:Ch12_calc.OEVT 
+pxm1:dmm:D1:Ch12_calc.OOPT 0
+pxm1:dmm:D1:Ch12_calc.DOPT 0
+pxm1:dmm:D1:Ch12_calc.IVOA 0
+pxm1:dmm:D1:Ch12_calc.IVOV 0
+pxm1:dmm:D1:Ch12_calc.OUT 
+pxm1:dmm:D1:Ch12_calc.FLNK 0
+pxm1:dmm:D1:Ch12_calc.DESC Ch12 Units
+pxm1:dmm:D1:Ch12_calc.EVNT 
+pxm1:dmm:D1:Ch12_calc.EGU 
+pxm1:dmm:D1:Ch13_on_off.VAL 1
+pxm1:dmm:D1:ch13_mode_sel.VAL 0
+pxm1:dmm:D1:Ch13_raw.DESC Ch13 desc
+pxm1:dmm:D1:Ch13_calc.A 0
+pxm1:dmm:D1:Ch13_calc.B 0
+pxm1:dmm:D1:Ch13_calc.C 0
+pxm1:dmm:D1:Ch13_calc.D 0
+pxm1:dmm:D1:Ch13_calc.E 0
+pxm1:dmm:D1:Ch13_calc.F 0
+pxm1:dmm:D1:Ch13_calc.G 0
+pxm1:dmm:D1:Ch13_calc.H 0
+pxm1:dmm:D1:Ch13_calc.I 0
+pxm1:dmm:D1:Ch13_calc.J 0
+pxm1:dmm:D1:Ch13_calc.K 0
+pxm1:dmm:D1:Ch13_calc.L 0
+pxm1:dmm:D1:Ch13_calc.INPA pxm1:dmm:D1:Ch13_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch13_calc.INPB 
+pxm1:dmm:D1:Ch13_calc.INPC 
+pxm1:dmm:D1:Ch13_calc.INPD 
+pxm1:dmm:D1:Ch13_calc.INPE 
+pxm1:dmm:D1:Ch13_calc.INPF 
+pxm1:dmm:D1:Ch13_calc.INPG 
+pxm1:dmm:D1:Ch13_calc.INPH 
+pxm1:dmm:D1:Ch13_calc.INPI 
+pxm1:dmm:D1:Ch13_calc.INPJ 
+pxm1:dmm:D1:Ch13_calc.INPK 
+pxm1:dmm:D1:Ch13_calc.INPL 
+pxm1:dmm:D1:Ch13_calc.CALC$ A
+pxm1:dmm:D1:Ch13_calc.OCAL$ 0
+pxm1:dmm:D1:Ch13_calc.SCAN 0
+pxm1:dmm:D1:Ch13_calc.PREC 4
+pxm1:dmm:D1:Ch13_calc.ODLY 0
+pxm1:dmm:D1:Ch13_calc.OEVT 
+pxm1:dmm:D1:Ch13_calc.OOPT 0
+pxm1:dmm:D1:Ch13_calc.DOPT 0
+pxm1:dmm:D1:Ch13_calc.IVOA 0
+pxm1:dmm:D1:Ch13_calc.IVOV 0
+pxm1:dmm:D1:Ch13_calc.OUT 
+pxm1:dmm:D1:Ch13_calc.FLNK 0
+pxm1:dmm:D1:Ch13_calc.DESC Ch13 Units
+pxm1:dmm:D1:Ch13_calc.EVNT 
+pxm1:dmm:D1:Ch13_calc.EGU 
+pxm1:dmm:D1:Ch14_on_off.VAL 1
+pxm1:dmm:D1:ch14_mode_sel.VAL 0
+pxm1:dmm:D1:Ch14_raw.DESC Ch14 desc
+pxm1:dmm:D1:Ch14_calc.A 0
+pxm1:dmm:D1:Ch14_calc.B 0
+pxm1:dmm:D1:Ch14_calc.C 0
+pxm1:dmm:D1:Ch14_calc.D 0
+pxm1:dmm:D1:Ch14_calc.E 0
+pxm1:dmm:D1:Ch14_calc.F 0
+pxm1:dmm:D1:Ch14_calc.G 0
+pxm1:dmm:D1:Ch14_calc.H 0
+pxm1:dmm:D1:Ch14_calc.I 0
+pxm1:dmm:D1:Ch14_calc.J 0
+pxm1:dmm:D1:Ch14_calc.K 0
+pxm1:dmm:D1:Ch14_calc.L 0
+pxm1:dmm:D1:Ch14_calc.INPA pxm1:dmm:D1:Ch14_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch14_calc.INPB 
+pxm1:dmm:D1:Ch14_calc.INPC 
+pxm1:dmm:D1:Ch14_calc.INPD 
+pxm1:dmm:D1:Ch14_calc.INPE 
+pxm1:dmm:D1:Ch14_calc.INPF 
+pxm1:dmm:D1:Ch14_calc.INPG 
+pxm1:dmm:D1:Ch14_calc.INPH 
+pxm1:dmm:D1:Ch14_calc.INPI 
+pxm1:dmm:D1:Ch14_calc.INPJ 
+pxm1:dmm:D1:Ch14_calc.INPK 
+pxm1:dmm:D1:Ch14_calc.INPL 
+pxm1:dmm:D1:Ch14_calc.CALC$ A
+pxm1:dmm:D1:Ch14_calc.OCAL$ 0
+pxm1:dmm:D1:Ch14_calc.SCAN 0
+pxm1:dmm:D1:Ch14_calc.PREC 4
+pxm1:dmm:D1:Ch14_calc.ODLY 0
+pxm1:dmm:D1:Ch14_calc.OEVT 
+pxm1:dmm:D1:Ch14_calc.OOPT 0
+pxm1:dmm:D1:Ch14_calc.DOPT 0
+pxm1:dmm:D1:Ch14_calc.IVOA 0
+pxm1:dmm:D1:Ch14_calc.IVOV 0
+pxm1:dmm:D1:Ch14_calc.OUT 
+pxm1:dmm:D1:Ch14_calc.FLNK 0
+pxm1:dmm:D1:Ch14_calc.DESC Ch14 Units
+pxm1:dmm:D1:Ch14_calc.EVNT 
+pxm1:dmm:D1:Ch14_calc.EGU 
+pxm1:dmm:D1:Ch15_on_off.VAL 1
+pxm1:dmm:D1:ch15_mode_sel.VAL 0
+pxm1:dmm:D1:Ch15_raw.DESC Ch15 desc
+pxm1:dmm:D1:Ch15_calc.A 0
+pxm1:dmm:D1:Ch15_calc.B 0
+pxm1:dmm:D1:Ch15_calc.C 0
+pxm1:dmm:D1:Ch15_calc.D 0
+pxm1:dmm:D1:Ch15_calc.E 0
+pxm1:dmm:D1:Ch15_calc.F 0
+pxm1:dmm:D1:Ch15_calc.G 0
+pxm1:dmm:D1:Ch15_calc.H 0
+pxm1:dmm:D1:Ch15_calc.I 0
+pxm1:dmm:D1:Ch15_calc.J 0
+pxm1:dmm:D1:Ch15_calc.K 0
+pxm1:dmm:D1:Ch15_calc.L 0
+pxm1:dmm:D1:Ch15_calc.INPA pxm1:dmm:D1:Ch15_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch15_calc.INPB 
+pxm1:dmm:D1:Ch15_calc.INPC 
+pxm1:dmm:D1:Ch15_calc.INPD 
+pxm1:dmm:D1:Ch15_calc.INPE 
+pxm1:dmm:D1:Ch15_calc.INPF 
+pxm1:dmm:D1:Ch15_calc.INPG 
+pxm1:dmm:D1:Ch15_calc.INPH 
+pxm1:dmm:D1:Ch15_calc.INPI 
+pxm1:dmm:D1:Ch15_calc.INPJ 
+pxm1:dmm:D1:Ch15_calc.INPK 
+pxm1:dmm:D1:Ch15_calc.INPL 
+pxm1:dmm:D1:Ch15_calc.CALC$ A
+pxm1:dmm:D1:Ch15_calc.OCAL$ 0
+pxm1:dmm:D1:Ch15_calc.SCAN 0
+pxm1:dmm:D1:Ch15_calc.PREC 4
+pxm1:dmm:D1:Ch15_calc.ODLY 0
+pxm1:dmm:D1:Ch15_calc.OEVT 
+pxm1:dmm:D1:Ch15_calc.OOPT 0
+pxm1:dmm:D1:Ch15_calc.DOPT 0
+pxm1:dmm:D1:Ch15_calc.IVOA 0
+pxm1:dmm:D1:Ch15_calc.IVOV 0
+pxm1:dmm:D1:Ch15_calc.OUT 
+pxm1:dmm:D1:Ch15_calc.FLNK 0
+pxm1:dmm:D1:Ch15_calc.DESC Ch15 Units
+pxm1:dmm:D1:Ch15_calc.EVNT 
+pxm1:dmm:D1:Ch15_calc.EGU 
+pxm1:dmm:D1:Ch16_on_off.VAL 0
+pxm1:dmm:D1:ch16_mode_sel.VAL 0
+pxm1:dmm:D1:Ch16_raw.DESC Ch16 desc
+pxm1:dmm:D1:Ch16_calc.A 0
+pxm1:dmm:D1:Ch16_calc.B 0
+pxm1:dmm:D1:Ch16_calc.C 0
+pxm1:dmm:D1:Ch16_calc.D 0
+pxm1:dmm:D1:Ch16_calc.E 0
+pxm1:dmm:D1:Ch16_calc.F 0
+pxm1:dmm:D1:Ch16_calc.G 0
+pxm1:dmm:D1:Ch16_calc.H 0
+pxm1:dmm:D1:Ch16_calc.I 0
+pxm1:dmm:D1:Ch16_calc.J 0
+pxm1:dmm:D1:Ch16_calc.K 0
+pxm1:dmm:D1:Ch16_calc.L 0
+pxm1:dmm:D1:Ch16_calc.INPA pxm1:dmm:D1:Ch16_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch16_calc.INPB 
+pxm1:dmm:D1:Ch16_calc.INPC 
+pxm1:dmm:D1:Ch16_calc.INPD 
+pxm1:dmm:D1:Ch16_calc.INPE 
+pxm1:dmm:D1:Ch16_calc.INPF 
+pxm1:dmm:D1:Ch16_calc.INPG 
+pxm1:dmm:D1:Ch16_calc.INPH 
+pxm1:dmm:D1:Ch16_calc.INPI 
+pxm1:dmm:D1:Ch16_calc.INPJ 
+pxm1:dmm:D1:Ch16_calc.INPK 
+pxm1:dmm:D1:Ch16_calc.INPL 
+pxm1:dmm:D1:Ch16_calc.CALC$ A
+pxm1:dmm:D1:Ch16_calc.OCAL$ 0
+pxm1:dmm:D1:Ch16_calc.SCAN 0
+pxm1:dmm:D1:Ch16_calc.PREC 4
+pxm1:dmm:D1:Ch16_calc.ODLY 0
+pxm1:dmm:D1:Ch16_calc.OEVT 
+pxm1:dmm:D1:Ch16_calc.OOPT 0
+pxm1:dmm:D1:Ch16_calc.DOPT 0
+pxm1:dmm:D1:Ch16_calc.IVOA 0
+pxm1:dmm:D1:Ch16_calc.IVOV 0
+pxm1:dmm:D1:Ch16_calc.OUT 
+pxm1:dmm:D1:Ch16_calc.FLNK 0
+pxm1:dmm:D1:Ch16_calc.DESC Ch16 Units
+pxm1:dmm:D1:Ch16_calc.EVNT 
+pxm1:dmm:D1:Ch16_calc.EGU 
+pxm1:dmm:D1:Ch17_on_off.VAL 0
+pxm1:dmm:D1:ch17_mode_sel.VAL 0
+pxm1:dmm:D1:Ch17_raw.DESC Ch17 desc
+pxm1:dmm:D1:Ch17_calc.A 0
+pxm1:dmm:D1:Ch17_calc.B 0
+pxm1:dmm:D1:Ch17_calc.C 0
+pxm1:dmm:D1:Ch17_calc.D 0
+pxm1:dmm:D1:Ch17_calc.E 0
+pxm1:dmm:D1:Ch17_calc.F 0
+pxm1:dmm:D1:Ch17_calc.G 0
+pxm1:dmm:D1:Ch17_calc.H 0
+pxm1:dmm:D1:Ch17_calc.I 0
+pxm1:dmm:D1:Ch17_calc.J 0
+pxm1:dmm:D1:Ch17_calc.K 0
+pxm1:dmm:D1:Ch17_calc.L 0
+pxm1:dmm:D1:Ch17_calc.INPA pxm1:dmm:D1:Ch17_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch17_calc.INPB 
+pxm1:dmm:D1:Ch17_calc.INPC 
+pxm1:dmm:D1:Ch17_calc.INPD 
+pxm1:dmm:D1:Ch17_calc.INPE 
+pxm1:dmm:D1:Ch17_calc.INPF 
+pxm1:dmm:D1:Ch17_calc.INPG 
+pxm1:dmm:D1:Ch17_calc.INPH 
+pxm1:dmm:D1:Ch17_calc.INPI 
+pxm1:dmm:D1:Ch17_calc.INPJ 
+pxm1:dmm:D1:Ch17_calc.INPK 
+pxm1:dmm:D1:Ch17_calc.INPL 
+pxm1:dmm:D1:Ch17_calc.CALC$ A
+pxm1:dmm:D1:Ch17_calc.OCAL$ 0
+pxm1:dmm:D1:Ch17_calc.SCAN 0
+pxm1:dmm:D1:Ch17_calc.PREC 4
+pxm1:dmm:D1:Ch17_calc.ODLY 0
+pxm1:dmm:D1:Ch17_calc.OEVT 
+pxm1:dmm:D1:Ch17_calc.OOPT 0
+pxm1:dmm:D1:Ch17_calc.DOPT 0
+pxm1:dmm:D1:Ch17_calc.IVOA 0
+pxm1:dmm:D1:Ch17_calc.IVOV 0
+pxm1:dmm:D1:Ch17_calc.OUT 
+pxm1:dmm:D1:Ch17_calc.FLNK 0
+pxm1:dmm:D1:Ch17_calc.DESC Ch17 Units
+pxm1:dmm:D1:Ch17_calc.EVNT 
+pxm1:dmm:D1:Ch17_calc.EGU 
+pxm1:dmm:D1:Ch18_on_off.VAL 0
+pxm1:dmm:D1:ch18_mode_sel.VAL 0
+pxm1:dmm:D1:Ch18_raw.DESC Ch18 desc
+pxm1:dmm:D1:Ch18_calc.A 0
+pxm1:dmm:D1:Ch18_calc.B 0
+pxm1:dmm:D1:Ch18_calc.C 0
+pxm1:dmm:D1:Ch18_calc.D 0
+pxm1:dmm:D1:Ch18_calc.E 0
+pxm1:dmm:D1:Ch18_calc.F 0
+pxm1:dmm:D1:Ch18_calc.G 0
+pxm1:dmm:D1:Ch18_calc.H 0
+pxm1:dmm:D1:Ch18_calc.I 0
+pxm1:dmm:D1:Ch18_calc.J 0
+pxm1:dmm:D1:Ch18_calc.K 0
+pxm1:dmm:D1:Ch18_calc.L 0
+pxm1:dmm:D1:Ch18_calc.INPA pxm1:dmm:D1:Ch18_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch18_calc.INPB 
+pxm1:dmm:D1:Ch18_calc.INPC 
+pxm1:dmm:D1:Ch18_calc.INPD 
+pxm1:dmm:D1:Ch18_calc.INPE 
+pxm1:dmm:D1:Ch18_calc.INPF 
+pxm1:dmm:D1:Ch18_calc.INPG 
+pxm1:dmm:D1:Ch18_calc.INPH 
+pxm1:dmm:D1:Ch18_calc.INPI 
+pxm1:dmm:D1:Ch18_calc.INPJ 
+pxm1:dmm:D1:Ch18_calc.INPK 
+pxm1:dmm:D1:Ch18_calc.INPL 
+pxm1:dmm:D1:Ch18_calc.CALC$ A
+pxm1:dmm:D1:Ch18_calc.OCAL$ 0
+pxm1:dmm:D1:Ch18_calc.SCAN 0
+pxm1:dmm:D1:Ch18_calc.PREC 4
+pxm1:dmm:D1:Ch18_calc.ODLY 0
+pxm1:dmm:D1:Ch18_calc.OEVT 
+pxm1:dmm:D1:Ch18_calc.OOPT 0
+pxm1:dmm:D1:Ch18_calc.DOPT 0
+pxm1:dmm:D1:Ch18_calc.IVOA 0
+pxm1:dmm:D1:Ch18_calc.IVOV 0
+pxm1:dmm:D1:Ch18_calc.OUT 
+pxm1:dmm:D1:Ch18_calc.FLNK 0
+pxm1:dmm:D1:Ch18_calc.DESC Ch18 Units
+pxm1:dmm:D1:Ch18_calc.EVNT 
+pxm1:dmm:D1:Ch18_calc.EGU 
+pxm1:dmm:D1:Ch19_on_off.VAL 0
+pxm1:dmm:D1:ch19_mode_sel.VAL 0
+pxm1:dmm:D1:Ch19_raw.DESC Ch19 desc
+pxm1:dmm:D1:Ch19_calc.A 0
+pxm1:dmm:D1:Ch19_calc.B 0
+pxm1:dmm:D1:Ch19_calc.C 0
+pxm1:dmm:D1:Ch19_calc.D 0
+pxm1:dmm:D1:Ch19_calc.E 0
+pxm1:dmm:D1:Ch19_calc.F 0
+pxm1:dmm:D1:Ch19_calc.G 0
+pxm1:dmm:D1:Ch19_calc.H 0
+pxm1:dmm:D1:Ch19_calc.I 0
+pxm1:dmm:D1:Ch19_calc.J 0
+pxm1:dmm:D1:Ch19_calc.K 0
+pxm1:dmm:D1:Ch19_calc.L 0
+pxm1:dmm:D1:Ch19_calc.INPA pxm1:dmm:D1:Ch19_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch19_calc.INPB 
+pxm1:dmm:D1:Ch19_calc.INPC 
+pxm1:dmm:D1:Ch19_calc.INPD 
+pxm1:dmm:D1:Ch19_calc.INPE 
+pxm1:dmm:D1:Ch19_calc.INPF 
+pxm1:dmm:D1:Ch19_calc.INPG 
+pxm1:dmm:D1:Ch19_calc.INPH 
+pxm1:dmm:D1:Ch19_calc.INPI 
+pxm1:dmm:D1:Ch19_calc.INPJ 
+pxm1:dmm:D1:Ch19_calc.INPK 
+pxm1:dmm:D1:Ch19_calc.INPL 
+pxm1:dmm:D1:Ch19_calc.CALC$ A
+pxm1:dmm:D1:Ch19_calc.OCAL$ 0
+pxm1:dmm:D1:Ch19_calc.SCAN 0
+pxm1:dmm:D1:Ch19_calc.PREC 4
+pxm1:dmm:D1:Ch19_calc.ODLY 0
+pxm1:dmm:D1:Ch19_calc.OEVT 
+pxm1:dmm:D1:Ch19_calc.OOPT 0
+pxm1:dmm:D1:Ch19_calc.DOPT 0
+pxm1:dmm:D1:Ch19_calc.IVOA 0
+pxm1:dmm:D1:Ch19_calc.IVOV 0
+pxm1:dmm:D1:Ch19_calc.OUT 
+pxm1:dmm:D1:Ch19_calc.FLNK 0
+pxm1:dmm:D1:Ch19_calc.DESC Ch19 Units
+pxm1:dmm:D1:Ch19_calc.EVNT 
+pxm1:dmm:D1:Ch19_calc.EGU 
+pxm1:dmm:D1:Ch20_on_off.VAL 0
+pxm1:dmm:D1:ch20_mode_sel.VAL 0
+pxm1:dmm:D1:Ch20_raw.DESC Ch20 desc
+pxm1:dmm:D1:Ch20_calc.A 0
+pxm1:dmm:D1:Ch20_calc.B 0
+pxm1:dmm:D1:Ch20_calc.C 0
+pxm1:dmm:D1:Ch20_calc.D 0
+pxm1:dmm:D1:Ch20_calc.E 0
+pxm1:dmm:D1:Ch20_calc.F 0
+pxm1:dmm:D1:Ch20_calc.G 0
+pxm1:dmm:D1:Ch20_calc.H 0
+pxm1:dmm:D1:Ch20_calc.I 0
+pxm1:dmm:D1:Ch20_calc.J 0
+pxm1:dmm:D1:Ch20_calc.K 0
+pxm1:dmm:D1:Ch20_calc.L 0
+pxm1:dmm:D1:Ch20_calc.INPA pxm1:dmm:D1:Ch20_raw.VAL NPP NMS
+pxm1:dmm:D1:Ch20_calc.INPB 
+pxm1:dmm:D1:Ch20_calc.INPC 
+pxm1:dmm:D1:Ch20_calc.INPD 
+pxm1:dmm:D1:Ch20_calc.INPE 
+pxm1:dmm:D1:Ch20_calc.INPF 
+pxm1:dmm:D1:Ch20_calc.INPG 
+pxm1:dmm:D1:Ch20_calc.INPH 
+pxm1:dmm:D1:Ch20_calc.INPI 
+pxm1:dmm:D1:Ch20_calc.INPJ 
+pxm1:dmm:D1:Ch20_calc.INPK 
+pxm1:dmm:D1:Ch20_calc.INPL 
+pxm1:dmm:D1:Ch20_calc.CALC$ A
+pxm1:dmm:D1:Ch20_calc.OCAL$ 0
+pxm1:dmm:D1:Ch20_calc.SCAN 0
+pxm1:dmm:D1:Ch20_calc.PREC 4
+pxm1:dmm:D1:Ch20_calc.ODLY 0
+pxm1:dmm:D1:Ch20_calc.OEVT 
+pxm1:dmm:D1:Ch20_calc.OOPT 0
+pxm1:dmm:D1:Ch20_calc.DOPT 0
+pxm1:dmm:D1:Ch20_calc.IVOA 0
+pxm1:dmm:D1:Ch20_calc.IVOV 0
+pxm1:dmm:D1:Ch20_calc.OUT 
+pxm1:dmm:D1:Ch20_calc.FLNK 0
+pxm1:dmm:D1:Ch20_calc.DESC Ch20 Units
+pxm1:dmm:D1:Ch20_calc.EVNT 
+pxm1:dmm:D1:Ch20_calc.EGU 
+DMC01:LIMITTYPE_CMD.VAL 0
+DMC01:HOMETYPE_CMD.VAL 1
+DMC01:DEFER_MODE_CMD.VAL 0
+DMC01:ECATNETWORK_CMD 0
+DMC01:UARRAYNAME0_SP 
+DMC01:UARRAYNAME1_SP 
+DMC01:UARRAYNAME2_SP 
+DMC01:UARRAYNAME3_SP 
+DMC01:UARRAYNAME4_SP 
+DMC01:UARRAYNAME5_SP 
+DMC01:UARRAYNAME6_SP 
+DMC01:UARRAYNAME7_SP 
+DMC01:A.DIR 0
+DMC01:A.DHLM 601
+DMC01:A.DLLM 20
+DMC01:A.TWV 1
+DMC01:A.SREV 1098
+DMC01:A.MRES 0.00091074681238616
+DMC01:A.ERES 5e-05
+DMC01:A.RRES 1
+DMC01:A.VBAS 0
+DMC01:A.VELO 3
+DMC01:A.ACCL 1
+DMC01:A.ACCU 0
+DMC01:A.BDST 0
+DMC01:A.BVEL 3
+DMC01:A.BACC 1
+DMC01:A.RDBD 0.01
+DMC01:A.SPDB 0
+DMC01:A.DESC Oven Z-HI
+DMC01:A.EGU mm
+DMC01:A.RTRY 10
+DMC01:A.UEIP 1
+DMC01:A.URIP 0
+DMC01:A.DLY 0.1
+DMC01:A.RDBL 
+DMC01:A.PREC 6
+DMC01:A.DISA 0
+DMC01:A.DISP 0
+DMC01:A.FOFF 0
+DMC01:A.OFF -18
+DMC01:A.FRAC 1
+DMC01:A.OMSL 0
+DMC01:A.JVEL 3
+DMC01:A.JAR 1
+DMC01:A.VMAX 3
+DMC01:A.PCOF 0.00146
+DMC01:A.ICOF 0
+DMC01:A.DCOF 0
+DMC01:A.HVEL 3
+DMC01:A.NTM 0
+DMC01:A.NTMF 2
+DMC01:A.INIT 
+DMC01:A.PREM 
+DMC01:A.POST 
+DMC01:A.FLNK 0
+DMC01:A.RMOD 0
+DMC01:A.RSTM 2
+DMC01:A_able.VAL 0
+DMC01:B.DIR 0
+DMC01:B.DHLM 501.24
+DMC01:B.DLLM -98.76
+DMC01:B.TWV 1
+DMC01:B.SREV 4144
+DMC01:B.MRES 0.00096525096525097
+DMC01:B.ERES 5e-05
+DMC01:B.RRES 1
+DMC01:B.VBAS 0
+DMC01:B.VELO 10
+DMC01:B.ACCL 0.5
+DMC01:B.ACCU 0
+DMC01:B.BDST 0.2
+DMC01:B.BVEL 10
+DMC01:B.BACC 0.5
+DMC01:B.RDBD 0.002
+DMC01:B.SPDB 0
+DMC01:B.DESC Readback Encoder
+DMC01:B.EGU mm
+DMC01:B.RTRY 10
+DMC01:B.UEIP 1
+DMC01:B.URIP 0
+DMC01:B.DLY 0.1
+DMC01:B.RDBL 
+DMC01:B.PREC 6
+DMC01:B.DISA 0
+DMC01:B.DISP 0
+DMC01:B.FOFF 0
+DMC01:B.OFF -18
+DMC01:B.FRAC 1
+DMC01:B.OMSL 0
+DMC01:B.JVEL 0.1
+DMC01:B.JAR 1
+DMC01:B.VMAX 10.0024
+DMC01:B.PCOF 0.00146
+DMC01:B.ICOF 0
+DMC01:B.DCOF 0
+DMC01:B.HVEL 1
+DMC01:B.NTM 0
+DMC01:B.NTMF 2
+DMC01:B.INIT 
+DMC01:B.PREM 
+DMC01:B.POST 
+DMC01:B.FLNK 0
+DMC01:B.RMOD 0
+DMC01:B.RSTM 2
+DMC01:B_able.VAL 0
+DMC01:C.DIR 1
+DMC01:C.DHLM 30000000
+DMC01:C.DLLM -30000
+DMC01:C.TWV 20
+DMC01:C.SREV 6800
+DMC01:C.MRES 0.00073529411764706
+DMC01:C.ERES 0.000244
+DMC01:C.RRES 1
+DMC01:C.VBAS 0
+DMC01:C.VELO 2
+DMC01:C.ACCL 4
+DMC01:C.ACCU 0
+DMC01:C.BDST 0
+DMC01:C.BVEL 0.5
+DMC01:C.BACC 0.23
+DMC01:C.RDBD 0.01
+DMC01:C.SPDB 0
+DMC01:C.DESC NA
+DMC01:C.EGU mm
+DMC01:C.RTRY 10
+DMC01:C.UEIP 0
+DMC01:C.URIP 0
+DMC01:C.DLY 0
+DMC01:C.RDBL 
+DMC01:C.PREC 6
+DMC01:C.DISA 0
+DMC01:C.DISP 0
+DMC01:C.FOFF 0
+DMC01:C.OFF 0
+DMC01:C.FRAC 1
+DMC01:C.OMSL 0
+DMC01:C.JVEL 0.6
+DMC01:C.JAR 25000
+DMC01:C.VMAX 2
+DMC01:C.PCOF 0.00146
+DMC01:C.ICOF 0
+DMC01:C.DCOF 0
+DMC01:C.HVEL 0.6
+DMC01:C.NTM 1
+DMC01:C.NTMF 2
+DMC01:C.INIT 
+DMC01:C.PREM 
+DMC01:C.POST 
+DMC01:C.FLNK 0
+DMC01:C.RMOD 0
+DMC01:C.RSTM 2
+DMC01:C_able.VAL 0
+DMC01:D.DIR 1
+DMC01:D.DHLM 300000
+DMC01:D.DLLM -300000
+DMC01:D.TWV 0.1
+DMC01:D.SREV 6800
+DMC01:D.MRES 0.00073529411764706
+DMC01:D.ERES 0.000244
+DMC01:D.RRES 1
+DMC01:D.VBAS 0
+DMC01:D.VELO 2.0008003201281
+DMC01:D.ACCL 4
+DMC01:D.ACCU 0
+DMC01:D.BDST 0
+DMC01:D.BVEL 0.5
+DMC01:D.BACC 0.23
+DMC01:D.RDBD 0.01
+DMC01:D.SPDB 0
+DMC01:D.DESC NA
+DMC01:D.EGU mm
+DMC01:D.RTRY 10
+DMC01:D.UEIP 1
+DMC01:D.URIP 0
+DMC01:D.DLY 0
+DMC01:D.RDBL 
+DMC01:D.PREC 6
+DMC01:D.DISA 0
+DMC01:D.DISP 0
+DMC01:D.FOFF 0
+DMC01:D.OFF 0
+DMC01:D.FRAC 1
+DMC01:D.OMSL 0
+DMC01:D.JVEL 0.6
+DMC01:D.JAR 25000
+DMC01:D.VMAX 2.0008003201281
+DMC01:D.PCOF 0.00146
+DMC01:D.ICOF 0
+DMC01:D.DCOF 0
+DMC01:D.HVEL 0.6
+DMC01:D.NTM 1
+DMC01:D.NTMF 2
+DMC01:D.INIT 
+DMC01:D.PREM 
+DMC01:D.POST 
+DMC01:D.FLNK 0
+DMC01:D.RMOD 0
+DMC01:D.RSTM 2
+DMC01:D_able.VAL 0
+DMC01:E.DIR 0
+DMC01:E.DHLM 42273.3
+DMC01:E.DLLM -42273.3
+DMC01:E.TWV 0.01
+DMC01:E.SREV 400
+DMC01:E.MRES 0.000625
+DMC01:E.ERES 0.001
+DMC01:E.RRES 0
+DMC01:E.VBAS 0
+DMC01:E.VELO 0.125
+DMC01:E.ACCL 1
+DMC01:E.ACCU 0
+DMC01:E.BDST 0.1
+DMC01:E.BVEL 0.125
+DMC01:E.BACC 0.5
+DMC01:E.RDBD 0.0025
+DMC01:E.SPDB 0
+DMC01:E.DESC X Translation (RED)
+DMC01:E.EGU mm
+DMC01:E.RTRY 0
+DMC01:E.UEIP 0
+DMC01:E.URIP 0
+DMC01:E.DLY 0
+DMC01:E.RDBL 
+DMC01:E.PREC 5
+DMC01:E.DISA 0
+DMC01:E.DISP 0
+DMC01:E.FOFF 1
+DMC01:E.OFF 0
+DMC01:E.FRAC 1
+DMC01:E.OMSL 0
+DMC01:E.JVEL 0.125
+DMC01:E.JAR 0.2
+DMC01:E.VMAX 0.125
+DMC01:E.PCOF 0.00146
+DMC01:E.ICOF 0
+DMC01:E.DCOF 0
+DMC01:E.HVEL 0.125
+DMC01:E.NTM 1
+DMC01:E.NTMF 2
+DMC01:E.INIT 
+DMC01:E.PREM 
+DMC01:E.POST 
+DMC01:E.FLNK 0
+DMC01:E.RMOD 0
+DMC01:E.RSTM 2
+DMC01:E_able.VAL 0
+DMC01:F.DIR 0
+DMC01:F.DHLM 42273.3
+DMC01:F.DLLM -42273.3
+DMC01:F.TWV 5
+DMC01:F.SREV 400
+DMC01:F.MRES 0.000625
+DMC01:F.ERES 0.001
+DMC01:F.RRES 0
+DMC01:F.VBAS 0
+DMC01:F.VELO 0.12400793650794
+DMC01:F.ACCL 1
+DMC01:F.ACCU 0
+DMC01:F.BDST 0.1
+DMC01:F.BVEL 0.12400793650794
+DMC01:F.BACC 0.5
+DMC01:F.RDBD 0.0025
+DMC01:F.SPDB 0
+DMC01:F.DESC Y Translation (GRN)
+DMC01:F.EGU mm
+DMC01:F.RTRY 0
+DMC01:F.UEIP 0
+DMC01:F.URIP 0
+DMC01:F.DLY 0
+DMC01:F.RDBL 
+DMC01:F.PREC 5
+DMC01:F.DISA 0
+DMC01:F.DISP 0
+DMC01:F.FOFF 1
+DMC01:F.OFF 0
+DMC01:F.FRAC 1
+DMC01:F.OMSL 0
+DMC01:F.JVEL 0.125
+DMC01:F.JAR 0.2
+DMC01:F.VMAX 0.12400793650794
+DMC01:F.PCOF 0
+DMC01:F.ICOF 0
+DMC01:F.DCOF 0
+DMC01:F.HVEL 0.125
+DMC01:F.NTM 1
+DMC01:F.NTMF 2
+DMC01:F.INIT 
+DMC01:F.PREM 
+DMC01:F.POST 
+DMC01:F.FLNK 0
+DMC01:F.RMOD 0
+DMC01:F.RSTM 2
+DMC01:F_able.VAL 0
+DMC01:G.DIR 1
+DMC01:G.DHLM 42268.3
+DMC01:G.DLLM -42278.3
+DMC01:G.TWV 0.005
+DMC01:G.SREV 400
+DMC01:G.MRES 0.000625
+DMC01:G.ERES 0.001
+DMC01:G.RRES 0
+DMC01:G.VBAS 0
+DMC01:G.VELO 0.1
+DMC01:G.ACCL 1
+DMC01:G.ACCU 0
+DMC01:G.BDST 0.1
+DMC01:G.BVEL 0.1
+DMC01:G.BACC 0.5
+DMC01:G.RDBD 0.005
+DMC01:G.SPDB 0
+DMC01:G.DESC Left Tip/TIlt
+DMC01:G.EGU mm
+DMC01:G.RTRY 0
+DMC01:G.UEIP 0
+DMC01:G.URIP 0
+DMC01:G.DLY 0
+DMC01:G.RDBL 
+DMC01:G.PREC 5
+DMC01:G.DISA 0
+DMC01:G.DISP 0
+DMC01:G.FOFF 0
+DMC01:G.OFF 0
+DMC01:G.FRAC 1
+DMC01:G.OMSL 0
+DMC01:G.JVEL 0.1
+DMC01:G.JAR 20000
+DMC01:G.VMAX 0.1
+DMC01:G.PCOF 0
+DMC01:G.ICOF 0
+DMC01:G.DCOF 0
+DMC01:G.HVEL 0.1
+DMC01:G.NTM 1
+DMC01:G.NTMF 2
+DMC01:G.INIT 
+DMC01:G.PREM 
+DMC01:G.POST 
+DMC01:G.FLNK 0
+DMC01:G.RMOD 0
+DMC01:G.RSTM 2
+DMC01:G_able.VAL 0
+DMC01:H.DIR 1
+DMC01:H.DHLM 42268.3
+DMC01:H.DLLM -42278.3
+DMC01:H.TWV 0.005
+DMC01:H.SREV 400
+DMC01:H.MRES 0.000625
+DMC01:H.ERES 0.001
+DMC01:H.RRES 0
+DMC01:H.VBAS 0
+DMC01:H.VELO 0.1
+DMC01:H.ACCL 1
+DMC01:H.ACCU 0
+DMC01:H.BDST 0.1
+DMC01:H.BVEL 0.1
+DMC01:H.BACC 0.5
+DMC01:H.RDBD 0.005
+DMC01:H.SPDB 0
+DMC01:H.DESC Right TIp/TIlt
+DMC01:H.EGU mm
+DMC01:H.RTRY 0
+DMC01:H.UEIP 0
+DMC01:H.URIP 0
+DMC01:H.DLY 0
+DMC01:H.RDBL 
+DMC01:H.PREC 5
+DMC01:H.DISA 0
+DMC01:H.DISP 0
+DMC01:H.FOFF 0
+DMC01:H.OFF 0
+DMC01:H.FRAC 1
+DMC01:H.OMSL 0
+DMC01:H.JVEL 0.1
+DMC01:H.JAR 20000
+DMC01:H.VMAX 0.1
+DMC01:H.PCOF 0
+DMC01:H.ICOF 0
+DMC01:H.DCOF 0
+DMC01:H.HVEL 0.1
+DMC01:H.NTM 1
+DMC01:H.NTMF 2
+DMC01:H.INIT 
+DMC01:H.PREM 
+DMC01:H.POST 
+DMC01:H.FLNK 0
+DMC01:H.RMOD 0
+DMC01:H.RSTM 2
+DMC01:H_able.VAL 0
+DMC01:A.MDEL 0
+DMC01:A.ADEL 0
+DMC01:B.MDEL 0
+DMC01:B.ADEL 0
+DMC01:C.MDEL 0
+DMC01:C.ADEL 0
+DMC01:D.MDEL 0
+DMC01:D.ADEL 0
+DMC01:E.MDEL 0
+DMC01:E.ADEL 0
+DMC01:F.MDEL 0
+DMC01:F.ADEL 0
+DMC01:G.MDEL 0
+DMC01:G.ADEL 0
+DMC01:H.MDEL 0
+DMC01:H.ADEL 0
+DMC01:A_STEPSMOOTH_SP 1.313
+DMC01:A_ESTALLTIME_SP 1
+DMC01:A_MTRTYPE_CMD 3
+DMC01:A_EGUAFTLIMIT_SP 0.001
+DMC01:A_ERRLIMIT_SP 16384
+DMC01:A_OFFONERR_CMD 0
+DMC01:A_AENCTYPE_CMD 3
+DMC01:A_MENCTYPE_CMD 0
+DMC01:A_SSITOTBITS_SP 25
+DMC01:A_SSIERRBITS_SP 0
+DMC01:A_SSIDATA_CMD 0
+DMC01:A_SSIINPUT_CMD 0
+DMC01:A_SSITIME_SP 13
+DMC01:A_SSISINGLETBITS_SP 13
+DMC01:A_SSIINVERT_CMD 0
+DMC01:A_ECATADDR_SP 1
+DMC01:A_BISSSTAT_POLL_CMD 0
+DMC01:A_BISSINPUT_CMD 1
+DMC01:A_BISSDATA1_SP 33
+DMC01:A_BISSDATA2_SP 33
+DMC01:A_BISSZP_SP 0
+DMC01:A_BISSCD_SP 4
+DMC01:A_BISSLEVEL_CMD 0
+DMC01:A_STATUS_POLL_DELAY_CMD 1
+DMC01:A_ON_CMD 0
+DMC01:A_WLP_CMD 1
+DMC01:A_AUTOONOFF_CMD 1
+DMC01:A_ONDELAY_SP 0.2
+DMC01:A_OFFDELAY_SP 0.2
+DMC01:A_USWITCH_CMD 1
+DMC01:A_UINDEX_CMD 1
+DMC01:A_JAH_CMD 1
+DMC01:A_JAHV_SP 1
+DMC01:A_BRAKEPORT_SP -1
+DMC01:A_AUTOBRAKE_CMD 0
+DMC01:A_BRAKEONDELAY_SP 0.2
+DMC01:A_LIMITDISABLE_CMD 0
+DMC01:A_ENC_TOLERANCE_SP 0
+DMC01:A_HOMEALLOWED_CMD 0
+DMC01:A_STOPDELAY_SP 0
+DMC01:A_AMPGAIN_CMD 3
+DMC01:A_AMPCLGAIN_CMD 0
+DMC01:A_AMPLC_SP 0
+DMC01:A_USERDATADEADB_SP 1
+DMC01:B_STEPSMOOTH_SP 1.313
+DMC01:B_ESTALLTIME_SP 1
+DMC01:B_MTRTYPE_CMD 5
+DMC01:B_EGUAFTLIMIT_SP 0.001
+DMC01:B_ERRLIMIT_SP 16384
+DMC01:B_OFFONERR_CMD 0
+DMC01:B_AENCTYPE_CMD 3
+DMC01:B_MENCTYPE_CMD 2
+DMC01:B_SSITOTBITS_SP 25
+DMC01:B_SSIERRBITS_SP 0
+DMC01:B_SSIDATA_CMD 0
+DMC01:B_SSIINPUT_CMD 0
+DMC01:B_SSITIME_SP 13
+DMC01:B_SSISINGLETBITS_SP 13
+DMC01:B_SSIINVERT_CMD 0
+DMC01:B_ECATADDR_SP 1
+DMC01:B_BISSSTAT_POLL_CMD 0
+DMC01:B_BISSINPUT_CMD 1
+DMC01:B_BISSDATA1_SP 33
+DMC01:B_BISSDATA2_SP 33
+DMC01:B_BISSZP_SP 0
+DMC01:B_BISSCD_SP 14
+DMC01:B_BISSLEVEL_CMD 0
+DMC01:B_STATUS_POLL_DELAY_CMD 1
+DMC01:B_ON_CMD 0
+DMC01:B_WLP_CMD 1
+DMC01:B_AUTOONOFF_CMD 1
+DMC01:B_ONDELAY_SP 0.2
+DMC01:B_OFFDELAY_SP 0.2
+DMC01:B_USWITCH_CMD 1
+DMC01:B_UINDEX_CMD 1
+DMC01:B_JAH_CMD 1
+DMC01:B_JAHV_SP 1
+DMC01:B_BRAKEPORT_SP -1
+DMC01:B_AUTOBRAKE_CMD 0
+DMC01:B_BRAKEONDELAY_SP 0.2
+DMC01:B_LIMITDISABLE_CMD 0
+DMC01:B_ENC_TOLERANCE_SP 0
+DMC01:B_HOMEALLOWED_CMD 0
+DMC01:B_STOPDELAY_SP 0
+DMC01:B_AMPGAIN_CMD 1
+DMC01:B_AMPCLGAIN_CMD 0
+DMC01:B_AMPLC_SP 0
+DMC01:B_USERDATADEADB_SP 1
+DMC01:C_STEPSMOOTH_SP 1.313
+DMC01:C_ESTALLTIME_SP 1
+DMC01:C_MTRTYPE_CMD 3
+DMC01:C_EGUAFTLIMIT_SP 0.001
+DMC01:C_ERRLIMIT_SP 16384
+DMC01:C_OFFONERR_CMD 0
+DMC01:C_AENCTYPE_CMD 0
+DMC01:C_MENCTYPE_CMD 0
+DMC01:C_SSITOTBITS_SP 25
+DMC01:C_SSIERRBITS_SP 0
+DMC01:C_SSIDATA_CMD 0
+DMC01:C_SSIINPUT_CMD 0
+DMC01:C_SSITIME_SP 13
+DMC01:C_SSISINGLETBITS_SP 13
+DMC01:C_SSIINVERT_CMD 0
+DMC01:C_ECATADDR_SP 1
+DMC01:C_BISSSTAT_POLL_CMD 0
+DMC01:C_BISSINPUT_CMD 1
+DMC01:C_BISSDATA1_SP 27
+DMC01:C_BISSDATA2_SP 27
+DMC01:C_BISSZP_SP 0
+DMC01:C_BISSCD_SP 14
+DMC01:C_BISSLEVEL_CMD 0
+DMC01:C_STATUS_POLL_DELAY_CMD 1
+DMC01:C_ON_CMD 0
+DMC01:C_WLP_CMD 1
+DMC01:C_AUTOONOFF_CMD 1
+DMC01:C_ONDELAY_SP 0.2
+DMC01:C_OFFDELAY_SP 0.2
+DMC01:C_USWITCH_CMD 1
+DMC01:C_UINDEX_CMD 0
+DMC01:C_JAH_CMD 0
+DMC01:C_JAHV_SP 1
+DMC01:C_BRAKEPORT_SP -1
+DMC01:C_AUTOBRAKE_CMD 0
+DMC01:C_BRAKEONDELAY_SP 0.2
+DMC01:C_LIMITDISABLE_CMD 0
+DMC01:C_ENC_TOLERANCE_SP 0
+DMC01:C_HOMEALLOWED_CMD 0
+DMC01:C_STOPDELAY_SP 0
+DMC01:C_AMPGAIN_CMD 1
+DMC01:C_AMPCLGAIN_CMD 0
+DMC01:C_AMPLC_SP 0
+DMC01:C_USERDATADEADB_SP 1
+DMC01:D_STEPSMOOTH_SP 1.313
+DMC01:D_ESTALLTIME_SP 1
+DMC01:D_MTRTYPE_CMD 3
+DMC01:D_EGUAFTLIMIT_SP 0.001
+DMC01:D_ERRLIMIT_SP 16384
+DMC01:D_OFFONERR_CMD 0
+DMC01:D_AENCTYPE_CMD 0
+DMC01:D_MENCTYPE_CMD 0
+DMC01:D_SSITOTBITS_SP 25
+DMC01:D_SSIERRBITS_SP 0
+DMC01:D_SSIDATA_CMD 0
+DMC01:D_SSIINPUT_CMD 0
+DMC01:D_SSITIME_SP 13
+DMC01:D_SSISINGLETBITS_SP 13
+DMC01:D_SSIINVERT_CMD 0
+DMC01:D_ECATADDR_SP 1
+DMC01:D_BISSSTAT_POLL_CMD 0
+DMC01:D_BISSINPUT_CMD 1
+DMC01:D_BISSDATA1_SP 27
+DMC01:D_BISSDATA2_SP 27
+DMC01:D_BISSZP_SP 0
+DMC01:D_BISSCD_SP 14
+DMC01:D_BISSLEVEL_CMD 0
+DMC01:D_STATUS_POLL_DELAY_CMD 1
+DMC01:D_ON_CMD 0
+DMC01:D_WLP_CMD 1
+DMC01:D_AUTOONOFF_CMD 1
+DMC01:D_ONDELAY_SP 0.2
+DMC01:D_OFFDELAY_SP 0.2
+DMC01:D_USWITCH_CMD 1
+DMC01:D_UINDEX_CMD 0
+DMC01:D_JAH_CMD 0
+DMC01:D_JAHV_SP 1
+DMC01:D_BRAKEPORT_SP -1
+DMC01:D_AUTOBRAKE_CMD 0
+DMC01:D_BRAKEONDELAY_SP 0.2
+DMC01:D_LIMITDISABLE_CMD 0
+DMC01:D_ENC_TOLERANCE_SP 0
+DMC01:D_HOMEALLOWED_CMD 0
+DMC01:D_STOPDELAY_SP 0
+DMC01:D_AMPGAIN_CMD 1
+DMC01:D_AMPCLGAIN_CMD 0
+DMC01:D_AMPLC_SP 0
+DMC01:D_USERDATADEADB_SP 1
+DMC01:E_STEPSMOOTH_SP 1.313
+DMC01:E_ESTALLTIME_SP 0.2
+DMC01:E_MTRTYPE_CMD 3
+DMC01:E_EGUAFTLIMIT_SP 0.001
+DMC01:E_ERRLIMIT_SP 16384
+DMC01:E_OFFONERR_CMD 0
+DMC01:E_AENCTYPE_CMD 0
+DMC01:E_MENCTYPE_CMD 0
+DMC01:E_SSITOTBITS_SP 25
+DMC01:E_SSIERRBITS_SP 0
+DMC01:E_SSIDATA_CMD 0
+DMC01:E_SSIINPUT_CMD 0
+DMC01:E_SSITIME_SP 13
+DMC01:E_SSISINGLETBITS_SP 13
+DMC01:E_SSIINVERT_CMD 0
+DMC01:E_ECATADDR_SP 1
+DMC01:E_BISSSTAT_POLL_CMD 0
+DMC01:E_BISSINPUT_CMD 1
+DMC01:E_BISSDATA1_SP 27
+DMC01:E_BISSDATA2_SP 27
+DMC01:E_BISSZP_SP 0
+DMC01:E_BISSCD_SP 14
+DMC01:E_BISSLEVEL_CMD 0
+DMC01:E_STATUS_POLL_DELAY_CMD 1
+DMC01:E_ON_CMD 0
+DMC01:E_WLP_CMD 1
+DMC01:E_AUTOONOFF_CMD 1
+DMC01:E_ONDELAY_SP 0.2
+DMC01:E_OFFDELAY_SP 0.2
+DMC01:E_USWITCH_CMD 1
+DMC01:E_UINDEX_CMD 1
+DMC01:E_JAH_CMD 0
+DMC01:E_JAHV_SP 1
+DMC01:E_BRAKEPORT_SP -1
+DMC01:E_AUTOBRAKE_CMD 0
+DMC01:E_BRAKEONDELAY_SP 0.2
+DMC01:E_LIMITDISABLE_CMD 0
+DMC01:E_ENC_TOLERANCE_SP 0
+DMC01:E_HOMEALLOWED_CMD 0
+DMC01:E_STOPDELAY_SP 0
+DMC01:E_AMPGAIN_CMD 3
+DMC01:E_AMPCLGAIN_CMD 0
+DMC01:E_AMPLC_SP 0
+DMC01:E_USERDATADEADB_SP 1
+DMC01:F_STEPSMOOTH_SP 1.313
+DMC01:F_ESTALLTIME_SP 1
+DMC01:F_MTRTYPE_CMD 3
+DMC01:F_EGUAFTLIMIT_SP 0.001
+DMC01:F_ERRLIMIT_SP 16384
+DMC01:F_OFFONERR_CMD 0
+DMC01:F_AENCTYPE_CMD 0
+DMC01:F_MENCTYPE_CMD 0
+DMC01:F_SSITOTBITS_SP 25
+DMC01:F_SSIERRBITS_SP 0
+DMC01:F_SSIDATA_CMD 0
+DMC01:F_SSIINPUT_CMD 0
+DMC01:F_SSITIME_SP 13
+DMC01:F_SSISINGLETBITS_SP 13
+DMC01:F_SSIINVERT_CMD 0
+DMC01:F_ECATADDR_SP 1
+DMC01:F_BISSSTAT_POLL_CMD 0
+DMC01:F_BISSINPUT_CMD 1
+DMC01:F_BISSDATA1_SP 27
+DMC01:F_BISSDATA2_SP 27
+DMC01:F_BISSZP_SP 0
+DMC01:F_BISSCD_SP 14
+DMC01:F_BISSLEVEL_CMD 0
+DMC01:F_STATUS_POLL_DELAY_CMD 1
+DMC01:F_ON_CMD 0
+DMC01:F_WLP_CMD 1
+DMC01:F_AUTOONOFF_CMD 1
+DMC01:F_ONDELAY_SP 0.2
+DMC01:F_OFFDELAY_SP 0.2
+DMC01:F_USWITCH_CMD 1
+DMC01:F_UINDEX_CMD 1
+DMC01:F_JAH_CMD 1
+DMC01:F_JAHV_SP 1
+DMC01:F_BRAKEPORT_SP -1
+DMC01:F_AUTOBRAKE_CMD 0
+DMC01:F_BRAKEONDELAY_SP 0.2
+DMC01:F_LIMITDISABLE_CMD 0
+DMC01:F_ENC_TOLERANCE_SP 0
+DMC01:F_HOMEALLOWED_CMD 1
+DMC01:F_STOPDELAY_SP 0
+DMC01:F_AMPGAIN_CMD 1
+DMC01:F_AMPCLGAIN_CMD 0
+DMC01:F_AMPLC_SP 0
+DMC01:F_USERDATADEADB_SP 1
+DMC01:G_STEPSMOOTH_SP 1.313
+DMC01:G_ESTALLTIME_SP 0.2
+DMC01:G_MTRTYPE_CMD 5
+DMC01:G_EGUAFTLIMIT_SP 0.001
+DMC01:G_ERRLIMIT_SP 16384
+DMC01:G_OFFONERR_CMD 0
+DMC01:G_AENCTYPE_CMD 0
+DMC01:G_MENCTYPE_CMD 0
+DMC01:G_SSITOTBITS_SP 25
+DMC01:G_SSIERRBITS_SP 0
+DMC01:G_SSIDATA_CMD 0
+DMC01:G_SSIINPUT_CMD 0
+DMC01:G_SSITIME_SP 13
+DMC01:G_SSISINGLETBITS_SP 13
+DMC01:G_SSIINVERT_CMD 0
+DMC01:G_ECATADDR_SP 1
+DMC01:G_BISSSTAT_POLL_CMD 0
+DMC01:G_BISSINPUT_CMD 0
+DMC01:G_BISSDATA1_SP 27
+DMC01:G_BISSDATA2_SP 27
+DMC01:G_BISSZP_SP 0
+DMC01:G_BISSCD_SP 14
+DMC01:G_BISSLEVEL_CMD 0
+DMC01:G_STATUS_POLL_DELAY_CMD 1
+DMC01:G_ON_CMD 0
+DMC01:G_WLP_CMD 1
+DMC01:G_AUTOONOFF_CMD 1
+DMC01:G_ONDELAY_SP 0.2
+DMC01:G_OFFDELAY_SP 0.2
+DMC01:G_USWITCH_CMD 1
+DMC01:G_UINDEX_CMD 1
+DMC01:G_JAH_CMD 1
+DMC01:G_JAHV_SP 1
+DMC01:G_BRAKEPORT_SP -1
+DMC01:G_AUTOBRAKE_CMD 0
+DMC01:G_BRAKEONDELAY_SP 0.2
+DMC01:G_LIMITDISABLE_CMD 0
+DMC01:G_ENC_TOLERANCE_SP 0
+DMC01:G_HOMEALLOWED_CMD 1
+DMC01:G_STOPDELAY_SP 0
+DMC01:G_AMPGAIN_CMD 3
+DMC01:G_AMPCLGAIN_CMD 0
+DMC01:G_AMPLC_SP 0
+DMC01:G_USERDATADEADB_SP 1
+DMC01:H_STEPSMOOTH_SP 1.313
+DMC01:H_ESTALLTIME_SP 0.2
+DMC01:H_MTRTYPE_CMD 3
+DMC01:H_EGUAFTLIMIT_SP 0.001
+DMC01:H_ERRLIMIT_SP 16384
+DMC01:H_OFFONERR_CMD 0
+DMC01:H_AENCTYPE_CMD 0
+DMC01:H_MENCTYPE_CMD 0
+DMC01:H_SSITOTBITS_SP 25
+DMC01:H_SSIERRBITS_SP 0
+DMC01:H_SSIDATA_CMD 0
+DMC01:H_SSIINPUT_CMD 0
+DMC01:H_SSITIME_SP 13
+DMC01:H_SSISINGLETBITS_SP 13
+DMC01:H_SSIINVERT_CMD 0
+DMC01:H_ECATADDR_SP 1
+DMC01:H_BISSSTAT_POLL_CMD 0
+DMC01:H_BISSINPUT_CMD 0
+DMC01:H_BISSDATA1_SP 27
+DMC01:H_BISSDATA2_SP 27
+DMC01:H_BISSZP_SP 0
+DMC01:H_BISSCD_SP 14
+DMC01:H_BISSLEVEL_CMD 0
+DMC01:H_STATUS_POLL_DELAY_CMD 1
+DMC01:H_ON_CMD 0
+DMC01:H_WLP_CMD 1
+DMC01:H_AUTOONOFF_CMD 1
+DMC01:H_ONDELAY_SP 0.2
+DMC01:H_OFFDELAY_SP 0.2
+DMC01:H_USWITCH_CMD 1
+DMC01:H_UINDEX_CMD 1
+DMC01:H_JAH_CMD 1
+DMC01:H_JAHV_SP 0
+DMC01:H_BRAKEPORT_SP -1
+DMC01:H_AUTOBRAKE_CMD 0
+DMC01:H_BRAKEONDELAY_SP 0.2
+DMC01:H_LIMITDISABLE_CMD 0
+DMC01:H_ENC_TOLERANCE_SP 0
+DMC01:H_HOMEALLOWED_CMD 1
+DMC01:H_STOPDELAY_SP 0
+DMC01:H_AMPGAIN_CMD 3
+DMC01:H_AMPCLGAIN_CMD 0
+DMC01:H_AMPLC_SP 0
+DMC01:H_USERDATADEADB_SP 1
+DMC01:I.DIR 0
+DMC01:I.DHLM 15000
+DMC01:I.DLLM -100
+DMC01:I.TWV 1
+DMC01:I.SREV 1000
+DMC01:I.MRES 0.625
+DMC01:I.ERES 0.001
+DMC01:I.RRES 0
+DMC01:I.VBAS 20
+DMC01:I.VELO 125
+DMC01:I.ACCL 1
+DMC01:I.ACCU 0
+DMC01:I.BDST 0
+DMC01:I.BVEL 100
+DMC01:I.BACC 5
+DMC01:I.RDBD 2
+DMC01:I.SPDB 0
+DMC01:I.DESC Radius
+DMC01:I.EGU micron
+DMC01:I.RTRY 0
+DMC01:I.UEIP 0
+DMC01:I.URIP 0
+DMC01:I.DLY 0
+DMC01:I.RDBL 
+DMC01:I.PREC 5
+DMC01:I.DISA 0
+DMC01:I.DISP 0
+DMC01:I.FOFF 1
+DMC01:I.OFF 0
+DMC01:I.FRAC 1
+DMC01:I.OMSL 0
+DMC01:I.JVEL 100
+DMC01:I.JAR 1
+DMC01:I.VMAX 300
+DMC01:I.PCOF 0.00146
+DMC01:I.ICOF 0
+DMC01:I.DCOF 0
+DMC01:I.HVEL 100
+DMC01:I.NTM 0
+DMC01:I.NTMF 2
+DMC01:I.INIT 
+DMC01:I.PREM 
+DMC01:I.POST 
+DMC01:I.FLNK 0
+DMC01:I.RMOD 0
+DMC01:I.RSTM 2
+DMC01:I_able.VAL 0
+DMC01:J.DIR 0
+DMC01:J.DHLM 6
+DMC01:J.DLLM -6
+DMC01:J.TWV 1
+DMC01:J.SREV 1000
+DMC01:J.MRES 0.0001
+DMC01:J.ERES 0.0001
+DMC01:J.RRES 0
+DMC01:J.VBAS 20
+DMC01:J.VELO 125
+DMC01:J.ACCL 1
+DMC01:J.ACCU 0
+DMC01:J.BDST 0
+DMC01:J.BVEL 20
+DMC01:J.BACC 5
+DMC01:J.RDBD 2
+DMC01:J.SPDB 0
+DMC01:J.DESC Angle
+DMC01:J.EGU micron
+DMC01:J.RTRY 0
+DMC01:J.UEIP 0
+DMC01:J.URIP 0
+DMC01:J.DLY 0
+DMC01:J.RDBL 
+DMC01:J.PREC 5
+DMC01:J.DISA 0
+DMC01:J.DISP 0
+DMC01:J.FOFF 1
+DMC01:J.OFF 0
+DMC01:J.FRAC 1
+DMC01:J.OMSL 0
+DMC01:J.JVEL 20
+DMC01:J.JAR 20
+DMC01:J.VMAX 125
+DMC01:J.PCOF 0.00146
+DMC01:J.ICOF 0
+DMC01:J.DCOF 0
+DMC01:J.HVEL 20
+DMC01:J.NTM 0
+DMC01:J.NTMF 2
+DMC01:J.INIT 
+DMC01:J.PREM 
+DMC01:J.POST 
+DMC01:J.FLNK 0
+DMC01:J.RMOD 0
+DMC01:J.RSTM 2
+DMC01:J_able.VAL 0
+DMC01:K.DIR 0
+DMC01:K.DHLM 42273.3
+DMC01:K.DLLM -42273.3
+DMC01:K.TWV 1
+DMC01:K.SREV 1000
+DMC01:K.MRES 0.001
+DMC01:K.ERES 0.001
+DMC01:K.RRES 0
+DMC01:K.VBAS 0
+DMC01:K.VELO 20
+DMC01:K.ACCL 1
+DMC01:K.ACCU 0
+DMC01:K.BDST 0
+DMC01:K.BVEL 0
+DMC01:K.BACC 5
+DMC01:K.RDBD 0.001
+DMC01:K.SPDB 0
+DMC01:K.DESC 
+DMC01:K.EGU micron
+DMC01:K.RTRY 0
+DMC01:K.UEIP 0
+DMC01:K.URIP 0
+DMC01:K.DLY 0
+DMC01:K.RDBL 
+DMC01:K.PREC 5
+DMC01:K.DISA 0
+DMC01:K.DISP 0
+DMC01:K.FOFF 1
+DMC01:K.OFF 0
+DMC01:K.FRAC 1
+DMC01:K.OMSL 0
+DMC01:K.JVEL 20
+DMC01:K.JAR 20
+DMC01:K.VMAX 20
+DMC01:K.PCOF 0
+DMC01:K.ICOF 0
+DMC01:K.DCOF 0
+DMC01:K.HVEL 20
+DMC01:K.NTM 0
+DMC01:K.NTMF 2
+DMC01:K.INIT 
+DMC01:K.PREM 
+DMC01:K.POST 
+DMC01:K.FLNK 0
+DMC01:K.RMOD 0
+DMC01:K.RSTM 2
+DMC01:K_able.VAL 0
+DMC01:L.DIR 0
+DMC01:L.DHLM 42273.3
+DMC01:L.DLLM -42273.3
+DMC01:L.TWV 1
+DMC01:L.SREV 1000
+DMC01:L.MRES 0.001
+DMC01:L.ERES 0.001
+DMC01:L.RRES 0
+DMC01:L.VBAS 0
+DMC01:L.VELO 20
+DMC01:L.ACCL 1
+DMC01:L.ACCU 0
+DMC01:L.BDST 0
+DMC01:L.BVEL 0
+DMC01:L.BACC 5
+DMC01:L.RDBD 0.001
+DMC01:L.SPDB 0
+DMC01:L.DESC 
+DMC01:L.EGU micron
+DMC01:L.RTRY 0
+DMC01:L.UEIP 0
+DMC01:L.URIP 0
+DMC01:L.DLY 0
+DMC01:L.RDBL 
+DMC01:L.PREC 5
+DMC01:L.DISA 0
+DMC01:L.DISP 0
+DMC01:L.FOFF 1
+DMC01:L.OFF 0
+DMC01:L.FRAC 1
+DMC01:L.OMSL 0
+DMC01:L.JVEL 20
+DMC01:L.JAR 20
+DMC01:L.VMAX 20
+DMC01:L.PCOF 0
+DMC01:L.ICOF 0
+DMC01:L.DCOF 0
+DMC01:L.HVEL 20
+DMC01:L.NTM 0
+DMC01:L.NTMF 2
+DMC01:L.INIT 
+DMC01:L.PREM 
+DMC01:L.POST 
+DMC01:L.FLNK 0
+DMC01:L.RMOD 0
+DMC01:L.RSTM 2
+DMC01:L_able.VAL 0
+DMC01:M.DIR 0
+DMC01:M.DHLM 42273.3
+DMC01:M.DLLM -42273.3
+DMC01:M.TWV 1
+DMC01:M.SREV 1000
+DMC01:M.MRES 0.001
+DMC01:M.ERES 0.001
+DMC01:M.RRES 0
+DMC01:M.VBAS 0
+DMC01:M.VELO 20
+DMC01:M.ACCL 1
+DMC01:M.ACCU 0
+DMC01:M.BDST 0
+DMC01:M.BVEL 0
+DMC01:M.BACC 5
+DMC01:M.RDBD 0.001
+DMC01:M.SPDB 0
+DMC01:M.DESC 
+DMC01:M.EGU micron
+DMC01:M.RTRY 0
+DMC01:M.UEIP 0
+DMC01:M.URIP 0
+DMC01:M.DLY 0
+DMC01:M.RDBL 
+DMC01:M.PREC 5
+DMC01:M.DISA 0
+DMC01:M.DISP 0
+DMC01:M.FOFF 1
+DMC01:M.OFF 0
+DMC01:M.FRAC 1
+DMC01:M.OMSL 0
+DMC01:M.JVEL 20
+DMC01:M.JAR 20
+DMC01:M.VMAX 20
+DMC01:M.PCOF 0
+DMC01:M.ICOF 0
+DMC01:M.DCOF 0
+DMC01:M.HVEL 20
+DMC01:M.NTM 0
+DMC01:M.NTMF 2
+DMC01:M.INIT 
+DMC01:M.PREM 
+DMC01:M.POST 
+DMC01:M.FLNK 0
+DMC01:M.RMOD 0
+DMC01:M.RSTM 2
+DMC01:M_able.VAL 0
+DMC01:N.DIR 0
+DMC01:N.DHLM 42273.3
+DMC01:N.DLLM -42273.3
+DMC01:N.TWV 1
+DMC01:N.SREV 1000
+DMC01:N.MRES 0.001
+DMC01:N.ERES 0.001
+DMC01:N.RRES 0
+DMC01:N.VBAS 0
+DMC01:N.VELO 20
+DMC01:N.ACCL 1
+DMC01:N.ACCU 0
+DMC01:N.BDST 0
+DMC01:N.BVEL 0
+DMC01:N.BACC 5
+DMC01:N.RDBD 0.001
+DMC01:N.SPDB 0
+DMC01:N.DESC 
+DMC01:N.EGU micron
+DMC01:N.RTRY 0
+DMC01:N.UEIP 0
+DMC01:N.URIP 0
+DMC01:N.DLY 0
+DMC01:N.RDBL 
+DMC01:N.PREC 5
+DMC01:N.DISA 0
+DMC01:N.DISP 0
+DMC01:N.FOFF 1
+DMC01:N.OFF 0
+DMC01:N.FRAC 1
+DMC01:N.OMSL 0
+DMC01:N.JVEL 20
+DMC01:N.JAR 20
+DMC01:N.VMAX 20
+DMC01:N.PCOF 0
+DMC01:N.ICOF 0
+DMC01:N.DCOF 0
+DMC01:N.HVEL 20
+DMC01:N.NTM 0
+DMC01:N.NTMF 2
+DMC01:N.INIT 
+DMC01:N.PREM 
+DMC01:N.POST 
+DMC01:N.FLNK 0
+DMC01:N.RMOD 0
+DMC01:N.RSTM 2
+DMC01:N_able.VAL 0
+DMC01:O.DIR 0
+DMC01:O.DHLM 42273.3
+DMC01:O.DLLM -42273.3
+DMC01:O.TWV 1
+DMC01:O.SREV 1000
+DMC01:O.MRES 0.001
+DMC01:O.ERES 0.001
+DMC01:O.RRES 0
+DMC01:O.VBAS 0
+DMC01:O.VELO 20
+DMC01:O.ACCL 1
+DMC01:O.ACCU 0
+DMC01:O.BDST 0
+DMC01:O.BVEL 0
+DMC01:O.BACC 5
+DMC01:O.RDBD 0.001
+DMC01:O.SPDB 0
+DMC01:O.DESC 
+DMC01:O.EGU micron
+DMC01:O.RTRY 0
+DMC01:O.UEIP 0
+DMC01:O.URIP 0
+DMC01:O.DLY 0
+DMC01:O.RDBL 
+DMC01:O.PREC 5
+DMC01:O.DISA 0
+DMC01:O.DISP 0
+DMC01:O.FOFF 1
+DMC01:O.OFF 0
+DMC01:O.FRAC 1
+DMC01:O.OMSL 0
+DMC01:O.JVEL 20
+DMC01:O.JAR 20
+DMC01:O.VMAX 20
+DMC01:O.PCOF 0
+DMC01:O.ICOF 0
+DMC01:O.DCOF 0
+DMC01:O.HVEL 20
+DMC01:O.NTM 0
+DMC01:O.NTMF 2
+DMC01:O.INIT 
+DMC01:O.PREM 
+DMC01:O.POST 
+DMC01:O.FLNK 0
+DMC01:O.RMOD 0
+DMC01:O.RSTM 2
+DMC01:O_able.VAL 0
+DMC01:P.DIR 0
+DMC01:P.DHLM 42273.3
+DMC01:P.DLLM -42273.3
+DMC01:P.TWV 1
+DMC01:P.SREV 1000
+DMC01:P.MRES 0.001
+DMC01:P.ERES 0.001
+DMC01:P.RRES 0
+DMC01:P.VBAS 0
+DMC01:P.VELO 20
+DMC01:P.ACCL 1
+DMC01:P.ACCU 0
+DMC01:P.BDST 0
+DMC01:P.BVEL 0
+DMC01:P.BACC 5
+DMC01:P.RDBD 0.001
+DMC01:P.SPDB 0
+DMC01:P.DESC 
+DMC01:P.EGU micron
+DMC01:P.RTRY 0
+DMC01:P.UEIP 0
+DMC01:P.URIP 0
+DMC01:P.DLY 0
+DMC01:P.RDBL 
+DMC01:P.PREC 5
+DMC01:P.DISA 0
+DMC01:P.DISP 0
+DMC01:P.FOFF 1
+DMC01:P.OFF 0
+DMC01:P.FRAC 1
+DMC01:P.OMSL 0
+DMC01:P.JVEL 20
+DMC01:P.JAR 20
+DMC01:P.VMAX 20
+DMC01:P.PCOF 0
+DMC01:P.ICOF 0
+DMC01:P.DCOF 0
+DMC01:P.HVEL 20
+DMC01:P.NTM 0
+DMC01:P.NTMF 2
+DMC01:P.INIT 
+DMC01:P.PREM 
+DMC01:P.POST 
+DMC01:P.FLNK 0
+DMC01:P.RMOD 0
+DMC01:P.RSTM 2
+DMC01:P_able.VAL 0
+DMC01:I.MDEL 0
+DMC01:I.ADEL 0
+DMC01:J.MDEL 0
+DMC01:J.ADEL 0
+DMC01:K.MDEL 0
+DMC01:K.ADEL 0
+DMC01:L.MDEL 0
+DMC01:L.ADEL 0
+DMC01:M.MDEL 0
+DMC01:M.ADEL 0
+DMC01:N.MDEL 0
+DMC01:N.ADEL 0
+DMC01:O.MDEL 0
+DMC01:O.ADEL 0
+DMC01:P.MDEL 0
+DMC01:P.ADEL 0
+DMC01:Galil0Bi0_STATUS.DESC 
+DMC01:Galil0Bi1_STATUS.DESC 
+DMC01:Galil0Bi2_STATUS.DESC 
+DMC01:Galil0Bi3_STATUS.DESC 
+DMC01:Galil0Bi4_STATUS.DESC 
+DMC01:Galil0Bi5_STATUS.DESC 
+DMC01:Galil0Bi6_STATUS.DESC 
+DMC01:Galil0Bi7_STATUS.DESC 
+DMC01:Galil1Bi0_STATUS.DESC 
+DMC01:Galil1Bi1_STATUS.DESC 
+DMC01:Galil1Bi2_STATUS.DESC 
+DMC01:Galil1Bi3_STATUS.DESC 
+DMC01:Galil1Bi4_STATUS.DESC 
+DMC01:Galil1Bi5_STATUS.DESC 
+DMC01:Galil1Bi6_STATUS.DESC 
+DMC01:Galil1Bi7_STATUS.DESC 
+DMC01:Galil2Bi0_STATUS.DESC 
+DMC01:Galil2Bi1_STATUS.DESC 
+DMC01:Galil2Bi2_STATUS.DESC 
+DMC01:Galil2Bi3_STATUS.DESC 
+DMC01:Galil2Bi4_STATUS.DESC 
+DMC01:Galil2Bi5_STATUS.DESC 
+DMC01:Galil2Bi6_STATUS.DESC 
+DMC01:Galil2Bi7_STATUS.DESC 
+DMC01:Galil0Bo0_CMD.VAL 0
+DMC01:Galil0Bo0_CMD.DESC 
+DMC01:Galil0Bo0_STATUS.DESC 
+DMC01:Galil0Bo1_CMD.VAL 0
+DMC01:Galil0Bo1_CMD.DESC 
+DMC01:Galil0Bo1_STATUS.DESC 
+DMC01:Galil0Bo2_CMD.VAL 0
+DMC01:Galil0Bo2_CMD.DESC 
+DMC01:Galil0Bo2_STATUS.DESC 
+DMC01:Galil0Bo3_CMD.VAL 0
+DMC01:Galil0Bo3_CMD.DESC 
+DMC01:Galil0Bo3_STATUS.DESC 
+DMC01:Galil0Bo4_CMD.VAL 0
+DMC01:Galil0Bo4_CMD.DESC 
+DMC01:Galil0Bo4_STATUS.DESC 
+DMC01:Galil0Bo5_CMD.VAL 0
+DMC01:Galil0Bo5_CMD.DESC 
+DMC01:Galil0Bo5_STATUS.DESC 
+DMC01:Galil0Bo6_CMD.VAL 0
+DMC01:Galil0Bo6_CMD.DESC 
+DMC01:Galil0Bo6_STATUS.DESC 
+DMC01:Galil0Bo7_CMD.VAL 0
+DMC01:Galil0Bo7_CMD.DESC 
+DMC01:Galil0Bo7_STATUS.DESC 
+DMC01:Galil0Bo8_CMD.VAL 0
+DMC01:Galil0Bo8_CMD.DESC 
+DMC01:Galil0Bo8_STATUS.DESC 
+DMC01:Galil0Bo9_CMD.VAL 0
+DMC01:Galil0Bo9_CMD.DESC 
+DMC01:Galil0Bo9_STATUS.DESC 
+DMC01:Galil0Bo10_CMD.VAL 0
+DMC01:Galil0Bo10_CMD.DESC 
+DMC01:Galil0Bo10_STATUS.DESC 
+DMC01:Galil0Bo11_CMD.VAL 0
+DMC01:Galil0Bo11_CMD.DESC 
+DMC01:Galil0Bo11_STATUS.DESC 
+DMC01:Galil0Bo12_CMD.VAL 0
+DMC01:Galil0Bo12_CMD.DESC 
+DMC01:Galil0Bo12_STATUS.DESC 
+DMC01:Galil0Bo13_CMD.VAL 0
+DMC01:Galil0Bo13_CMD.DESC 
+DMC01:Galil0Bo13_STATUS.DESC 
+DMC01:Galil0Bo14_CMD.VAL 0
+DMC01:Galil0Bo14_CMD.DESC 
+DMC01:Galil0Bo14_STATUS.DESC 
+DMC01:Galil0Bo15_CMD.VAL 0
+DMC01:Galil0Bo15_CMD.DESC 
+DMC01:Galil0Bo15_STATUS.DESC 
+DMC01:Galil1Bo0_CMD.VAL 0
+DMC01:Galil1Bo0_CMD.DESC 
+DMC01:Galil1Bo0_STATUS.DESC 
+DMC01:Galil1Bo1_CMD.VAL 0
+DMC01:Galil1Bo1_CMD.DESC 
+DMC01:Galil1Bo1_STATUS.DESC 
+DMC01:Galil1Bo2_CMD.VAL 0
+DMC01:Galil1Bo2_CMD.DESC 
+DMC01:Galil1Bo2_STATUS.DESC 
+DMC01:Galil1Bo3_CMD.VAL 0
+DMC01:Galil1Bo3_CMD.DESC 
+DMC01:Galil1Bo3_STATUS.DESC 
+DMC01:Galil1Bo4_CMD.VAL 0
+DMC01:Galil1Bo4_CMD.DESC 
+DMC01:Galil1Bo4_STATUS.DESC 
+DMC01:Galil1Bo5_CMD.VAL 0
+DMC01:Galil1Bo5_CMD.DESC 
+DMC01:Galil1Bo5_STATUS.DESC 
+DMC01:Galil1Bo6_CMD.VAL 0
+DMC01:Galil1Bo6_CMD.DESC 
+DMC01:Galil1Bo6_STATUS.DESC 
+DMC01:Galil1Bo7_CMD.VAL 0
+DMC01:Galil1Bo7_CMD.DESC 
+DMC01:Galil1Bo7_STATUS.DESC 
+DMC01:GalilAi0_MON.DESC 
+DMC01:GalilAi0Deadb_SP.VAL 0.002
+DMC01:GalilAi1_MON.DESC 
+DMC01:GalilAi1Deadb_SP.VAL 0.002
+DMC01:GalilAi2_MON.DESC 
+DMC01:GalilAi2Deadb_SP.VAL 0.002
+DMC01:GalilAi3_MON.DESC 
+DMC01:GalilAi3Deadb_SP.VAL 0.002
+DMC01:GalilAi4_MON.DESC 
+DMC01:GalilAi4Deadb_SP.VAL 0.002
+DMC01:GalilAi5_MON.DESC 
+DMC01:GalilAi5Deadb_SP.VAL 0.002
+DMC01:GalilAi6_MON.DESC 
+DMC01:GalilAi6Deadb_SP.VAL 0.002
+DMC01:GalilAi7_MON.DESC 
+DMC01:GalilAi7Deadb_SP.VAL 0.002
+DMC01:GalilAo0_SP.VAL 0
+DMC01:GalilAo0_SP.DESC 
+DMC01:GalilAo0_MON.DESC 
+DMC01:GalilAo0Deadb_SP.VAL 0.002
+DMC01:GalilAo1_SP.VAL 0
+DMC01:GalilAo1_SP.DESC 
+DMC01:GalilAo1_MON.DESC 
+DMC01:GalilAo1Deadb_SP.VAL 0.002
+DMC01:GalilAo2_SP.VAL 0
+DMC01:GalilAo2_SP.DESC 
+DMC01:GalilAo2_MON.DESC 
+DMC01:GalilAo2Deadb_SP.VAL 0.002
+DMC01:GalilAo3_SP.VAL 0
+DMC01:GalilAo3_SP.DESC 
+DMC01:GalilAo3_MON.DESC 
+DMC01:GalilAo3Deadb_SP.VAL 0.002
+DMC01:GalilAo4_SP.VAL 0
+DMC01:GalilAo4_SP.DESC 
+DMC01:GalilAo4_MON.DESC 
+DMC01:GalilAo4Deadb_SP.VAL 0.002
+DMC01:GalilAo5_SP.VAL 0
+DMC01:GalilAo5_SP.DESC 
+DMC01:GalilAo5_MON.DESC 
+DMC01:GalilAo5Deadb_SP.VAL 0.002
+DMC01:GalilAo6_SP.VAL 0
+DMC01:GalilAo6_SP.DESC 
+DMC01:GalilAo6_MON.DESC 
+DMC01:GalilAo6Deadb_SP.VAL 0.002
+DMC01:GalilAo7_SP.VAL 0
+DMC01:GalilAo7_SP.DESC 
+DMC01:GalilAo7_MON.DESC 
+DMC01:GalilAo7Deadb_SP.VAL 0.002
+DMC01:I_FTRANSFORM_SP.VAL 0
+DMC01:I_FTRANSFORM_SP.DESC I Forward transform
+DMC01:J_FTRANSFORM_SP.VAL 0
+DMC01:J_FTRANSFORM_SP.DESC J Forward transform
+DMC01:K_FTRANSFORM_SP.VAL 0
+DMC01:K_FTRANSFORM_SP.DESC K Forward transform
+DMC01:L_FTRANSFORM_SP.VAL 0
+DMC01:L_FTRANSFORM_SP.DESC L Forward transform
+DMC01:M_FTRANSFORM_SP.VAL 0
+DMC01:M_FTRANSFORM_SP.DESC M Forward transform
+DMC01:N_FTRANSFORM_SP.VAL 0
+DMC01:N_FTRANSFORM_SP.DESC N Forward transform
+DMC01:O_FTRANSFORM_SP.VAL 0
+DMC01:O_FTRANSFORM_SP.DESC O Forward transform
+DMC01:P_FTRANSFORM_SP.VAL 0
+DMC01:P_FTRANSFORM_SP.DESC P Forward transform
+DMC01:I_RTRANSFORMA_SP.VAL 0
+DMC01:I_RTRANSFORMB_SP.VAL 0
+DMC01:I_RTRANSFORMC_SP.VAL 0
+DMC01:I_RTRANSFORMD_SP.VAL 0
+DMC01:I_RTRANSFORME_SP.VAL 0
+DMC01:I_RTRANSFORMF_SP.VAL 0
+DMC01:I_RTRANSFORMG_SP.VAL 0
+DMC01:I_RTRANSFORMH_SP.VAL 0
+DMC01:I_RTRANSFORMA_SP.DESC I Reverse transform A
+DMC01:I_RTRANSFORMB_SP.DESC I Reverse transform B
+DMC01:I_RTRANSFORMC_SP.DESC I Reverse transform C
+DMC01:I_RTRANSFORMD_SP.DESC I Reverse transform D
+DMC01:I_RTRANSFORME_SP.DESC I Reverse transform E
+DMC01:I_RTRANSFORMF_SP.DESC I Reverse transform F
+DMC01:I_RTRANSFORMG_SP.DESC I Reverse transform G
+DMC01:I_RTRANSFORMH_SP.DESC I Reverse transform H
+DMC01:J_RTRANSFORMA_SP.VAL 0
+DMC01:J_RTRANSFORMB_SP.VAL 0
+DMC01:J_RTRANSFORMC_SP.VAL 0
+DMC01:J_RTRANSFORMD_SP.VAL 0
+DMC01:J_RTRANSFORME_SP.VAL 0
+DMC01:J_RTRANSFORMF_SP.VAL 0
+DMC01:J_RTRANSFORMG_SP.VAL 0
+DMC01:J_RTRANSFORMH_SP.VAL 0
+DMC01:J_RTRANSFORMA_SP.DESC J Reverse transform A
+DMC01:J_RTRANSFORMB_SP.DESC J Reverse transform B
+DMC01:J_RTRANSFORMC_SP.DESC J Reverse transform C
+DMC01:J_RTRANSFORMD_SP.DESC J Reverse transform D
+DMC01:J_RTRANSFORME_SP.DESC J Reverse transform E
+DMC01:J_RTRANSFORMF_SP.DESC J Reverse transform F
+DMC01:J_RTRANSFORMG_SP.DESC J Reverse transform G
+DMC01:J_RTRANSFORMH_SP.DESC J Reverse transform H
+DMC01:K_RTRANSFORMA_SP.VAL 0
+DMC01:K_RTRANSFORMB_SP.VAL 0
+DMC01:K_RTRANSFORMC_SP.VAL 0
+DMC01:K_RTRANSFORMD_SP.VAL 0
+DMC01:K_RTRANSFORME_SP.VAL 0
+DMC01:K_RTRANSFORMF_SP.VAL 0
+DMC01:K_RTRANSFORMG_SP.VAL 0
+DMC01:K_RTRANSFORMH_SP.VAL 0
+DMC01:K_RTRANSFORMA_SP.DESC K Reverse transform A
+DMC01:K_RTRANSFORMB_SP.DESC K Reverse transform B
+DMC01:K_RTRANSFORMC_SP.DESC K Reverse transform C
+DMC01:K_RTRANSFORMD_SP.DESC K Reverse transform D
+DMC01:K_RTRANSFORME_SP.DESC K Reverse transform E
+DMC01:K_RTRANSFORMF_SP.DESC K Reverse transform F
+DMC01:K_RTRANSFORMG_SP.DESC K Reverse transform G
+DMC01:K_RTRANSFORMH_SP.DESC K Reverse transform H
+DMC01:L_RTRANSFORMA_SP.VAL 0
+DMC01:L_RTRANSFORMB_SP.VAL 0
+DMC01:L_RTRANSFORMC_SP.VAL 0
+DMC01:L_RTRANSFORMD_SP.VAL 0
+DMC01:L_RTRANSFORME_SP.VAL 0
+DMC01:L_RTRANSFORMF_SP.VAL 0
+DMC01:L_RTRANSFORMG_SP.VAL 0
+DMC01:L_RTRANSFORMH_SP.VAL 0
+DMC01:L_RTRANSFORMA_SP.DESC L Reverse transform A
+DMC01:L_RTRANSFORMB_SP.DESC L Reverse transform B
+DMC01:L_RTRANSFORMC_SP.DESC L Reverse transform C
+DMC01:L_RTRANSFORMD_SP.DESC L Reverse transform D
+DMC01:L_RTRANSFORME_SP.DESC L Reverse transform E
+DMC01:L_RTRANSFORMF_SP.DESC L Reverse transform F
+DMC01:L_RTRANSFORMG_SP.DESC L Reverse transform G
+DMC01:L_RTRANSFORMH_SP.DESC L Reverse transform H
+DMC01:M_RTRANSFORMA_SP.VAL 0
+DMC01:M_RTRANSFORMB_SP.VAL 0
+DMC01:M_RTRANSFORMC_SP.VAL 0
+DMC01:M_RTRANSFORMD_SP.VAL 0
+DMC01:M_RTRANSFORME_SP.VAL 0
+DMC01:M_RTRANSFORMF_SP.VAL 0
+DMC01:M_RTRANSFORMG_SP.VAL 0
+DMC01:M_RTRANSFORMH_SP.VAL 0
+DMC01:M_RTRANSFORMA_SP.DESC M Reverse transform A
+DMC01:M_RTRANSFORMB_SP.DESC M Reverse transform B
+DMC01:M_RTRANSFORMC_SP.DESC M Reverse transform C
+DMC01:M_RTRANSFORMD_SP.DESC M Reverse transform D
+DMC01:M_RTRANSFORME_SP.DESC M Reverse transform E
+DMC01:M_RTRANSFORMF_SP.DESC M Reverse transform F
+DMC01:M_RTRANSFORMG_SP.DESC M Reverse transform G
+DMC01:M_RTRANSFORMH_SP.DESC M Reverse transform H
+DMC01:N_RTRANSFORMA_SP.VAL 0
+DMC01:N_RTRANSFORMB_SP.VAL 0
+DMC01:N_RTRANSFORMC_SP.VAL 0
+DMC01:N_RTRANSFORMD_SP.VAL 0
+DMC01:N_RTRANSFORME_SP.VAL 0
+DMC01:N_RTRANSFORMF_SP.VAL 0
+DMC01:N_RTRANSFORMG_SP.VAL 0
+DMC01:N_RTRANSFORMH_SP.VAL 0
+DMC01:N_RTRANSFORMA_SP.DESC N Reverse transform A
+DMC01:N_RTRANSFORMB_SP.DESC N Reverse transform B
+DMC01:N_RTRANSFORMC_SP.DESC N Reverse transform C
+DMC01:N_RTRANSFORMD_SP.DESC N Reverse transform D
+DMC01:N_RTRANSFORME_SP.DESC N Reverse transform E
+DMC01:N_RTRANSFORMF_SP.DESC N Reverse transform F
+DMC01:N_RTRANSFORMG_SP.DESC N Reverse transform G
+DMC01:N_RTRANSFORMH_SP.DESC N Reverse transform H
+DMC01:O_RTRANSFORMA_SP.VAL 0
+DMC01:O_RTRANSFORMB_SP.VAL 0
+DMC01:O_RTRANSFORMC_SP.VAL 0
+DMC01:O_RTRANSFORMD_SP.VAL 0
+DMC01:O_RTRANSFORME_SP.VAL 0
+DMC01:O_RTRANSFORMF_SP.VAL 0
+DMC01:O_RTRANSFORMG_SP.VAL 0
+DMC01:O_RTRANSFORMH_SP.VAL 0
+DMC01:O_RTRANSFORMA_SP.DESC O Reverse transform A
+DMC01:O_RTRANSFORMB_SP.DESC O Reverse transform B
+DMC01:O_RTRANSFORMC_SP.DESC O Reverse transform C
+DMC01:O_RTRANSFORMD_SP.DESC O Reverse transform D
+DMC01:O_RTRANSFORME_SP.DESC O Reverse transform E
+DMC01:O_RTRANSFORMF_SP.DESC O Reverse transform F
+DMC01:O_RTRANSFORMG_SP.DESC O Reverse transform G
+DMC01:O_RTRANSFORMH_SP.DESC O Reverse transform H
+DMC01:P_RTRANSFORMA_SP.VAL 0
+DMC01:P_RTRANSFORMB_SP.VAL 0
+DMC01:P_RTRANSFORMC_SP.VAL 0
+DMC01:P_RTRANSFORMD_SP.VAL 0
+DMC01:P_RTRANSFORME_SP.VAL 0
+DMC01:P_RTRANSFORMF_SP.VAL 0
+DMC01:P_RTRANSFORMG_SP.VAL 0
+DMC01:P_RTRANSFORMH_SP.VAL 0
+DMC01:P_RTRANSFORMA_SP.DESC P Reverse transform A
+DMC01:P_RTRANSFORMB_SP.DESC P Reverse transform B
+DMC01:P_RTRANSFORMC_SP.DESC P Reverse transform C
+DMC01:P_RTRANSFORMD_SP.DESC P Reverse transform D
+DMC01:P_RTRANSFORME_SP.DESC P Reverse transform E
+DMC01:P_RTRANSFORMF_SP.DESC P Reverse transform F
+DMC01:P_RTRANSFORMG_SP.DESC P Reverse transform G
+DMC01:P_RTRANSFORMH_SP.DESC P Reverse transform H
+DMC02:LIMITTYPE_CMD.VAL 1
+DMC02:HOMETYPE_CMD.VAL 1
+DMC02:DEFER_MODE_CMD.VAL 0
+DMC02:ECATNETWORK_CMD 0
+DMC02:UARRAYNAME0_SP 
+DMC02:UARRAYNAME1_SP 
+DMC02:UARRAYNAME2_SP 
+DMC02:UARRAYNAME3_SP 
+DMC02:UARRAYNAME4_SP 
+DMC02:UARRAYNAME5_SP 
+DMC02:UARRAYNAME6_SP 
+DMC02:UARRAYNAME7_SP 
+DMC02:A.DIR 1
+DMC02:A.DHLM 40000
+DMC02:A.DLLM -40000
+DMC02:A.TWV 1
+DMC02:A.SREV 400
+DMC02:A.MRES 0.00063
+DMC02:A.ERES 0.001
+DMC02:A.RRES 0
+DMC02:A.VBAS 0
+DMC02:A.VELO 0.1
+DMC02:A.ACCL 1
+DMC02:A.ACCU 0
+DMC02:A.BDST 0.1
+DMC02:A.BVEL 0.1
+DMC02:A.BACC 0.5
+DMC02:A.RDBD 0.0025
+DMC02:A.SPDB 0
+DMC02:A.DESC Btm Fiber GRN
+DMC02:A.EGU mm
+DMC02:A.RTRY 0
+DMC02:A.UEIP 0
+DMC02:A.URIP 0
+DMC02:A.DLY 0
+DMC02:A.RDBL 
+DMC02:A.PREC 5
+DMC02:A.DISA 0
+DMC02:A.DISP 0
+DMC02:A.FOFF 1
+DMC02:A.OFF 0
+DMC02:A.FRAC 1
+DMC02:A.OMSL 0
+DMC02:A.JVEL 0.1
+DMC02:A.JAR 20000
+DMC02:A.VMAX 0.1
+DMC02:A.PCOF 0
+DMC02:A.ICOF 0
+DMC02:A.DCOF 0
+DMC02:A.HVEL 0.099
+DMC02:A.NTM 1
+DMC02:A.NTMF 2
+DMC02:A.INIT 
+DMC02:A.PREM 
+DMC02:A.POST 
+DMC02:A.FLNK 0
+DMC02:A.RMOD 0
+DMC02:A.RSTM 2
+DMC02:A_able.VAL 0
+DMC02:B.DIR 1
+DMC02:B.DHLM 40000
+DMC02:B.DLLM -40000
+DMC02:B.TWV 1
+DMC02:B.SREV 400
+DMC02:B.MRES 0.00063
+DMC02:B.ERES 0.001
+DMC02:B.RRES 0
+DMC02:B.VBAS 0
+DMC02:B.VELO 0.1
+DMC02:B.ACCL 1
+DMC02:B.ACCU 0
+DMC02:B.BDST 0.1
+DMC02:B.BVEL 0.1
+DMC02:B.BACC 0.5
+DMC02:B.RDBD 0.0025
+DMC02:B.SPDB 0
+DMC02:B.DESC Btm Fiber RED
+DMC02:B.EGU mm
+DMC02:B.RTRY 0
+DMC02:B.UEIP 0
+DMC02:B.URIP 0
+DMC02:B.DLY 0
+DMC02:B.RDBL 
+DMC02:B.PREC 5
+DMC02:B.DISA 0
+DMC02:B.DISP 0
+DMC02:B.FOFF 1
+DMC02:B.OFF 0
+DMC02:B.FRAC 1
+DMC02:B.OMSL 0
+DMC02:B.JVEL 0.1
+DMC02:B.JAR 20000
+DMC02:B.VMAX 0.1
+DMC02:B.PCOF 0
+DMC02:B.ICOF 0
+DMC02:B.DCOF 0
+DMC02:B.HVEL 0.1
+DMC02:B.NTM 1
+DMC02:B.NTMF 2
+DMC02:B.INIT 
+DMC02:B.PREM 
+DMC02:B.POST 
+DMC02:B.FLNK 0
+DMC02:B.RMOD 0
+DMC02:B.RSTM 2
+DMC02:B_able.VAL 0
+DMC02:C.DIR 1
+DMC02:C.DHLM 40000
+DMC02:C.DLLM -40000
+DMC02:C.TWV 0.01
+DMC02:C.SREV 400
+DMC02:C.MRES 0.00063
+DMC02:C.ERES 0.001
+DMC02:C.RRES 0
+DMC02:C.VBAS 0
+DMC02:C.VELO 0.10000116
+DMC02:C.ACCL 1
+DMC02:C.ACCU 0
+DMC02:C.BDST 0.1
+DMC02:C.BVEL 0.10000116
+DMC02:C.BACC 0.5
+DMC02:C.RDBD 0.0025
+DMC02:C.SPDB 0
+DMC02:C.DESC Top Fiber RED
+DMC02:C.EGU mm
+DMC02:C.RTRY 0
+DMC02:C.UEIP 0
+DMC02:C.URIP 0
+DMC02:C.DLY 0
+DMC02:C.RDBL 
+DMC02:C.PREC 5
+DMC02:C.DISA 0
+DMC02:C.DISP 0
+DMC02:C.FOFF 1
+DMC02:C.OFF 0
+DMC02:C.FRAC 1
+DMC02:C.OMSL 0
+DMC02:C.JVEL 0.1
+DMC02:C.JAR 20000
+DMC02:C.VMAX 0.10000116
+DMC02:C.PCOF 0
+DMC02:C.ICOF 0
+DMC02:C.DCOF 0
+DMC02:C.HVEL 0.1
+DMC02:C.NTM 1
+DMC02:C.NTMF 2
+DMC02:C.INIT 
+DMC02:C.PREM 
+DMC02:C.POST 
+DMC02:C.FLNK 0
+DMC02:C.RMOD 0
+DMC02:C.RSTM 2
+DMC02:C_able.VAL 0
+DMC02:D.DIR 1
+DMC02:D.DHLM 40000
+DMC02:D.DLLM -40000
+DMC02:D.TWV 0.01
+DMC02:D.SREV 400
+DMC02:D.MRES 0.00063
+DMC02:D.ERES 0.001
+DMC02:D.RRES 0
+DMC02:D.VBAS 0
+DMC02:D.VELO 0.099792
+DMC02:D.ACCL 1
+DMC02:D.ACCU 0
+DMC02:D.BDST 0.1
+DMC02:D.BVEL 0.099792
+DMC02:D.BACC 0.5
+DMC02:D.RDBD 0.0025
+DMC02:D.SPDB 0
+DMC02:D.DESC Top Fiber GRN
+DMC02:D.EGU mm
+DMC02:D.RTRY 0
+DMC02:D.UEIP 0
+DMC02:D.URIP 0
+DMC02:D.DLY 0
+DMC02:D.RDBL 
+DMC02:D.PREC 5
+DMC02:D.DISA 0
+DMC02:D.DISP 0
+DMC02:D.FOFF 1
+DMC02:D.OFF 0
+DMC02:D.FRAC 1
+DMC02:D.OMSL 0
+DMC02:D.JVEL 0.099
+DMC02:D.JAR 20000
+DMC02:D.VMAX 0.099792
+DMC02:D.PCOF 0
+DMC02:D.ICOF 0
+DMC02:D.DCOF 0
+DMC02:D.HVEL 0.099
+DMC02:D.NTM 1
+DMC02:D.NTMF 2
+DMC02:D.INIT 
+DMC02:D.PREM 
+DMC02:D.POST 
+DMC02:D.FLNK 0
+DMC02:D.RMOD 0
+DMC02:D.RSTM 2
+DMC02:D_able.VAL 0
+DMC02:E.DIR 1
+DMC02:E.DHLM 40000
+DMC02:E.DLLM -40000
+DMC02:E.TWV 1
+DMC02:E.SREV 400
+DMC02:E.MRES 0.00063
+DMC02:E.ERES 0.001
+DMC02:E.RRES 0
+DMC02:E.VBAS 0
+DMC02:E.VELO 0.099792
+DMC02:E.ACCL 1
+DMC02:E.ACCU 0
+DMC02:E.BDST 0.1
+DMC02:E.BVEL 0.099792
+DMC02:E.BACC 0.5
+DMC02:E.RDBD 0.0025
+DMC02:E.SPDB 0
+DMC02:E.DESC Unused
+DMC02:E.EGU mm
+DMC02:E.RTRY 0
+DMC02:E.UEIP 0
+DMC02:E.URIP 0
+DMC02:E.DLY 0
+DMC02:E.RDBL 
+DMC02:E.PREC 5
+DMC02:E.DISA 0
+DMC02:E.DISP 0
+DMC02:E.FOFF 0
+DMC02:E.OFF 0
+DMC02:E.FRAC 1
+DMC02:E.OMSL 0
+DMC02:E.JVEL 0.09979
+DMC02:E.JAR 20000
+DMC02:E.VMAX 0.099792
+DMC02:E.PCOF 0
+DMC02:E.ICOF 0
+DMC02:E.DCOF 0
+DMC02:E.HVEL 0.09979
+DMC02:E.NTM 1
+DMC02:E.NTMF 2
+DMC02:E.INIT 
+DMC02:E.PREM 
+DMC02:E.POST 
+DMC02:E.FLNK 0
+DMC02:E.RMOD 0
+DMC02:E.RSTM 2
+DMC02:E_able.VAL 0
+DMC02:F.DIR 0
+DMC02:F.DHLM 400
+DMC02:F.DLLM -360
+DMC02:F.TWV 10
+DMC02:F.SREV 800
+DMC02:F.MRES 0.45
+DMC02:F.ERES 0.244
+DMC02:F.RRES 0
+DMC02:F.VBAS 0
+DMC02:F.VELO 180
+DMC02:F.ACCL 2.5
+DMC02:F.ACCU 0
+DMC02:F.BDST 0
+DMC02:F.BVEL 5
+DMC02:F.BACC 2.5
+DMC02:F.RDBD 15.9
+DMC02:F.SPDB 0
+DMC02:F.DESC Cap Rotation
+DMC02:F.EGU deg
+DMC02:F.RTRY 10
+DMC02:F.UEIP 0
+DMC02:F.URIP 0
+DMC02:F.DLY 0
+DMC02:F.RDBL 
+DMC02:F.PREC 6
+DMC02:F.DISA 0
+DMC02:F.DISP 0
+DMC02:F.FOFF 0
+DMC02:F.OFF 0.099999999999994
+DMC02:F.FRAC 1
+DMC02:F.OMSL 0
+DMC02:F.JVEL 5
+DMC02:F.JAR 400
+DMC02:F.VMAX 180
+DMC02:F.PCOF 0
+DMC02:F.ICOF 0
+DMC02:F.DCOF 0
+DMC02:F.HVEL 5
+DMC02:F.NTM 1
+DMC02:F.NTMF 2
+DMC02:F.INIT 
+DMC02:F.PREM 
+DMC02:F.POST 
+DMC02:F.FLNK 0
+DMC02:F.RMOD 0
+DMC02:F.RSTM 2
+DMC02:F_able.VAL 0
+DMC02:G.DIR 0
+DMC02:G.DHLM 101
+DMC02:G.DLLM 0
+DMC02:G.TWV 1
+DMC02:G.SREV 800
+DMC02:G.MRES 1.25
+DMC02:G.ERES 0.244
+DMC02:G.RRES 0
+DMC02:G.VBAS 0
+DMC02:G.VELO 10000
+DMC02:G.ACCL 0.5
+DMC02:G.ACCU 0
+DMC02:G.BDST 0
+DMC02:G.BVEL 10000
+DMC02:G.BACC 0.5
+DMC02:G.RDBD 2.5
+DMC02:G.SPDB 0
+DMC02:G.DESC Unused
+DMC02:G.EGU micron
+DMC02:G.RTRY 10
+DMC02:G.UEIP 1
+DMC02:G.URIP 0
+DMC02:G.DLY 0
+DMC02:G.RDBL 
+DMC02:G.PREC 6
+DMC02:G.DISA 0
+DMC02:G.DISP 0
+DMC02:G.FOFF 1
+DMC02:G.OFF 0
+DMC02:G.FRAC 1
+DMC02:G.OMSL 0
+DMC02:G.JVEL 10000
+DMC02:G.JAR 20000
+DMC02:G.VMAX 10000
+DMC02:G.PCOF 0
+DMC02:G.ICOF 0
+DMC02:G.DCOF 0
+DMC02:G.HVEL 10000
+DMC02:G.NTM 1
+DMC02:G.NTMF 2
+DMC02:G.INIT 
+DMC02:G.PREM 
+DMC02:G.POST 
+DMC02:G.FLNK 0
+DMC02:G.RMOD 0
+DMC02:G.RSTM 2
+DMC02:G_able.VAL 0
+DMC02:H.DIR 0
+DMC02:H.DHLM 101
+DMC02:H.DLLM 0
+DMC02:H.TWV 1
+DMC02:H.SREV 400
+DMC02:H.MRES 2.5
+DMC02:H.ERES 0.244
+DMC02:H.RRES 0
+DMC02:H.VBAS 0
+DMC02:H.VELO 10000
+DMC02:H.ACCL 0.5
+DMC02:H.ACCU 0
+DMC02:H.BDST 0
+DMC02:H.BVEL 10000
+DMC02:H.BACC 0.5
+DMC02:H.RDBD 2.5
+DMC02:H.SPDB 0
+DMC02:H.DESC Unused
+DMC02:H.EGU micron
+DMC02:H.RTRY 10
+DMC02:H.UEIP 1
+DMC02:H.URIP 0
+DMC02:H.DLY 0
+DMC02:H.RDBL 
+DMC02:H.PREC 6
+DMC02:H.DISA 0
+DMC02:H.DISP 0
+DMC02:H.FOFF 1
+DMC02:H.OFF 0
+DMC02:H.FRAC 1
+DMC02:H.OMSL 0
+DMC02:H.JVEL 10000
+DMC02:H.JAR 20000
+DMC02:H.VMAX 10000
+DMC02:H.PCOF 0
+DMC02:H.ICOF 0
+DMC02:H.DCOF 0
+DMC02:H.HVEL 10000
+DMC02:H.NTM 1
+DMC02:H.NTMF 2
+DMC02:H.INIT 
+DMC02:H.PREM 
+DMC02:H.POST 
+DMC02:H.FLNK 0
+DMC02:H.RMOD 0
+DMC02:H.RSTM 2
+DMC02:H_able.VAL 0
+DMC02:A.MDEL 0
+DMC02:A.ADEL 0
+DMC02:B.MDEL 0
+DMC02:B.ADEL 0
+DMC02:C.MDEL 0
+DMC02:C.ADEL 0
+DMC02:D.MDEL 0
+DMC02:D.ADEL 0
+DMC02:E.MDEL 0
+DMC02:E.ADEL 0
+DMC02:F.MDEL 0
+DMC02:F.ADEL 0
+DMC02:G.MDEL 0
+DMC02:G.ADEL 0
+DMC02:H.MDEL 0
+DMC02:H.ADEL 0
+DMC02:A_STEPSMOOTH_SP 1.313
+DMC02:A_ESTALLTIME_SP 0.2
+DMC02:A_MTRTYPE_CMD 5
+DMC02:A_EGUAFTLIMIT_SP 0.001
+DMC02:A_ERRLIMIT_SP 16384
+DMC02:A_OFFONERR_CMD 0
+DMC02:A_AENCTYPE_CMD 0
+DMC02:A_MENCTYPE_CMD 0
+DMC02:A_SSITOTBITS_SP 25
+DMC02:A_SSIERRBITS_SP 0
+DMC02:A_SSIDATA_CMD 0
+DMC02:A_SSIINPUT_CMD 0
+DMC02:A_SSITIME_SP 13
+DMC02:A_SSISINGLETBITS_SP 13
+DMC02:A_SSIINVERT_CMD 0
+DMC02:A_ECATADDR_SP 1
+DMC02:A_BISSSTAT_POLL_CMD 0
+DMC02:A_BISSINPUT_CMD 0
+DMC02:A_BISSDATA1_SP 27
+DMC02:A_BISSDATA2_SP 27
+DMC02:A_BISSZP_SP 0
+DMC02:A_BISSCD_SP 14
+DMC02:A_BISSLEVEL_CMD 0
+DMC02:A_STATUS_POLL_DELAY_CMD 1
+DMC02:A_ON_CMD 0
+DMC02:A_WLP_CMD 1
+DMC02:A_AUTOONOFF_CMD 1
+DMC02:A_ONDELAY_SP 0.2
+DMC02:A_OFFDELAY_SP 0.2
+DMC02:A_USWITCH_CMD 1
+DMC02:A_UINDEX_CMD 1
+DMC02:A_JAH_CMD 1
+DMC02:A_JAHV_SP 1
+DMC02:A_BRAKEPORT_SP -1
+DMC02:A_AUTOBRAKE_CMD 0
+DMC02:A_BRAKEONDELAY_SP 0.2
+DMC02:A_LIMITDISABLE_CMD 0
+DMC02:A_ENC_TOLERANCE_SP 0
+DMC02:A_HOMEALLOWED_CMD 1
+DMC02:A_STOPDELAY_SP 0
+DMC02:A_AMPGAIN_CMD 3
+DMC02:A_AMPCLGAIN_CMD 0
+DMC02:A_AMPLC_SP 0
+DMC02:A_USERDATADEADB_SP 1
+DMC02:B_STEPSMOOTH_SP 1.313
+DMC02:B_ESTALLTIME_SP 0.2
+DMC02:B_MTRTYPE_CMD 5
+DMC02:B_EGUAFTLIMIT_SP 0.001
+DMC02:B_ERRLIMIT_SP 16384
+DMC02:B_OFFONERR_CMD 0
+DMC02:B_AENCTYPE_CMD 0
+DMC02:B_MENCTYPE_CMD 0
+DMC02:B_SSITOTBITS_SP 25
+DMC02:B_SSIERRBITS_SP 0
+DMC02:B_SSIDATA_CMD 0
+DMC02:B_SSIINPUT_CMD 0
+DMC02:B_SSITIME_SP 13
+DMC02:B_SSISINGLETBITS_SP 13
+DMC02:B_SSIINVERT_CMD 0
+DMC02:B_ECATADDR_SP 1
+DMC02:B_BISSSTAT_POLL_CMD 0
+DMC02:B_BISSINPUT_CMD 0
+DMC02:B_BISSDATA1_SP 27
+DMC02:B_BISSDATA2_SP 27
+DMC02:B_BISSZP_SP 0
+DMC02:B_BISSCD_SP 14
+DMC02:B_BISSLEVEL_CMD 0
+DMC02:B_STATUS_POLL_DELAY_CMD 1
+DMC02:B_ON_CMD 0
+DMC02:B_WLP_CMD 1
+DMC02:B_AUTOONOFF_CMD 1
+DMC02:B_ONDELAY_SP 0.2
+DMC02:B_OFFDELAY_SP 0.2
+DMC02:B_USWITCH_CMD 1
+DMC02:B_UINDEX_CMD 1
+DMC02:B_JAH_CMD 1
+DMC02:B_JAHV_SP 1
+DMC02:B_BRAKEPORT_SP -1
+DMC02:B_AUTOBRAKE_CMD 0
+DMC02:B_BRAKEONDELAY_SP 0.2
+DMC02:B_LIMITDISABLE_CMD 0
+DMC02:B_ENC_TOLERANCE_SP 0
+DMC02:B_HOMEALLOWED_CMD 1
+DMC02:B_STOPDELAY_SP 0
+DMC02:B_AMPGAIN_CMD 3
+DMC02:B_AMPCLGAIN_CMD 0
+DMC02:B_AMPLC_SP 0
+DMC02:B_USERDATADEADB_SP 1
+DMC02:C_STEPSMOOTH_SP 1.313
+DMC02:C_ESTALLTIME_SP 0.2
+DMC02:C_MTRTYPE_CMD 5
+DMC02:C_EGUAFTLIMIT_SP 0.001
+DMC02:C_ERRLIMIT_SP 16384
+DMC02:C_OFFONERR_CMD 0
+DMC02:C_AENCTYPE_CMD 0
+DMC02:C_MENCTYPE_CMD 0
+DMC02:C_SSITOTBITS_SP 25
+DMC02:C_SSIERRBITS_SP 0
+DMC02:C_SSIDATA_CMD 0
+DMC02:C_SSIINPUT_CMD 0
+DMC02:C_SSITIME_SP 13
+DMC02:C_SSISINGLETBITS_SP 13
+DMC02:C_SSIINVERT_CMD 0
+DMC02:C_ECATADDR_SP 1
+DMC02:C_BISSSTAT_POLL_CMD 0
+DMC02:C_BISSINPUT_CMD 0
+DMC02:C_BISSDATA1_SP 27
+DMC02:C_BISSDATA2_SP 27
+DMC02:C_BISSZP_SP 0
+DMC02:C_BISSCD_SP 14
+DMC02:C_BISSLEVEL_CMD 0
+DMC02:C_STATUS_POLL_DELAY_CMD 1
+DMC02:C_ON_CMD 0
+DMC02:C_WLP_CMD 1
+DMC02:C_AUTOONOFF_CMD 1
+DMC02:C_ONDELAY_SP 0.2
+DMC02:C_OFFDELAY_SP 0.2
+DMC02:C_USWITCH_CMD 1
+DMC02:C_UINDEX_CMD 1
+DMC02:C_JAH_CMD 1
+DMC02:C_JAHV_SP 1
+DMC02:C_BRAKEPORT_SP -1
+DMC02:C_AUTOBRAKE_CMD 0
+DMC02:C_BRAKEONDELAY_SP 0.2
+DMC02:C_LIMITDISABLE_CMD 0
+DMC02:C_ENC_TOLERANCE_SP 0
+DMC02:C_HOMEALLOWED_CMD 1
+DMC02:C_STOPDELAY_SP 0
+DMC02:C_AMPGAIN_CMD 3
+DMC02:C_AMPCLGAIN_CMD 0
+DMC02:C_AMPLC_SP 0
+DMC02:C_USERDATADEADB_SP 1
+DMC02:D_STEPSMOOTH_SP 1.313
+DMC02:D_ESTALLTIME_SP 0.2
+DMC02:D_MTRTYPE_CMD 5
+DMC02:D_EGUAFTLIMIT_SP 0.001
+DMC02:D_ERRLIMIT_SP 16384
+DMC02:D_OFFONERR_CMD 0
+DMC02:D_AENCTYPE_CMD 0
+DMC02:D_MENCTYPE_CMD 0
+DMC02:D_SSITOTBITS_SP 25
+DMC02:D_SSIERRBITS_SP 0
+DMC02:D_SSIDATA_CMD 0
+DMC02:D_SSIINPUT_CMD 0
+DMC02:D_SSITIME_SP 13
+DMC02:D_SSISINGLETBITS_SP 13
+DMC02:D_SSIINVERT_CMD 0
+DMC02:D_ECATADDR_SP 1
+DMC02:D_BISSSTAT_POLL_CMD 0
+DMC02:D_BISSINPUT_CMD 0
+DMC02:D_BISSDATA1_SP 27
+DMC02:D_BISSDATA2_SP 27
+DMC02:D_BISSZP_SP 0
+DMC02:D_BISSCD_SP 14
+DMC02:D_BISSLEVEL_CMD 0
+DMC02:D_STATUS_POLL_DELAY_CMD 1
+DMC02:D_ON_CMD 0
+DMC02:D_WLP_CMD 1
+DMC02:D_AUTOONOFF_CMD 1
+DMC02:D_ONDELAY_SP 0.2
+DMC02:D_OFFDELAY_SP 0.2
+DMC02:D_USWITCH_CMD 1
+DMC02:D_UINDEX_CMD 1
+DMC02:D_JAH_CMD 1
+DMC02:D_JAHV_SP 1
+DMC02:D_BRAKEPORT_SP -1
+DMC02:D_AUTOBRAKE_CMD 0
+DMC02:D_BRAKEONDELAY_SP 0.2
+DMC02:D_LIMITDISABLE_CMD 0
+DMC02:D_ENC_TOLERANCE_SP 0
+DMC02:D_HOMEALLOWED_CMD 1
+DMC02:D_STOPDELAY_SP 0
+DMC02:D_AMPGAIN_CMD 3
+DMC02:D_AMPCLGAIN_CMD 0
+DMC02:D_AMPLC_SP 0
+DMC02:D_USERDATADEADB_SP 1
+DMC02:E_STEPSMOOTH_SP 1.313
+DMC02:E_ESTALLTIME_SP 0.2
+DMC02:E_MTRTYPE_CMD 5
+DMC02:E_EGUAFTLIMIT_SP 0.001
+DMC02:E_ERRLIMIT_SP 16384
+DMC02:E_OFFONERR_CMD 0
+DMC02:E_AENCTYPE_CMD 0
+DMC02:E_MENCTYPE_CMD 0
+DMC02:E_SSITOTBITS_SP 25
+DMC02:E_SSIERRBITS_SP 0
+DMC02:E_SSIDATA_CMD 0
+DMC02:E_SSIINPUT_CMD 0
+DMC02:E_SSITIME_SP 13
+DMC02:E_SSISINGLETBITS_SP 13
+DMC02:E_SSIINVERT_CMD 0
+DMC02:E_ECATADDR_SP 1
+DMC02:E_BISSSTAT_POLL_CMD 0
+DMC02:E_BISSINPUT_CMD 0
+DMC02:E_BISSDATA1_SP 27
+DMC02:E_BISSDATA2_SP 27
+DMC02:E_BISSZP_SP 0
+DMC02:E_BISSCD_SP 14
+DMC02:E_BISSLEVEL_CMD 0
+DMC02:E_STATUS_POLL_DELAY_CMD 1
+DMC02:E_ON_CMD 0
+DMC02:E_WLP_CMD 1
+DMC02:E_AUTOONOFF_CMD 1
+DMC02:E_ONDELAY_SP 0.2
+DMC02:E_OFFDELAY_SP 0.2
+DMC02:E_USWITCH_CMD 1
+DMC02:E_UINDEX_CMD 1
+DMC02:E_JAH_CMD 1
+DMC02:E_JAHV_SP 1
+DMC02:E_BRAKEPORT_SP -1
+DMC02:E_AUTOBRAKE_CMD 0
+DMC02:E_BRAKEONDELAY_SP 0.2
+DMC02:E_LIMITDISABLE_CMD 0
+DMC02:E_ENC_TOLERANCE_SP 0
+DMC02:E_HOMEALLOWED_CMD 1
+DMC02:E_STOPDELAY_SP 0
+DMC02:E_AMPGAIN_CMD 3
+DMC02:E_AMPCLGAIN_CMD 0
+DMC02:E_AMPLC_SP 0
+DMC02:E_USERDATADEADB_SP 1
+DMC02:F_STEPSMOOTH_SP 1.313
+DMC02:F_ESTALLTIME_SP 0.2
+DMC02:F_MTRTYPE_CMD 3
+DMC02:F_EGUAFTLIMIT_SP 0.001
+DMC02:F_ERRLIMIT_SP 16384
+DMC02:F_OFFONERR_CMD 0
+DMC02:F_AENCTYPE_CMD 0
+DMC02:F_MENCTYPE_CMD 0
+DMC02:F_SSITOTBITS_SP 25
+DMC02:F_SSIERRBITS_SP 0
+DMC02:F_SSIDATA_CMD 0
+DMC02:F_SSIINPUT_CMD 0
+DMC02:F_SSITIME_SP 13
+DMC02:F_SSISINGLETBITS_SP 13
+DMC02:F_SSIINVERT_CMD 0
+DMC02:F_ECATADDR_SP 1
+DMC02:F_BISSSTAT_POLL_CMD 0
+DMC02:F_BISSINPUT_CMD 0
+DMC02:F_BISSDATA1_SP 27
+DMC02:F_BISSDATA2_SP 27
+DMC02:F_BISSZP_SP 0
+DMC02:F_BISSCD_SP 14
+DMC02:F_BISSLEVEL_CMD 0
+DMC02:F_STATUS_POLL_DELAY_CMD 1
+DMC02:F_ON_CMD 1
+DMC02:F_WLP_CMD 1
+DMC02:F_AUTOONOFF_CMD 0
+DMC02:F_ONDELAY_SP 0.2
+DMC02:F_OFFDELAY_SP 0.2
+DMC02:F_USWITCH_CMD 0
+DMC02:F_UINDEX_CMD 0
+DMC02:F_JAH_CMD 0
+DMC02:F_JAHV_SP 1
+DMC02:F_BRAKEPORT_SP -1
+DMC02:F_AUTOBRAKE_CMD 0
+DMC02:F_BRAKEONDELAY_SP 0.2
+DMC02:F_LIMITDISABLE_CMD 3
+DMC02:F_ENC_TOLERANCE_SP 0
+DMC02:F_HOMEALLOWED_CMD 1
+DMC02:F_STOPDELAY_SP 0
+DMC02:F_AMPGAIN_CMD 1
+DMC02:F_AMPCLGAIN_CMD 0
+DMC02:F_AMPLC_SP 0
+DMC02:F_USERDATADEADB_SP 1
+DMC02:G_STEPSMOOTH_SP 1.313
+DMC02:G_ESTALLTIME_SP 0.2
+DMC02:G_MTRTYPE_CMD 3
+DMC02:G_EGUAFTLIMIT_SP 0.001
+DMC02:G_ERRLIMIT_SP 16384
+DMC02:G_OFFONERR_CMD 0
+DMC02:G_AENCTYPE_CMD 0
+DMC02:G_MENCTYPE_CMD 0
+DMC02:G_SSITOTBITS_SP 25
+DMC02:G_SSIERRBITS_SP 0
+DMC02:G_SSIDATA_CMD 0
+DMC02:G_SSIINPUT_CMD 0
+DMC02:G_SSITIME_SP 13
+DMC02:G_SSISINGLETBITS_SP 13
+DMC02:G_SSIINVERT_CMD 0
+DMC02:G_ECATADDR_SP 1
+DMC02:G_BISSSTAT_POLL_CMD 0
+DMC02:G_BISSINPUT_CMD 0
+DMC02:G_BISSDATA1_SP 27
+DMC02:G_BISSDATA2_SP 27
+DMC02:G_BISSZP_SP 0
+DMC02:G_BISSCD_SP 14
+DMC02:G_BISSLEVEL_CMD 0
+DMC02:G_STATUS_POLL_DELAY_CMD 1
+DMC02:G_ON_CMD 0
+DMC02:G_WLP_CMD 1
+DMC02:G_AUTOONOFF_CMD 0
+DMC02:G_ONDELAY_SP 0.2
+DMC02:G_OFFDELAY_SP 0.2
+DMC02:G_USWITCH_CMD 1
+DMC02:G_UINDEX_CMD 1
+DMC02:G_JAH_CMD 1
+DMC02:G_JAHV_SP 1
+DMC02:G_BRAKEPORT_SP -1
+DMC02:G_AUTOBRAKE_CMD 0
+DMC02:G_BRAKEONDELAY_SP 0.2
+DMC02:G_LIMITDISABLE_CMD 0
+DMC02:G_ENC_TOLERANCE_SP 0
+DMC02:G_HOMEALLOWED_CMD 0
+DMC02:G_STOPDELAY_SP 0
+DMC02:G_AMPGAIN_CMD 0
+DMC02:G_AMPCLGAIN_CMD 0
+DMC02:G_AMPLC_SP 0
+DMC02:G_USERDATADEADB_SP 1
+DMC02:H_STEPSMOOTH_SP 1.313
+DMC02:H_ESTALLTIME_SP 0.2
+DMC02:H_MTRTYPE_CMD 3
+DMC02:H_EGUAFTLIMIT_SP 0.001
+DMC02:H_ERRLIMIT_SP 16384
+DMC02:H_OFFONERR_CMD 0
+DMC02:H_AENCTYPE_CMD 0
+DMC02:H_MENCTYPE_CMD 0
+DMC02:H_SSITOTBITS_SP 25
+DMC02:H_SSIERRBITS_SP 0
+DMC02:H_SSIDATA_CMD 0
+DMC02:H_SSIINPUT_CMD 0
+DMC02:H_SSITIME_SP 13
+DMC02:H_SSISINGLETBITS_SP 13
+DMC02:H_SSIINVERT_CMD 0
+DMC02:H_ECATADDR_SP 1
+DMC02:H_BISSSTAT_POLL_CMD 0
+DMC02:H_BISSINPUT_CMD 0
+DMC02:H_BISSDATA1_SP 27
+DMC02:H_BISSDATA2_SP 27
+DMC02:H_BISSZP_SP 0
+DMC02:H_BISSCD_SP 14
+DMC02:H_BISSLEVEL_CMD 0
+DMC02:H_STATUS_POLL_DELAY_CMD 1
+DMC02:H_ON_CMD 0
+DMC02:H_WLP_CMD 1
+DMC02:H_AUTOONOFF_CMD 0
+DMC02:H_ONDELAY_SP 0.2
+DMC02:H_OFFDELAY_SP 0.2
+DMC02:H_USWITCH_CMD 1
+DMC02:H_UINDEX_CMD 1
+DMC02:H_JAH_CMD 1
+DMC02:H_JAHV_SP 1
+DMC02:H_BRAKEPORT_SP -1
+DMC02:H_AUTOBRAKE_CMD 0
+DMC02:H_BRAKEONDELAY_SP 0.2
+DMC02:H_LIMITDISABLE_CMD 0
+DMC02:H_ENC_TOLERANCE_SP 0
+DMC02:H_HOMEALLOWED_CMD 0
+DMC02:H_STOPDELAY_SP 0
+DMC02:H_AMPGAIN_CMD 0
+DMC02:H_AMPCLGAIN_CMD 0
+DMC02:H_AMPLC_SP 0
+DMC02:H_USERDATADEADB_SP 1
+DMC02:I.DIR 0
+DMC02:I.DHLM 42273.3
+DMC02:I.DLLM -42273.3
+DMC02:I.TWV 1
+DMC02:I.SREV 1000
+DMC02:I.MRES 0.001
+DMC02:I.ERES 0.001
+DMC02:I.RRES 0
+DMC02:I.VBAS 0
+DMC02:I.VELO 20
+DMC02:I.ACCL 1
+DMC02:I.ACCU 0
+DMC02:I.BDST 0
+DMC02:I.BVEL 0
+DMC02:I.BACC 5
+DMC02:I.RDBD 0.001
+DMC02:I.SPDB 0
+DMC02:I.DESC 
+DMC02:I.EGU micron
+DMC02:I.RTRY 0
+DMC02:I.UEIP 0
+DMC02:I.URIP 0
+DMC02:I.DLY 0
+DMC02:I.RDBL 
+DMC02:I.PREC 5
+DMC02:I.DISA 0
+DMC02:I.DISP 0
+DMC02:I.FOFF 1
+DMC02:I.OFF 0
+DMC02:I.FRAC 1
+DMC02:I.OMSL 0
+DMC02:I.JVEL 20
+DMC02:I.JAR 20
+DMC02:I.VMAX 20
+DMC02:I.PCOF 0
+DMC02:I.ICOF 0
+DMC02:I.DCOF 0
+DMC02:I.HVEL 20
+DMC02:I.NTM 0
+DMC02:I.NTMF 2
+DMC02:I.INIT 
+DMC02:I.PREM 
+DMC02:I.POST 
+DMC02:I.FLNK 0
+DMC02:I.RMOD 0
+DMC02:I.RSTM 2
+DMC02:I_able.VAL 0
+DMC02:J.DIR 0
+DMC02:J.DHLM 42273.3
+DMC02:J.DLLM -42273.3
+DMC02:J.TWV 1
+DMC02:J.SREV 1000
+DMC02:J.MRES 0.001
+DMC02:J.ERES 0.001
+DMC02:J.RRES 0
+DMC02:J.VBAS 0
+DMC02:J.VELO 20
+DMC02:J.ACCL 1
+DMC02:J.ACCU 0
+DMC02:J.BDST 0
+DMC02:J.BVEL 0
+DMC02:J.BACC 5
+DMC02:J.RDBD 0.001
+DMC02:J.SPDB 0
+DMC02:J.DESC 
+DMC02:J.EGU micron
+DMC02:J.RTRY 0
+DMC02:J.UEIP 0
+DMC02:J.URIP 0
+DMC02:J.DLY 0
+DMC02:J.RDBL 
+DMC02:J.PREC 5
+DMC02:J.DISA 0
+DMC02:J.DISP 0
+DMC02:J.FOFF 1
+DMC02:J.OFF 0
+DMC02:J.FRAC 1
+DMC02:J.OMSL 0
+DMC02:J.JVEL 20
+DMC02:J.JAR 20
+DMC02:J.VMAX 20
+DMC02:J.PCOF 0
+DMC02:J.ICOF 0
+DMC02:J.DCOF 0
+DMC02:J.HVEL 20
+DMC02:J.NTM 0
+DMC02:J.NTMF 2
+DMC02:J.INIT 
+DMC02:J.PREM 
+DMC02:J.POST 
+DMC02:J.FLNK 0
+DMC02:J.RMOD 0
+DMC02:J.RSTM 2
+DMC02:J_able.VAL 0
+DMC02:K.DIR 0
+DMC02:K.DHLM 42273.3
+DMC02:K.DLLM -42273.3
+DMC02:K.TWV 1
+DMC02:K.SREV 1000
+DMC02:K.MRES 0.001
+DMC02:K.ERES 0.001
+DMC02:K.RRES 0
+DMC02:K.VBAS 0
+DMC02:K.VELO 20
+DMC02:K.ACCL 1
+DMC02:K.ACCU 0
+DMC02:K.BDST 0
+DMC02:K.BVEL 0
+DMC02:K.BACC 5
+DMC02:K.RDBD 0.001
+DMC02:K.SPDB 0
+DMC02:K.DESC 
+DMC02:K.EGU micron
+DMC02:K.RTRY 0
+DMC02:K.UEIP 0
+DMC02:K.URIP 0
+DMC02:K.DLY 0
+DMC02:K.RDBL 
+DMC02:K.PREC 5
+DMC02:K.DISA 0
+DMC02:K.DISP 0
+DMC02:K.FOFF 1
+DMC02:K.OFF 0
+DMC02:K.FRAC 1
+DMC02:K.OMSL 0
+DMC02:K.JVEL 20
+DMC02:K.JAR 20
+DMC02:K.VMAX 20
+DMC02:K.PCOF 0
+DMC02:K.ICOF 0
+DMC02:K.DCOF 0
+DMC02:K.HVEL 20
+DMC02:K.NTM 0
+DMC02:K.NTMF 2
+DMC02:K.INIT 
+DMC02:K.PREM 
+DMC02:K.POST 
+DMC02:K.FLNK 0
+DMC02:K.RMOD 0
+DMC02:K.RSTM 2
+DMC02:K_able.VAL 0
+DMC02:L.DIR 0
+DMC02:L.DHLM 42273.3
+DMC02:L.DLLM -42273.3
+DMC02:L.TWV 1
+DMC02:L.SREV 1000
+DMC02:L.MRES 0.001
+DMC02:L.ERES 0.001
+DMC02:L.RRES 0
+DMC02:L.VBAS 0
+DMC02:L.VELO 20
+DMC02:L.ACCL 1
+DMC02:L.ACCU 0
+DMC02:L.BDST 0
+DMC02:L.BVEL 0
+DMC02:L.BACC 5
+DMC02:L.RDBD 0.001
+DMC02:L.SPDB 0
+DMC02:L.DESC 
+DMC02:L.EGU micron
+DMC02:L.RTRY 0
+DMC02:L.UEIP 0
+DMC02:L.URIP 0
+DMC02:L.DLY 0
+DMC02:L.RDBL 
+DMC02:L.PREC 5
+DMC02:L.DISA 0
+DMC02:L.DISP 0
+DMC02:L.FOFF 1
+DMC02:L.OFF 0
+DMC02:L.FRAC 1
+DMC02:L.OMSL 0
+DMC02:L.JVEL 20
+DMC02:L.JAR 20
+DMC02:L.VMAX 20
+DMC02:L.PCOF 0
+DMC02:L.ICOF 0
+DMC02:L.DCOF 0
+DMC02:L.HVEL 20
+DMC02:L.NTM 0
+DMC02:L.NTMF 2
+DMC02:L.INIT 
+DMC02:L.PREM 
+DMC02:L.POST 
+DMC02:L.FLNK 0
+DMC02:L.RMOD 0
+DMC02:L.RSTM 2
+DMC02:L_able.VAL 0
+DMC02:M.DIR 0
+DMC02:M.DHLM 42273.3
+DMC02:M.DLLM -42273.3
+DMC02:M.TWV 1
+DMC02:M.SREV 1000
+DMC02:M.MRES 0.001
+DMC02:M.ERES 0.001
+DMC02:M.RRES 0
+DMC02:M.VBAS 0
+DMC02:M.VELO 20
+DMC02:M.ACCL 1
+DMC02:M.ACCU 0
+DMC02:M.BDST 0
+DMC02:M.BVEL 0
+DMC02:M.BACC 5
+DMC02:M.RDBD 0.001
+DMC02:M.SPDB 0
+DMC02:M.DESC 
+DMC02:M.EGU micron
+DMC02:M.RTRY 0
+DMC02:M.UEIP 0
+DMC02:M.URIP 0
+DMC02:M.DLY 0
+DMC02:M.RDBL 
+DMC02:M.PREC 5
+DMC02:M.DISA 0
+DMC02:M.DISP 0
+DMC02:M.FOFF 1
+DMC02:M.OFF 0
+DMC02:M.FRAC 1
+DMC02:M.OMSL 0
+DMC02:M.JVEL 20
+DMC02:M.JAR 20
+DMC02:M.VMAX 20
+DMC02:M.PCOF 0
+DMC02:M.ICOF 0
+DMC02:M.DCOF 0
+DMC02:M.HVEL 20
+DMC02:M.NTM 0
+DMC02:M.NTMF 2
+DMC02:M.INIT 
+DMC02:M.PREM 
+DMC02:M.POST 
+DMC02:M.FLNK 0
+DMC02:M.RMOD 0
+DMC02:M.RSTM 2
+DMC02:M_able.VAL 0
+DMC02:N.DIR 0
+DMC02:N.DHLM 42273.3
+DMC02:N.DLLM -42273.3
+DMC02:N.TWV 1
+DMC02:N.SREV 1000
+DMC02:N.MRES 0.001
+DMC02:N.ERES 0.001
+DMC02:N.RRES 0
+DMC02:N.VBAS 0
+DMC02:N.VELO 20
+DMC02:N.ACCL 1
+DMC02:N.ACCU 0
+DMC02:N.BDST 0
+DMC02:N.BVEL 0
+DMC02:N.BACC 5
+DMC02:N.RDBD 0.001
+DMC02:N.SPDB 0
+DMC02:N.DESC 
+DMC02:N.EGU micron
+DMC02:N.RTRY 0
+DMC02:N.UEIP 0
+DMC02:N.URIP 0
+DMC02:N.DLY 0
+DMC02:N.RDBL 
+DMC02:N.PREC 5
+DMC02:N.DISA 0
+DMC02:N.DISP 0
+DMC02:N.FOFF 1
+DMC02:N.OFF 0
+DMC02:N.FRAC 1
+DMC02:N.OMSL 0
+DMC02:N.JVEL 20
+DMC02:N.JAR 20
+DMC02:N.VMAX 20
+DMC02:N.PCOF 0
+DMC02:N.ICOF 0
+DMC02:N.DCOF 0
+DMC02:N.HVEL 20
+DMC02:N.NTM 0
+DMC02:N.NTMF 2
+DMC02:N.INIT 
+DMC02:N.PREM 
+DMC02:N.POST 
+DMC02:N.FLNK 0
+DMC02:N.RMOD 0
+DMC02:N.RSTM 2
+DMC02:N_able.VAL 0
+DMC02:O.DIR 0
+DMC02:O.DHLM 42273.3
+DMC02:O.DLLM -42273.3
+DMC02:O.TWV 1
+DMC02:O.SREV 1000
+DMC02:O.MRES 0.001
+DMC02:O.ERES 0.001
+DMC02:O.RRES 0
+DMC02:O.VBAS 0
+DMC02:O.VELO 20
+DMC02:O.ACCL 1
+DMC02:O.ACCU 0
+DMC02:O.BDST 0
+DMC02:O.BVEL 0
+DMC02:O.BACC 5
+DMC02:O.RDBD 0.001
+DMC02:O.SPDB 0
+DMC02:O.DESC 
+DMC02:O.EGU micron
+DMC02:O.RTRY 0
+DMC02:O.UEIP 0
+DMC02:O.URIP 0
+DMC02:O.DLY 0
+DMC02:O.RDBL 
+DMC02:O.PREC 5
+DMC02:O.DISA 0
+DMC02:O.DISP 0
+DMC02:O.FOFF 1
+DMC02:O.OFF 0
+DMC02:O.FRAC 1
+DMC02:O.OMSL 0
+DMC02:O.JVEL 20
+DMC02:O.JAR 20
+DMC02:O.VMAX 20
+DMC02:O.PCOF 0
+DMC02:O.ICOF 0
+DMC02:O.DCOF 0
+DMC02:O.HVEL 20
+DMC02:O.NTM 0
+DMC02:O.NTMF 2
+DMC02:O.INIT 
+DMC02:O.PREM 
+DMC02:O.POST 
+DMC02:O.FLNK 0
+DMC02:O.RMOD 0
+DMC02:O.RSTM 2
+DMC02:O_able.VAL 0
+DMC02:P.DIR 0
+DMC02:P.DHLM 42273.3
+DMC02:P.DLLM -42273.3
+DMC02:P.TWV 1
+DMC02:P.SREV 1000
+DMC02:P.MRES 0.001
+DMC02:P.ERES 0.001
+DMC02:P.RRES 0
+DMC02:P.VBAS 0
+DMC02:P.VELO 20
+DMC02:P.ACCL 1
+DMC02:P.ACCU 0
+DMC02:P.BDST 0
+DMC02:P.BVEL 0
+DMC02:P.BACC 5
+DMC02:P.RDBD 0.001
+DMC02:P.SPDB 0
+DMC02:P.DESC 
+DMC02:P.EGU micron
+DMC02:P.RTRY 0
+DMC02:P.UEIP 0
+DMC02:P.URIP 0
+DMC02:P.DLY 0
+DMC02:P.RDBL 
+DMC02:P.PREC 5
+DMC02:P.DISA 0
+DMC02:P.DISP 0
+DMC02:P.FOFF 1
+DMC02:P.OFF 0
+DMC02:P.FRAC 1
+DMC02:P.OMSL 0
+DMC02:P.JVEL 20
+DMC02:P.JAR 20
+DMC02:P.VMAX 20
+DMC02:P.PCOF 0
+DMC02:P.ICOF 0
+DMC02:P.DCOF 0
+DMC02:P.HVEL 20
+DMC02:P.NTM 0
+DMC02:P.NTMF 2
+DMC02:P.INIT 
+DMC02:P.PREM 
+DMC02:P.POST 
+DMC02:P.FLNK 0
+DMC02:P.RMOD 0
+DMC02:P.RSTM 2
+DMC02:P_able.VAL 0
+DMC02:I.MDEL 0
+DMC02:I.ADEL 0
+DMC02:J.MDEL 0
+DMC02:J.ADEL 0
+DMC02:K.MDEL 0
+DMC02:K.ADEL 0
+DMC02:L.MDEL 0
+DMC02:L.ADEL 0
+DMC02:M.MDEL 0
+DMC02:M.ADEL 0
+DMC02:N.MDEL 0
+DMC02:N.ADEL 0
+DMC02:O.MDEL 0
+DMC02:O.ADEL 0
+DMC02:P.MDEL 0
+DMC02:P.ADEL 0
+DMC02:Galil0Bi0_STATUS.DESC 
+DMC02:Galil0Bi1_STATUS.DESC 
+DMC02:Galil0Bi2_STATUS.DESC 
+DMC02:Galil0Bi3_STATUS.DESC 
+DMC02:Galil0Bi4_STATUS.DESC 
+DMC02:Galil0Bi5_STATUS.DESC 
+DMC02:Galil0Bi6_STATUS.DESC 
+DMC02:Galil0Bi7_STATUS.DESC 
+DMC02:Galil1Bi0_STATUS.DESC 
+DMC02:Galil1Bi1_STATUS.DESC 
+DMC02:Galil1Bi2_STATUS.DESC 
+DMC02:Galil1Bi3_STATUS.DESC 
+DMC02:Galil1Bi4_STATUS.DESC 
+DMC02:Galil1Bi5_STATUS.DESC 
+DMC02:Galil1Bi6_STATUS.DESC 
+DMC02:Galil1Bi7_STATUS.DESC 
+DMC02:Galil2Bi0_STATUS.DESC 
+DMC02:Galil2Bi1_STATUS.DESC 
+DMC02:Galil2Bi2_STATUS.DESC 
+DMC02:Galil2Bi3_STATUS.DESC 
+DMC02:Galil2Bi4_STATUS.DESC 
+DMC02:Galil2Bi5_STATUS.DESC 
+DMC02:Galil2Bi6_STATUS.DESC 
+DMC02:Galil2Bi7_STATUS.DESC 
+DMC02:Galil0Bo0_CMD.VAL 0
+DMC02:Galil0Bo0_CMD.DESC 
+DMC02:Galil0Bo0_STATUS.DESC 
+DMC02:Galil0Bo1_CMD.VAL 0
+DMC02:Galil0Bo1_CMD.DESC 
+DMC02:Galil0Bo1_STATUS.DESC 
+DMC02:Galil0Bo2_CMD.VAL 0
+DMC02:Galil0Bo2_CMD.DESC 
+DMC02:Galil0Bo2_STATUS.DESC 
+DMC02:Galil0Bo3_CMD.VAL 0
+DMC02:Galil0Bo3_CMD.DESC 
+DMC02:Galil0Bo3_STATUS.DESC 
+DMC02:Galil0Bo4_CMD.VAL 0
+DMC02:Galil0Bo4_CMD.DESC 
+DMC02:Galil0Bo4_STATUS.DESC 
+DMC02:Galil0Bo5_CMD.VAL 0
+DMC02:Galil0Bo5_CMD.DESC 
+DMC02:Galil0Bo5_STATUS.DESC 
+DMC02:Galil0Bo6_CMD.VAL 0
+DMC02:Galil0Bo6_CMD.DESC 
+DMC02:Galil0Bo6_STATUS.DESC 
+DMC02:Galil0Bo7_CMD.VAL 0
+DMC02:Galil0Bo7_CMD.DESC 
+DMC02:Galil0Bo7_STATUS.DESC 
+DMC02:Galil0Bo8_CMD.VAL 0
+DMC02:Galil0Bo8_CMD.DESC 
+DMC02:Galil0Bo8_STATUS.DESC 
+DMC02:Galil0Bo9_CMD.VAL 0
+DMC02:Galil0Bo9_CMD.DESC 
+DMC02:Galil0Bo9_STATUS.DESC 
+DMC02:Galil0Bo10_CMD.VAL 0
+DMC02:Galil0Bo10_CMD.DESC 
+DMC02:Galil0Bo10_STATUS.DESC 
+DMC02:Galil0Bo11_CMD.VAL 0
+DMC02:Galil0Bo11_CMD.DESC 
+DMC02:Galil0Bo11_STATUS.DESC 
+DMC02:Galil0Bo12_CMD.VAL 0
+DMC02:Galil0Bo12_CMD.DESC 
+DMC02:Galil0Bo12_STATUS.DESC 
+DMC02:Galil0Bo13_CMD.VAL 0
+DMC02:Galil0Bo13_CMD.DESC 
+DMC02:Galil0Bo13_STATUS.DESC 
+DMC02:Galil0Bo14_CMD.VAL 0
+DMC02:Galil0Bo14_CMD.DESC 
+DMC02:Galil0Bo14_STATUS.DESC 
+DMC02:Galil0Bo15_CMD.VAL 0
+DMC02:Galil0Bo15_CMD.DESC 
+DMC02:Galil0Bo15_STATUS.DESC 
+DMC02:Galil1Bo0_CMD.VAL 0
+DMC02:Galil1Bo0_CMD.DESC 
+DMC02:Galil1Bo0_STATUS.DESC 
+DMC02:Galil1Bo1_CMD.VAL 0
+DMC02:Galil1Bo1_CMD.DESC 
+DMC02:Galil1Bo1_STATUS.DESC 
+DMC02:Galil1Bo2_CMD.VAL 0
+DMC02:Galil1Bo2_CMD.DESC 
+DMC02:Galil1Bo2_STATUS.DESC 
+DMC02:Galil1Bo3_CMD.VAL 0
+DMC02:Galil1Bo3_CMD.DESC 
+DMC02:Galil1Bo3_STATUS.DESC 
+DMC02:Galil1Bo4_CMD.VAL 0
+DMC02:Galil1Bo4_CMD.DESC 
+DMC02:Galil1Bo4_STATUS.DESC 
+DMC02:Galil1Bo5_CMD.VAL 0
+DMC02:Galil1Bo5_CMD.DESC 
+DMC02:Galil1Bo5_STATUS.DESC 
+DMC02:Galil1Bo6_CMD.VAL 0
+DMC02:Galil1Bo6_CMD.DESC 
+DMC02:Galil1Bo6_STATUS.DESC 
+DMC02:Galil1Bo7_CMD.VAL 0
+DMC02:Galil1Bo7_CMD.DESC 
+DMC02:Galil1Bo7_STATUS.DESC 
+DMC02:GalilAi0_MON.DESC 
+DMC02:GalilAi0Deadb_SP.VAL 0.002
+DMC02:GalilAi1_MON.DESC 
+DMC02:GalilAi1Deadb_SP.VAL 0.002
+DMC02:GalilAi2_MON.DESC 
+DMC02:GalilAi2Deadb_SP.VAL 0.002
+DMC02:GalilAi3_MON.DESC 
+DMC02:GalilAi3Deadb_SP.VAL 0.002
+DMC02:GalilAi4_MON.DESC 
+DMC02:GalilAi4Deadb_SP.VAL 0.002
+DMC02:GalilAi5_MON.DESC 
+DMC02:GalilAi5Deadb_SP.VAL 0.002
+DMC02:GalilAi6_MON.DESC 
+DMC02:GalilAi6Deadb_SP.VAL 0.002
+DMC02:GalilAi7_MON.DESC 
+DMC02:GalilAi7Deadb_SP.VAL 0.002
+DMC02:GalilAo0_SP.VAL 0
+DMC02:GalilAo0_SP.DESC 
+DMC02:GalilAo0_MON.DESC 
+DMC02:GalilAo0Deadb_SP.VAL 0.002
+DMC02:GalilAo1_SP.VAL 0
+DMC02:GalilAo1_SP.DESC 
+DMC02:GalilAo1_MON.DESC 
+DMC02:GalilAo1Deadb_SP.VAL 0.002
+DMC02:GalilAo2_SP.VAL 0
+DMC02:GalilAo2_SP.DESC 
+DMC02:GalilAo2_MON.DESC 
+DMC02:GalilAo2Deadb_SP.VAL 0.002
+DMC02:GalilAo3_SP.VAL 0
+DMC02:GalilAo3_SP.DESC 
+DMC02:GalilAo3_MON.DESC 
+DMC02:GalilAo3Deadb_SP.VAL 0.002
+DMC02:GalilAo4_SP.VAL 0
+DMC02:GalilAo4_SP.DESC 
+DMC02:GalilAo4_MON.DESC 
+DMC02:GalilAo4Deadb_SP.VAL 0.002
+DMC02:GalilAo5_SP.VAL 0
+DMC02:GalilAo5_SP.DESC 
+DMC02:GalilAo5_MON.DESC 
+DMC02:GalilAo5Deadb_SP.VAL 0.002
+DMC02:GalilAo6_SP.VAL 0
+DMC02:GalilAo6_SP.DESC 
+DMC02:GalilAo6_MON.DESC 
+DMC02:GalilAo6Deadb_SP.VAL 0.002
+DMC02:GalilAo7_SP.VAL 0
+DMC02:GalilAo7_SP.DESC 
+DMC02:GalilAo7_MON.DESC 
+DMC02:GalilAo7Deadb_SP.VAL 0.002
+DMC02:I_FTRANSFORM_SP.VAL 0
+DMC02:I_FTRANSFORM_SP.DESC I Forward transform
+DMC02:J_FTRANSFORM_SP.VAL 0
+DMC02:J_FTRANSFORM_SP.DESC J Forward transform
+DMC02:K_FTRANSFORM_SP.VAL 0
+DMC02:K_FTRANSFORM_SP.DESC K Forward transform
+DMC02:L_FTRANSFORM_SP.VAL 0
+DMC02:L_FTRANSFORM_SP.DESC L Forward transform
+DMC02:M_FTRANSFORM_SP.VAL 0
+DMC02:M_FTRANSFORM_SP.DESC M Forward transform
+DMC02:N_FTRANSFORM_SP.VAL 0
+DMC02:N_FTRANSFORM_SP.DESC N Forward transform
+DMC02:O_FTRANSFORM_SP.VAL 0
+DMC02:O_FTRANSFORM_SP.DESC O Forward transform
+DMC02:P_FTRANSFORM_SP.VAL 0
+DMC02:P_FTRANSFORM_SP.DESC P Forward transform
+DMC02:I_RTRANSFORMA_SP.VAL 0
+DMC02:I_RTRANSFORMB_SP.VAL 0
+DMC02:I_RTRANSFORMC_SP.VAL 0
+DMC02:I_RTRANSFORMD_SP.VAL 0
+DMC02:I_RTRANSFORME_SP.VAL 0
+DMC02:I_RTRANSFORMF_SP.VAL 0
+DMC02:I_RTRANSFORMG_SP.VAL 0
+DMC02:I_RTRANSFORMH_SP.VAL 0
+DMC02:I_RTRANSFORMA_SP.DESC I Reverse transform A
+DMC02:I_RTRANSFORMB_SP.DESC I Reverse transform B
+DMC02:I_RTRANSFORMC_SP.DESC I Reverse transform C
+DMC02:I_RTRANSFORMD_SP.DESC I Reverse transform D
+DMC02:I_RTRANSFORME_SP.DESC I Reverse transform E
+DMC02:I_RTRANSFORMF_SP.DESC I Reverse transform F
+DMC02:I_RTRANSFORMG_SP.DESC I Reverse transform G
+DMC02:I_RTRANSFORMH_SP.DESC I Reverse transform H
+DMC02:J_RTRANSFORMA_SP.VAL 0
+DMC02:J_RTRANSFORMB_SP.VAL 0
+DMC02:J_RTRANSFORMC_SP.VAL 0
+DMC02:J_RTRANSFORMD_SP.VAL 0
+DMC02:J_RTRANSFORME_SP.VAL 0
+DMC02:J_RTRANSFORMF_SP.VAL 0
+DMC02:J_RTRANSFORMG_SP.VAL 0
+DMC02:J_RTRANSFORMH_SP.VAL 0
+DMC02:J_RTRANSFORMA_SP.DESC J Reverse transform A
+DMC02:J_RTRANSFORMB_SP.DESC J Reverse transform B
+DMC02:J_RTRANSFORMC_SP.DESC J Reverse transform C
+DMC02:J_RTRANSFORMD_SP.DESC J Reverse transform D
+DMC02:J_RTRANSFORME_SP.DESC J Reverse transform E
+DMC02:J_RTRANSFORMF_SP.DESC J Reverse transform F
+DMC02:J_RTRANSFORMG_SP.DESC J Reverse transform G
+DMC02:J_RTRANSFORMH_SP.DESC J Reverse transform H
+DMC02:K_RTRANSFORMA_SP.VAL 0
+DMC02:K_RTRANSFORMB_SP.VAL 0
+DMC02:K_RTRANSFORMC_SP.VAL 0
+DMC02:K_RTRANSFORMD_SP.VAL 0
+DMC02:K_RTRANSFORME_SP.VAL 0
+DMC02:K_RTRANSFORMF_SP.VAL 0
+DMC02:K_RTRANSFORMG_SP.VAL 0
+DMC02:K_RTRANSFORMH_SP.VAL 0
+DMC02:K_RTRANSFORMA_SP.DESC K Reverse transform A
+DMC02:K_RTRANSFORMB_SP.DESC K Reverse transform B
+DMC02:K_RTRANSFORMC_SP.DESC K Reverse transform C
+DMC02:K_RTRANSFORMD_SP.DESC K Reverse transform D
+DMC02:K_RTRANSFORME_SP.DESC K Reverse transform E
+DMC02:K_RTRANSFORMF_SP.DESC K Reverse transform F
+DMC02:K_RTRANSFORMG_SP.DESC K Reverse transform G
+DMC02:K_RTRANSFORMH_SP.DESC K Reverse transform H
+DMC02:L_RTRANSFORMA_SP.VAL 0
+DMC02:L_RTRANSFORMB_SP.VAL 0
+DMC02:L_RTRANSFORMC_SP.VAL 0
+DMC02:L_RTRANSFORMD_SP.VAL 0
+DMC02:L_RTRANSFORME_SP.VAL 0
+DMC02:L_RTRANSFORMF_SP.VAL 0
+DMC02:L_RTRANSFORMG_SP.VAL 0
+DMC02:L_RTRANSFORMH_SP.VAL 0
+DMC02:L_RTRANSFORMA_SP.DESC L Reverse transform A
+DMC02:L_RTRANSFORMB_SP.DESC L Reverse transform B
+DMC02:L_RTRANSFORMC_SP.DESC L Reverse transform C
+DMC02:L_RTRANSFORMD_SP.DESC L Reverse transform D
+DMC02:L_RTRANSFORME_SP.DESC L Reverse transform E
+DMC02:L_RTRANSFORMF_SP.DESC L Reverse transform F
+DMC02:L_RTRANSFORMG_SP.DESC L Reverse transform G
+DMC02:L_RTRANSFORMH_SP.DESC L Reverse transform H
+DMC02:M_RTRANSFORMA_SP.VAL 0
+DMC02:M_RTRANSFORMB_SP.VAL 0
+DMC02:M_RTRANSFORMC_SP.VAL 0
+DMC02:M_RTRANSFORMD_SP.VAL 0
+DMC02:M_RTRANSFORME_SP.VAL 0
+DMC02:M_RTRANSFORMF_SP.VAL 0
+DMC02:M_RTRANSFORMG_SP.VAL 0
+DMC02:M_RTRANSFORMH_SP.VAL 0
+DMC02:M_RTRANSFORMA_SP.DESC M Reverse transform A
+DMC02:M_RTRANSFORMB_SP.DESC M Reverse transform B
+DMC02:M_RTRANSFORMC_SP.DESC M Reverse transform C
+DMC02:M_RTRANSFORMD_SP.DESC M Reverse transform D
+DMC02:M_RTRANSFORME_SP.DESC M Reverse transform E
+DMC02:M_RTRANSFORMF_SP.DESC M Reverse transform F
+DMC02:M_RTRANSFORMG_SP.DESC M Reverse transform G
+DMC02:M_RTRANSFORMH_SP.DESC M Reverse transform H
+DMC02:N_RTRANSFORMA_SP.VAL 0
+DMC02:N_RTRANSFORMB_SP.VAL 0
+DMC02:N_RTRANSFORMC_SP.VAL 0
+DMC02:N_RTRANSFORMD_SP.VAL 0
+DMC02:N_RTRANSFORME_SP.VAL 0
+DMC02:N_RTRANSFORMF_SP.VAL 0
+DMC02:N_RTRANSFORMG_SP.VAL 0
+DMC02:N_RTRANSFORMH_SP.VAL 0
+DMC02:N_RTRANSFORMA_SP.DESC N Reverse transform A
+DMC02:N_RTRANSFORMB_SP.DESC N Reverse transform B
+DMC02:N_RTRANSFORMC_SP.DESC N Reverse transform C
+DMC02:N_RTRANSFORMD_SP.DESC N Reverse transform D
+DMC02:N_RTRANSFORME_SP.DESC N Reverse transform E
+DMC02:N_RTRANSFORMF_SP.DESC N Reverse transform F
+DMC02:N_RTRANSFORMG_SP.DESC N Reverse transform G
+DMC02:N_RTRANSFORMH_SP.DESC N Reverse transform H
+DMC02:O_RTRANSFORMA_SP.VAL 0
+DMC02:O_RTRANSFORMB_SP.VAL 0
+DMC02:O_RTRANSFORMC_SP.VAL 0
+DMC02:O_RTRANSFORMD_SP.VAL 0
+DMC02:O_RTRANSFORME_SP.VAL 0
+DMC02:O_RTRANSFORMF_SP.VAL 0
+DMC02:O_RTRANSFORMG_SP.VAL 0
+DMC02:O_RTRANSFORMH_SP.VAL 0
+DMC02:O_RTRANSFORMA_SP.DESC O Reverse transform A
+DMC02:O_RTRANSFORMB_SP.DESC O Reverse transform B
+DMC02:O_RTRANSFORMC_SP.DESC O Reverse transform C
+DMC02:O_RTRANSFORMD_SP.DESC O Reverse transform D
+DMC02:O_RTRANSFORME_SP.DESC O Reverse transform E
+DMC02:O_RTRANSFORMF_SP.DESC O Reverse transform F
+DMC02:O_RTRANSFORMG_SP.DESC O Reverse transform G
+DMC02:O_RTRANSFORMH_SP.DESC O Reverse transform H
+DMC02:P_RTRANSFORMA_SP.VAL 0
+DMC02:P_RTRANSFORMB_SP.VAL 0
+DMC02:P_RTRANSFORMC_SP.VAL 0
+DMC02:P_RTRANSFORMD_SP.VAL 0
+DMC02:P_RTRANSFORME_SP.VAL 0
+DMC02:P_RTRANSFORMF_SP.VAL 0
+DMC02:P_RTRANSFORMG_SP.VAL 0
+DMC02:P_RTRANSFORMH_SP.VAL 0
+DMC02:P_RTRANSFORMA_SP.DESC P Reverse transform A
+DMC02:P_RTRANSFORMB_SP.DESC P Reverse transform B
+DMC02:P_RTRANSFORMC_SP.DESC P Reverse transform C
+DMC02:P_RTRANSFORMD_SP.DESC P Reverse transform D
+DMC02:P_RTRANSFORME_SP.DESC P Reverse transform E
+DMC02:P_RTRANSFORMF_SP.DESC P Reverse transform F
+DMC02:P_RTRANSFORMG_SP.DESC P Reverse transform G
+DMC02:P_RTRANSFORMH_SP.DESC P Reverse transform H
+<END>

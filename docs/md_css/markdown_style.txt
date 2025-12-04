@@ -1,0 +1,61 @@
+<style>
+body {
+    font-family: 'Arial';
+    background-color: #16191f;
+    color: #A9B7C6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #A9B7C6;
+}
+
+a {
+    color: #287BDE;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+code, pre {
+    font-family: 'JetBrains Mono', monospace;
+    background-color: #3C3F41;
+    color: #A9B7C6;
+    border-radius: 3px;
+    padding: 2px 4px;
+}
+
+blockquote {
+    color: #A9B7C6;
+    background-color: #292828;
+    border-left: 2px solid #6583b5;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+    margin-left: 0;
+}
+
+ul, ol {
+    color: #A9B7C6;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #A9B7C6;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #3C3F41;
+}
+
+tr:nth-child(even) {
+    background-color: #2B2B2B;
+}
+</style>

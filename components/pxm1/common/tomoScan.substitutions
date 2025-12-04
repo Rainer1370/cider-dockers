@@ -1,0 +1,13 @@
+file "$(TOP)/db/tomoScan.template"
+{
+pattern
+{  P,      R,      CAMERA,    FILE_PLUGIN,   ROTATION,  SAMPLE_X,  SAMPLE_Y,      CLOSE_SHUTTER,        CLOSE_VALUE,        OPEN_SHUTTER,         OPEN_VALUE}
+{pxm1:, TomoScan:, ANDOR1:,    ANDOR1:HDF1:,  pxm1:m1,   DMC01:D,  DMC01:E,        dage:mk4:kVOn,                0,                  dage:mk4:kVOn,      1}
+}
+
+file "$(TOP)/tomoScanApp/Db/tomoScan_prisma.template"
+{
+pattern
+{  P,      R}
+{pxm1:, TomoScan:}
+}

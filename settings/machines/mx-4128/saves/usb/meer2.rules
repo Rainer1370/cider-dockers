@@ -1,0 +1,2 @@
+# Generating a udev rule meer2 with serial AL048X4W on /dev/ttyUSB2
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="AL048X2U", GROUP="sigray", SYMLINK+="meer2"

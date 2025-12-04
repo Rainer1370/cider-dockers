@@ -1,0 +1,35 @@
+! 33 channel(s) not connected - or not all gets were successful
+#DMC01:A.DVAL Search Issued
+#DMC01:B.DVAL Search Issued
+#DMC01:C.DVAL Search Issued
+#DMC01:D.DVAL Search Issued
+#DMC01:E.DVAL Search Issued
+#DMC01:F.DVAL Search Issued
+#DMC01:G.DVAL Search Issued
+#DMC01:H.DVAL Search Issued
+#DMC02:A.DVAL Search Issued
+#DMC02:B.DVAL Search Issued
+#DMC02:C.DVAL Search Issued
+#DMC02:D.DVAL Search Issued
+#DMC02:E.DVAL Search Issued
+#DMC02:F.DVAL Search Issued
+#DMC02:G.DVAL Search Issued
+#DMC02:H.DVAL Search Issued
+#DMC03:A.DVAL Search Issued
+#DMC03:B.DVAL Search Issued
+#DMC03:C.DVAL Search Issued
+#DMC03:D.DVAL Search Issued
+#DMC03:E.DVAL Search Issued
+#DMC03:F.DVAL Search Issued
+#DMC03:G.DVAL Search Issued
+#DMC03:H.DVAL Search Issued
+#DMC04:A.DVAL Search Issued
+#DMC04:B.DVAL Search Issued
+#DMC04:C.DVAL Search Issued
+#DMC04:D.DVAL Search Issued
+#DMC04:E.DVAL Search Issued
+#DMC04:F.DVAL Search Issued
+#DMC04:G.DVAL Search Issued
+#DMC04:H.DVAL Search Issued
+#SRC-AM02:DMC:m2.DVAL Search Issued
+<END>

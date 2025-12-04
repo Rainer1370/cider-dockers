@@ -1,0 +1,4 @@
+file "flir_settings.req", P=SP1:
+file "flir_settings.req", P=SP2:
+file "flir_settings.req", P=SP3:
+file "flir_settings.req", P=SP4:

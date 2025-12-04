@@ -1,0 +1,1 @@
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="5453", GROUP="dodo", MODE="0666"

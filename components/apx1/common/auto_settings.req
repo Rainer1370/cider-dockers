@@ -1,0 +1,11 @@
+# scan and SaveData settings
+file standardScans_settings.req P=apx1:
+file saveData_settings.req P=apx1:
+
+# Galil settings
+file "DMCSettings.req" P=DMC01:
+file "DMCSettings.req" P=DMC02:
+
+# PI or SpiiPlus motors
+file "motor_settings.req" P=apx1:, M=m1
+file "motor_settings.req" P=apx1:, M=m2

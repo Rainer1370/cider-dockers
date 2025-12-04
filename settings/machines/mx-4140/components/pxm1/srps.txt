@@ -1,0 +1,5 @@
+# Material	AnodeX(um)	AnodeZ(um)	MaxVoltage(kV)	MaxPower(W)   G1(-V)   G3(V)
+Cr		4100		5000		25		20		50	300
+Cu		3300		5000		35		10		50	530
+Mo		4800		5000		45		30		50	650
+W		6300		5000		50		40		50	750

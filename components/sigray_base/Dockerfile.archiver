@@ -1,0 +1,90 @@
+ARG SIGRAY_BASE_TAG
+
+FROM sigray/base:$SIGRAY_BASE_TAG
+
+ARG IOC_DATA=/opt/epics/iocData
+
+# Set environment variables
+ENV DEBIAN_FRONTEND=noninteractive
+ENV JAVA_HOME=/opt/jdk-12.0.1
+ENV PATH=$PATH:$JAVA_HOME/bin
+ENV DEPLOY_DIR=/opt/archiver/tomcat_instances
+ENV TOMCAT_DISTRIBUTION=/opt/archiver/apache-tomcat-9.0.50.tar.gz
+ENV MYSQL_CLIENT_JAR=/usr/share/java/mysql-connector-java-9.4.0.jar
+ENV ARCHAPPL_APPLIANCES=${DEPLOY_DIR}/appliances.xml
+ENV ARCHAPPL_MYIDENTITY=appliance0
+ENV TOMCAT_VERSION_FOLDER apache-tomcat-9.0.50
+ENV TOMCAT_HOME=${DEPLOY_DIR}/${TOMCAT_VERSION_FOLDER}
+ENV COMMONS_DAEMON_VERSION_FOLDER=commons-daemon-1.2.4-native-src
+ENV ARCHAPPL_TARBALL=/opt/archiver
+ENV SCRIPTS_DIR=${ARCHAPPL_TARBALL}/install_scripts
+ENV WARSRC_DIR=${ARCHAPPL_TARBALL}
+ENV SAVE_PATH=$IOC_DATA/archiver
+
+# Install java jdk 12
+ADD openjdk-12.0.1_linux-x64_bin.tar.gz /opt
+
+# Update database for 'locate' to search for things
+RUN updatedb && \
+
+# Make archiver directory
+mkdir -p /opt/archiver/tomcat_instances
+WORKDIR /opt/archiver
+
+# Copy the database update handler script
+COPY handle_database_update.sh /opt/archiver
+RUN chmod +x handle_database_update.sh
+
+# Copy mysql bash script to start mysql & create 'archappl' database
+COPY mysql_start.sh /opt/archiver
+RUN chmod +x mysql_start.sh
+
+# Untar tomcat and archappl tarballs
+ADD apache-tomcat-9.0.50.tar.gz ${DEPLOY_DIR}
+ADD archappl_v0.0.1_SNAPSHOT_13-November-2019T15-45-42.tar.gz /opt/archiver
+WORKDIR ${DEPLOY_DIR}
+
+# Copy over the mysql client jar and create a logj.properties file
+COPY create_log4j.sh ${DEPLOY_DIR}
+RUN chmod +x create_log4j.sh && \
+./create_log4j.sh
+
+# Build the Apache Commons Daemon that ships with tomcat
+WORKDIR ${TOMCAT_HOME}/bin
+RUN tar zxf commons-daemon-native.tar.gz
+WORKDIR ${TOMCAT_HOME}/bin/${COMMONS_DAEMON_VERSION_FOLDER}/unix
+RUN ./configure && \
+make && \
+cp ${TOMCAT_HOME}/bin/${COMMONS_DAEMON_VERSION_FOLDER}/unix/jsvc ${TOMCAT_HOME}/bin
+
+WORKDIR ${DEPLOY_DIR}
+RUN cp ${MYSQL_CLIENT_JAR} ${TOMCAT_HOME}/lib
+
+# Create an appliances.xml file and set up this appliance''s identity to appliance0
+COPY create_appliances.sh ${DEPLOY_DIR}
+RUN chmod +x create_appliances.sh && \
+export HOSTNAME=$HOSTNAME && \
+./create_appliances.sh
+
+# Deploy multiple tomcats
+RUN python2 ${SCRIPTS_DIR}/deployMultipleTomcats.py ${DEPLOY_DIR}
+
+# Generate the deployRelease.sh script
+ADD deployRelease.sh ${DEPLOY_DIR}
+RUN chmod +x deployRelease.sh && \
+${DEPLOY_DIR}/deployRelease.sh && \
+cat ${SCRIPTS_DIR}/sampleStartup.sh | \
+                sed -e "s;source /opt;#source /opt;g" | \
+                sed -e "s;export JAVA_HOME=/opt/local/java/latest;export JAVA_HOME=$JAVA_HOME;g" | \
+                sed -e "s;export TOMCAT_HOME=/opt/local/tomcat;export TOMCAT_HOME=$TOMCAT_HOME;g" | \
+                sed -e "s;export ARCHAPPL_DEPLOY_DIR=/opt/local/archappl;export ARCHAPPL_DEPLOY_DIR=$DEPLOY_DIR;g" | \
+                sed -e "s;export ARCHAPPL_APPLIANCES=/nfs/archiver/appliances.xml;export ARCHAPPL_APPLIANCES=$ARCHAPPL_APPLIANCES;g" | \
+                sed -e "s;export ARCHAPPL_MYIDENTITY=\"appliance0\";export ARCHAPPL_MYIDENTITY=$ARCHAPPL_MYIDENTITY;g" | \
+                sed -e "s;export ARCHAPPL_SHORT_TERM_FOLDER=/arch/sts/ArchiverStore;export ARCHAPPL_SHORT_TERM_FOLDER=${SAVE_PATH}/sts/ArchiverStore;g"| \
+                sed -e "s;export ARCHAPPL_MEDIUM_TERM_FOLDER=/arch/mts/ArchiverStore;export ARCHAPPL_MEDIUM_TERM_FOLDER=${SAVE_PATH}/mts/ArchiverStore;g" | \
+                sed -e "s;export ARCHAPPL_LONG_TERM_FOLDER=/arch/lts/ArchiverStore;export ARCHAPPL_LONG_TERM_FOLDER=${SAVE_PATH}/lts/ArchiverStore;g"\
+                > $DEPLOY_DIR/sampleStartup.sh
+
+# Finally, go to tomcat directory
+WORKDIR ${DEPLOY_DIR}
+RUN chmod +x sampleStartup.sh

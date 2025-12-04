@@ -1,0 +1,113 @@
+FROM ubuntu:22.04 AS epics
+
+# ---------------------
+# Get external arguments
+# [root]
+# ---------------------
+ARG PRD_GROUP
+ARG PRD_NAME
+
+# ---------------------
+# Set EPICS environment variables
+# [root]
+# ---------------------
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PATH=${PATH}:/opt/epics/base/bin/linux-x86_64:/opt/epics/synApps/support/utils:/opt/epics/extensions/bin/linux-x86_64
+
+# ---------------------
+# Update and install EPICS dependencies
+# [root]
+# ---------------------
+RUN apt-get update && apt-get install -y \
+    autoconf \
+    build-essential \
+    cmake \
+    git \
+    iputils-ping \
+    libnet1-dev \
+    libpcap0.8-dev \
+    libreadline-dev \
+    libtool \
+    libxext-dev \
+    libusb-dev \
+    libusb-1.0-0-dev \
+    libx11-dev \
+    pkg-config \
+    re2c \
+    screen \
+    tzdata \
+    usbutils \
+    vim \
+    tree \
+    wget
+
+# ---------------------
+# Set Timezone
+# [root]
+# ---------------------
+ENV TZ="America/Los_Angeles"
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+# ---------------------
+# Create sigray user
+# [root]
+# ---------------------
+RUN groupadd -g 1000 sigray && \
+    groupadd -g 2000 epics && \
+    useradd sigray -u 1000 -g 1000 -m -s /bin/bash && \
+    echo "sigray:$1$L4xK6HpV$7CfFWAFuZ.g1ChpOa/xQI1" | chpasswd -e && \
+    usermod -a -G users,dialout,tty,epics,sudo  sigray
+
+RUN mkdir -p /u2/epics && \
+    mkdir -p /data && \
+    chown -R sigray:sigray /u2/epics && \
+    chown -R sigray:sigray /data
+
+# ---------------------
+# Install procServ
+# [root]
+# ---------------------
+WORKDIR /opt
+RUN wget https://github.com/ralphlange/procServ/releases/download/v2.8.0/procServ-2.8.0.tar.gz && \
+    tar xvf procServ-2.8.0.tar.gz
+WORKDIR /opt/procServ-2.8.0
+RUN sh configure --enable-access-from-anywhere && \
+    make && make install && \
+    cd ..; rm -rf procServ-2.8.0*
+
+#USER sigray
+# ---------------------
+# Compile EPICS base-7.0.4.1
+# [root]
+# ---------------------
+WORKDIR /opt/epics
+RUN wget https://epics.anl.gov/download/base/base-7.0.4.1.tar.gz && \
+    tar xvzf base-7.0.4.1.tar.gz && \
+    ln -sf base-R7.0.4.1 base
+WORKDIR /opt/epics/base
+RUN make clean && \
+    make -j
+COPY --chown=sigray:sigray RULES.copy /opt/epics/base/configure 
+WORKDIR /opt/epics
+RUN rm -rf base-7.0.4.1.tar.gz
+
+# ---------------------
+# Edit Makefile and RELEASE to for galil and compile synApps from frozen file
+# [root]
+# ---------------------
+COPY --chown=sigray:sigray assemble_synapps.sh /opt/epics
+RUN /bin/bash assemble_synapps.sh
+WORKDIR /opt/epics/synApps/support
+RUN sed -i '77 a MODULE_LIST += GALIL' Makefile
+WORKDIR /opt/epics/synApps/support/configure
+RUN sed -i 's:GALIL=$(SUPPORT)/Galil-3-0-V3-6:GALIL=$(SUPPORT)/galil-3-6:' RELEASE
+WORKDIR /opt/epics/synApps/support/
+RUN make -j
+
+# ---------------------
+# Create iocData directory with sigray ownership
+# ---------------------
+RUN mkdir /opt/epics/iocData && \
+    chown -R sigray:sigray /opt/epics/iocData
+
+WORKDIR /opt/epics

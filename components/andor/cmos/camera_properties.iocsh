@@ -1,0 +1,1 @@
+dbLoadRecords("$(ADANDOR3)/andor3App/Db/camera_properties.db", "P=ANDOR1:,R=cam1:,SRC_SAM_MTR=DMC01:A,SAM_DET_MTR=DMC03:E,ANDOR_Z=DMC03:B,FOCUS_X=DMC04:D")

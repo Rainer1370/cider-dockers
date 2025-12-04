@@ -1,0 +1,81 @@
+ARG REMOTE_TAG
+
+FROM ubuntu:18.04 AS epics
+
+# Set epics environment variables
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PATH=${PATH}:/opt/epics/base/bin/linux-x86_64:/opt/epics/synApps/support/utils:/opt/epics/extensions/bin/linux-x86_64
+
+# Run some updates, install EPICS dependencies, make an epics directory
+RUN apt-get update && apt-get install -y \
+    autoconf \
+    build-essential \
+    cmake \
+    git \
+    libbz2-dev \
+    libhdf5-dev \
+    libice-dev \
+    libmotif-dev \
+    libnetcdf-dev \
+    libnet1-dev \
+    libreadline-dev \
+    libtool \
+    libusb-dev \
+    libxml2-dev \
+    libxmu-headers \
+    libxmu-dev \
+    libxmu6 \
+    libxmuu-dev \
+    libxmuu1 \
+    libxpm-dev \
+    libxt-dev \
+    libxtst-dev \
+    libx11-dev \
+    pkg-config \
+    re2c \
+    screen \
+    tzdata \
+    vim \
+    wget \
+    wmctrl \
+    xfonts-75dpi \
+    xfonts-100dpi \
+    x11proto-print-dev && \
+    mkdir -p /opt/epics
+
+# Compile EPICS base
+WORKDIR /opt/epics
+RUN wget https://epics.anl.gov/download/base/base-3.15.6.tar.gz && \
+    tar xvzf base-3.15.6.tar.gz && \
+    ln -sf base-3.15.6 base
+WORKDIR /opt/epics/base
+RUN make clean && make -j
+
+
+FROM epics AS medm-base
+
+# Install MEDM & StripTool
+WORKDIR /opt/epics
+RUN git clone https://github.com/epics-extensions/extensions.git
+WORKDIR extensions
+RUN make clean && make -j
+WORKDIR src
+RUN git clone https://github.com/epics-extensions/medm.git && \
+    git clone https://github.com/epics-extensions/StripTool.git
+WORKDIR ../configure/os
+RUN sed -i 's:X11_LIB=/usr/lib64:X11_LIB=/usr/lib/x86_64-linux-gnu:g' CONFIG_SITE.linux-x86_64.linux-x86_64 && \
+    sed -i 's:X11_INC=/usr/include:X11_INC=/usr/include/X11:g' CONFIG_SITE.linux-x86_64.linux-x86_64 && \
+    sed -i 's:MOTIF_LIB=/usr/lib64:MOTIF_LIB=/usr/lib/x86_64-linux-gnu:g' CONFIG_SITE.linux-x86_64.linux-x86_64 && \
+    sed -i 's:MOTIF_INC=/usr/include:MOTIF_INC=/usr/include/X11:g' CONFIG_SITE.linux-x86_64.linux-x86_64
+WORKDIR ../../src/medm/medm
+RUN sed -i 's:USR_LIBS_Linux = Xm Xt Xp Xmu X11 Xext:#USR_LIBS_LINUX = Xm Xt Xp Xmu X11 Xext:g' Makefile && \
+    sed -i 's:#USR_LIBS_Linux = Xm Xt Xmu X11 Xext:USR_LIBS_LINUX = Xm Xt Xmu X11 Xext:g' Makefile
+WORKDIR /opt/epics/extensions
+RUN make clean && make #for some reason, using the j flag prevents compiling successfully
+
+# Download rsync to merge extra adl files into all_adl
+RUN apt-get update && apt-get install -y rsync
+
+# Finally, add some folders and files
+COPY all_adl /opt/epics/all_adl
+WORKDIR /opt/epics

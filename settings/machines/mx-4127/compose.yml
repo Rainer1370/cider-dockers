@@ -1,0 +1,66 @@
+services:
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  flir:
+    container_name: flir
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: flir
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm
+
+  photonic:
+    container_name: photonic
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: photonic
+
+  shadobox:
+    container_name: shadobox
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: shadobox
+
+  pxm1:
+    container_name: pxm1
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: pxm1
+
+  meer:
+    container_name: meer
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: meer-usb
+
+  tucsen:
+    container_name: tucsen
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: tucsen
+
+  eiger:
+    container_name: eiger
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: eiger
+
+  manta:
+    container_name: manta
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: manta-align
+
+  andor:
+    container_name: andor
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: andor-gen2

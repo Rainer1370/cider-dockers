@@ -1,0 +1,62 @@
+services:
+  sigray-base:
+    extends:
+      file: ../components/sigray_base/compose.yml
+      service: sigray-base
+
+  sigray-iocs:
+    container_name: sigray_iocs
+    extends:
+      file: ../components/sigray_base/compose.yml
+      service: sigray-iocs
+
+  andor-base:
+    extends:
+      file: ../components/andor/compose.yml
+      service: andor-base
+
+  andor:
+    container_name: andor
+    extends:
+      file: ../components/andor/compose.yml
+      service: andor-gen1
+    depends_on:
+      pxm1:
+        condition: service_healthy
+
+  manta-base:
+    extends:
+      file: ../components/manta/compose.yml
+      service: manta-base
+
+  manta:
+    container_name: manta
+    extends:
+      file: ../components/manta/compose.yml
+      service: manta-align
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../components/sigray_base/compose.yml
+      service: medm
+
+  pxm1-base:
+    extends:
+      file: ../components/pxm1/compose.yml
+      service: pxm1-base
+
+  pxm1:
+    container_name: pxm1
+    extends:
+      file: ../components/pxm1/compose.yml
+      service: pxm1-gen1
+
+  shadobox:
+    container_name: shadobox
+    extends:
+      file: ../components/sigray_base/compose.yml
+      service: shadobox
+    depends_on:
+      pxm1:
+        condition: service_healthy

@@ -1,0 +1,51 @@
+# autosave R5.3	Automatically generated - DO NOT MODIFY - 251126-112107
+pxm1:TomoScan:CameraPVPrefix ANDOR1:
+pxm1:TomoScan:FilePluginPVPrefix ANDOR1:HDF1:
+pxm1:TomoScan:CloseShutterPVName dage:mk4:kVOn
+pxm1:TomoScan:CloseShutterValue 0
+pxm1:TomoScan:OpenShutterPVName dage:mk4:kVOn
+pxm1:TomoScan:OpenShutterValue 1
+pxm1:TomoScan:RotationPVName pxm1:m1
+pxm1:TomoScan:SampleXPVName DMC02:D
+pxm1:TomoScan:SampleYPVName DMC02:E
+pxm1:TomoScan:RotationStart -180
+pxm1:TomoScan:RotationStep 40
+pxm1:TomoScan:NumAngles 0
+pxm1:TomoScan:ReturnRotation 1
+pxm1:TomoScan:NumDarkFields 5
+pxm1:TomoScan:DarkFieldMode 1
+pxm1:TomoScan:DarkFieldValue 0
+pxm1:TomoScan:NumFlatFields 5
+pxm1:TomoScan:FlatFieldMode 1
+pxm1:TomoScan:FlatFieldAxis 0
+pxm1:TomoScan:FlatFieldValue 0
+pxm1:TomoScan:SampleInX -1989
+pxm1:TomoScan:SampleOutX 3013
+pxm1:TomoScan:SampleInY -20839
+pxm1:TomoScan:SampleOutY -20839
+pxm1:TomoScan:ExposureTime 1
+pxm1:TomoScan:FlatExposureTime 1
+pxm1:TomoScan:DifferentFlatExposure 0
+pxm1:TomoScan:FilePath @array@ { "47" "100" "97" "116" "97" "49" "0" }
+pxm1:TomoScan:FileName @array@ { "50" "48" "50" "49" "49" "50" "48" "56" "95" "115" "99" "97" "110" "95" "50" "0" }
+pxm1:TomoScan:OverwriteWarning 0
+pxm1:TomoScan:InterlacedScan 0
+pxm1:TomoScan:InterlacedFileName 0
+pxm1:TomoScan:StabilizationTime 0
+pxm1:TomoScan:Testing 0
+pxm1:TomoScan:OpenShutter 1
+pxm1:TomoScan:CloseShutter 1
+pxm1:TomoScan:RotationEnd 180
+pxm1:TomoScan:NumOfAngles 10
+pxm1:TomoScan:AcquirePostScan 1
+pxm1:TomoScan:PostScanStep 90
+pxm1:TomoScan:HelicalScan 0
+pxm1:TomoScan:HelicalEndYPosition -20839
+pxm1:TomoScan:HelicalNumRotations 1
+pxm1:TomoScan:OffsetScan 0
+pxm1:TomoScan:OffsetXPVName DMC04:B
+pxm1:TomoScan:OffsetXDistance 0
+pxm1:TomoScan:ScanMode 0
+pxm1:TomoScan:ContrastMode 0
+pxm1:TomoScan:ManualSampleRemoval 0
+<END>

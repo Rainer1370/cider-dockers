@@ -1,0 +1,71 @@
+record(ao, "$(P)$(R)physical_pixel_size")
+{
+	field(DESC, "Physical pixel size of the camera")
+	field(VAL,  "16.47")
+	field(EGU,  "micron")
+	field(PREC,  "1")
+}
+
+record(mbbo, "$(P)$(R)objective_name")
+{
+	field(DESC, "Name of currently selected objective")
+    field(ZRVL, "0")
+	field(ZRST, "NA")
+}
+
+record(calcout, "$(P)$(R)objective_magnification")
+{
+	field(DESC, "Measured magn of current objective")
+	field(CALC, "1.0")
+	field(OOPT, "0")
+	field(PREC, "3")
+	field(VAL,  "1.0")
+}
+
+record(ao, "$(P)$(R)z_offset")
+{
+	field(DESC, "Physical offset in z axis.")
+	field(VAL,  "0.0")
+}
+
+record(calcout, "$(P)$(R)geo_mag")
+{
+	field(INPA, "$(SRC_SAM_MTR).RBV CP NMS")
+	field(INPB, "$(SAM_DET_MTR).RBV CP NMS")
+	field(INPC, "$(FLAT_PANEL_X).RBV CP NMS")
+	field(CALC, "(B+C-A)/(-A)")
+#	field(CALC, "(B-A)/(-A)")
+	field(OOPT, "0")
+	field(DOPT, "0")
+#    field(OUT,  "$(P)$(R)pixel_size.INPA")
+	field(PREC, "3")
+}
+
+record(calcout, "$(P)$(R)pixel_size_x")
+{
+	field(INPA, "$(P)$(R)geo_mag.VAL CP NMS")
+	field(INPB, "$(P)$(R)physical_pixel_size.VAL CP NMS")
+	field(INPC, "$(P)$(R)objective_magnification.VAL CP NMS")
+	field(INPD, "$(P)ROI1:BinX_RBV.VAL CP NMS")
+	field(CALC, "(D*B)/(A*C)")
+	field(OOPT, "0")
+	field(PREC, "3")
+}
+
+record(calcout, "$(P)$(R)pixel_size_y")
+{
+	field(INPA, "$(P)$(R)geo_mag.VAL CP NMS")
+	field(INPB, "$(P)$(R)physical_pixel_size.VAL CP NMS")
+	field(INPC, "$(P)$(R)objective_magnification.VAL CP NMS")
+	field(INPD, "$(P)ROI1:BinY_RBV.VAL CP NMS")
+	field(CALC, "(B*D)/(A*C)")
+	field(OOPT, "0")
+	field(PREC, "3")
+}
+
+
+record(ao, "$(P)$(R)num_objectives")
+{
+	field(DESC, "Number of objectives installed.")
+	field(VAL,  "0")
+}

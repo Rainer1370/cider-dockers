@@ -1,0 +1,100 @@
+services:
+  common-base-container:
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+
+    # Build settings
+    build:
+      network: host
+      args:
+        SIGRAY_BASE_TAG: $SIGRAY_BASE_TAG
+        # BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+        SIGRAY_GID: $SIGRAY_GID
+      additional_contexts:
+        iocs: $CIDER_REPO/iocs
+
+    # Run settings
+    privileged: true
+    network_mode: "host"
+    environment:
+      DISPLAY: $DISPLAY
+      # TODO CS-729: Remove CHECKPOINT_NAME and AUTO_LOAD_CHECKPOINT so they show up in machine wide settings
+      CHECKPOINT_NAME: $CHECKPOINT_NAME
+      AUTO_LOAD_CHECKPOINT: $AUTO_LOAD_CHECKPOINT
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    ports:
+      # xrf1 / pxm1 / apx1
+      - $PXM1_PORT:$PXM1_PORT
+      - $MOTION_TL_PORT:$MOTION_TL_PORT
+      # flir
+      - $FLIR1_PORT:$FLIR1_PORT
+      - $FLIR1_TL_PORT:$FLIR1_TL_PORT
+      # labjack
+      - $LABJACK_PORT:$LABJACK_PORT
+      - $LABJACK_TL_PORT:$LABJACK_TL_PORT
+      # manta
+      - $MANTA_ALIGN_PORT:$MANTA_ALIGN_PORT
+      - $MANTA_ALIGN_TL_PORT:$MANTA_ALIGN_TL_PORT
+      - $MANTA_SAFETY_PORT:$MANTA_SAFETY_PORT
+      - $MANTA_SAFETY_TL_PORT:$MANTA_SAFETY_TL_PORT
+      # mcdaq
+      - $MCDAQ_E1608_PORT:$MCDAQ_E1608_PORT
+      - $MCDAQ_ETC_PORT:$MCDAQ_ETC_PORT
+      - $MCDAQ_E1608_TL_PORT:$MCDAQ_E1608_TL_PORT
+      - $MCDAQ_ETC_TL_PORT:$MCDAQ_ETC_TL_PORT
+      # Photonic
+      - $PHOTONIC_PORT:$PHOTONIC_PORT
+      - $PHOTONIC_TL_PORT:$PHOTONIC_TL_PORT
+      # plc
+      - $PLC_PORT:$PLC_PORT
+      - $PLC_TL_PORT:$PLC_TL_PORT
+      # qd
+      - $QD_PORT:$QD_PORT
+      - $QD_TL_PORT:$QD_TL_PORT
+      # shadobox
+      - $SHADOBOX_PORT:$SHADOBOX_PORT
+      - $SHADOBOX_TL_PORT:$SHADOBOX_TL_PORT
+      # simulated detector
+      - $SIMDET_PORT:$SIMDET_PORT
+      - $SIMDET_TL_PORT:$SIMDET_TL_PORT
+      # simulated motor
+      - $SIMMOT_PORT:$SIMMOT_PORT
+      - $SIMMOT_TL_PORT:$SIMMOT_TL_PORT
+      # tucsen
+      - $TUCSEN1_PORT:$TUCSEN1_PORT
+      - $TUCSEN1_TL_PORT:$TUCSEN1_TL_PORT
+      # ximea
+      - $XIMEA_PORT:$XIMEA_PORT
+      - $XIMEA_TL_PORT:$XIMEA_TL_PORT
+      # zebra
+      - $ZEBRA_PORT:$ZEBRA_PORT
+      - $ZEBRA_TL_PORT:$ZEBRA_TL_PORT
+      # eiger
+      - $EIGER_PORT:$EIGER_PORT
+      - $EIGER_TL_PORT:$EIGER_TL_PORT
+      # andor
+      - $ANDOR_PORT:$ANDOR_PORT
+      - $ANDOR_PORT:$ANDOR_PORT/udp
+      - $ANDOR_TL_PORT:$ANDOR_TL_PORT
+      # archiver
+      - $ARCHIVER_PORT:$ARCHIVER_PORT
+    volumes:
+      # Allow us to open GUI applications
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /root/.Xauthority:/root/.Xauthority:rw
+      # Data path for storing scans
+      - /data:/data
+      - /data1:/data1
+      - /media/f:/media/f
+      - /data3:/data3
+      # Access USB devices
+      - /dev:/dev
+      # Script for starting all IOCs
+      - $CIDER_REPO/components/sigray_base/runtime/start_iocs:/opt/epics/start_iocs
+      # Script for loading saved checkpoints
+      - $CIDER_REPO/scripts/load_autosave.sh:/opt/epics/load_autosave.sh
+    depends_on:
+      - sigray-base

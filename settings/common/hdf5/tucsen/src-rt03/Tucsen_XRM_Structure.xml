@@ -1,0 +1,323 @@
+<?xml version="1.0" standalone="no" ?>
+<hdf5_layout auto_ndattr_default="false">
+    <global name="detector_data_destination" ndattribute="SaveDest"></global>
+    <group name="exchange" det_default="true">
+        <dataset name="data" source="detector" det_default="true">
+            <attribute name="axes" source="constant" value="theta:y:x" type="string"></attribute>
+            <attribute name="units" source="constant" value="counts" type="string"></attribute>
+        </dataset>
+        <dataset name="data_flat_raw" source="detector">
+            <attribute name="description" source="constant" value="FlatData" type="string"></attribute>
+            <attribute name="units" source="constant" value="counts" type="string"></attribute>
+        </dataset>
+        <dataset name="data_post_raw" source="detector">
+            <attribute name="description" source="constant" value="PostData" type="string"></attribute>
+            <attribute name="units" source="constant" value="counts" type="string"></attribute>
+        </dataset>
+	    <dataset name="data_shift_x" source="constant" value="0" type="float">
+            <attribute name="units" source="constant" value="pixels"></attribute>
+        </dataset>
+        <dataset name="data_shift_y" source="constant" value="0" type="float">
+            <attribute name="units" source="constant" value="pixels"></attribute>
+        </dataset>
+        <dataset name="scan_mode" source="ndattribute" ndattribute="scan_mode" when="OnFileClose" type="string"></dataset>
+        <dataset name="contrast_mode" source="ndattribute" ndattribute="contrast_mode" when="OnFileClose" type="string"></dataset>
+        <dataset name="system_type" source="ndattribute" ndattribute="system_type" when="OnFileClose" type="string"></dataset>
+        <dataset name="theta" source="ndattribute" ndattribute="theta">
+            <attribute name="units" source="ndattribute" ndattribute="sample_theta_units"></attribute>
+        </dataset>
+        <dataset name="theta_direction_ccw" source="constant" value="1"></dataset>
+        <dataset name="theta_direction_ccw" source="ndattribute" ndattribute="theta_direction_ccw" when="OnFileClose" type="string"></dataset>
+    </group>
+    <group name="measurement">
+        <group name="instrument">
+            <group name="grid">
+                <group name="setup">
+                    <dataset name="piezo" source="ndattribute" ndattribute="piezo">
+                        <attribute name="units" source="ndattribute" ndattribute="piezo_units"></attribute>
+                        <attribute name="ioc" source="constant" value="pxm1"></attribute>
+                        <attribute name="motorname" source="constant" value="m2"></attribute>
+                    </dataset>
+                    <dataset name="grid1_roll" source="ndattribute" ndattribute="grid1_roll">
+                        <attribute name="units" source="ndattribute" ndattribute="grid1_roll_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC03"></attribute>
+                        <attribute name="motorname" source="constant" value="A"></attribute>
+                    </dataset>
+                    <dataset name="grid1_yaw" source="ndattribute" ndattribute="grid1_yaw">
+                        <attribute name="units" source="ndattribute" ndattribute="grid1_yaw_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC03"></attribute>
+                        <attribute name="motorname" source="constant" value="B"></attribute>
+                    </dataset>
+                    <dataset name="grid2_roll" source="ndattribute" ndattribute="grid2_roll">
+                        <attribute name="units" source="ndattribute" ndattribute="grid2_roll_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC03"></attribute>
+                        <attribute name="motorname" source="constant" value="C"></attribute>
+                    </dataset>
+                    <dataset name="grid2_yaw" source="ndattribute" ndattribute="grid2_yaw">
+                        <attribute name="units" source="ndattribute" ndattribute="grid2_yaw_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC03"></attribute>
+                        <attribute name="motorname" source="constant" value="D"></attribute>
+                    </dataset>
+                </group>
+                <group name="translation">
+                    <group name="geometry">
+                        <dataset name="piezo_offset" source="ndattribute" ndattribute="piezo_offset"></dataset>
+                        <dataset name="grid1_roll_offset" source="ndattribute" ndattribute="grid1_roll_offset"></dataset>
+                        <dataset name="grid1_yaw_offset" source="ndattribute" ndattribute="grid1_yaw_offset"></dataset>
+                        <dataset name="grid2_roll_offset" source="ndattribute" ndattribute="grid2_roll_offset"></dataset>
+                        <dataset name="grid2_yaw_offset" source="ndattribute" ndattribute="grid2_yaw_offset"></dataset>
+                    </group>
+                </group>
+            </group>
+            <group name="detector">
+                <dataset name="actual_pixel_size_x" source="ndattribute" when="OnFileClose" ndattribute="actual_pixel_size_x">
+                    <attribute name="actual_pixel_size_x_units" source="ndattribute" ndattribute="actual_pixel_size_x_units"></attribute>
+                </dataset>
+                <dataset name="actual_pixel_size_y" source="ndattribute" when="OnFileClose" ndattribute="actual_pixel_size_y">
+                    <attribute name="actual_pixel_size_y_units" source="ndattribute" ndattribute="actual_pixel_size_y_units"></attribute>
+                </dataset>
+                <dataset name="physical_pixel_size" source="ndattribute" when="OnFileClose" ndattribute="physical_pixel_size"></dataset>
+                <dataset name="objective_name" source="ndattribute" when="OnFileClose" ndattribute="objective_name"></dataset>
+                <dataset name="objective_magnification" source="ndattribute" when="OnFileClose" ndattribute="objective_magnification"></dataset>
+                <dataset name="pincushion_factor" source="ndattribute" when="OnFileClose" ndattribute="pincushion_factor"></dataset>
+                <dataset name="geometric_magnification" source="ndattribute" when="OnFileClose" ndattribute="geometric_magnification"></dataset>
+                <dataset name="num_objectives" source="ndattribute" when="OnFileClose" ndattribute="num_objectives"></dataset>
+                <dataset name="objective1_name" source="ndattribute" when="OnFileClose" ndattribute="objective1_name"></dataset>
+                <dataset name="objective1_magnification" source="ndattribute" when="OnFileClose" ndattribute="objective1_magnification"></dataset>
+                <dataset name="objective2_name" source="ndattribute" when="OnFileClose" ndattribute="objective2_name"></dataset>
+                <dataset name="objective2_magnification" source="ndattribute" when="OnFileClose" ndattribute="objective2_magnification"></dataset>
+                <dataset name="objective3_name" source="ndattribute" when="OnFileClose" ndattribute="objective3_name"></dataset>
+                <dataset name="objective3_magnification" source="ndattribute" when="OnFileClose" ndattribute="objective3_magnification"></dataset>
+                <dataset name="binning_x" source="ndattribute" when="OnFileClose" ndattribute="binning_x"></dataset>
+                <dataset name="binning_y" source="ndattribute" when="OnFileClose" ndattribute="binning_y"></dataset>
+                <dataset name="dimension_x" source="ndattribute" when="OnFileClose" ndattribute="dimension_x">
+                    <attribute name="units" source="constant" value="pixels"></attribute>
+                </dataset>
+                <dataset name="dimension_y" source="ndattribute" when="OnFileClose" ndattribute="dimension_y">
+                    <attribute name="units" source="constant" value="pixels"></attribute>
+                </dataset>
+                <dataset name="exposure_time" source="ndattribute" ndattribute="exposure_time">
+                    <attribute name="units" source="constant" value="seconds"></attribute>
+                </dataset>
+                <dataset name="manufacturer" source="ndattribute" when="OnFileClose" ndattribute="manufacturer"></dataset>
+                <dataset name="operating_temperature" source="ndattribute" ndattribute="operating_temperature">
+                    <attribute name="units" source="constant" value="celsius"></attribute>
+                </dataset>
+                <dataset name="gain_mode" source="ndattribute" ndattribute="gain_mode"></dataset>
+                <dataset name="black_level" source="ndattribute" ndattribute="black_level"></dataset>
+                <group name="setup">
+                    <dataset name="cmos_detector_x" source="ndattribute" ndattribute="cmos_detector_x">
+                        <attribute name="units" source="ndattribute" ndattribute="cmos_detector_x_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC02"></attribute>
+                        <attribute name="motorname" source="constant" value="D"></attribute>
+                    </dataset>
+                    <dataset name="fp_detector_x" source="ndattribute" ndattribute="fp_detector_x">
+                        <attribute name="units" source="ndattribute" ndattribute="fp_detector_x_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC02"></attribute>
+                        <attribute name="motorname" source="constant" value="E"></attribute>
+                    </dataset>
+                    <dataset name="detector_wedge" source="ndattribute" ndattribute="detector_wedge">
+                        <attribute name="units" source="ndattribute" ndattribute="detector_wedge_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC02"></attribute>
+                        <attribute name="motorname" source="constant" value="B"></attribute>
+                    </dataset>
+                    <dataset name="detector_z" source="ndattribute" ndattribute="detector_z">
+                        <attribute name="units" source="ndattribute" ndattribute="detector_z_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC02"></attribute>
+                        <attribute name="motorname" source="constant" value="A"></attribute>
+                    </dataset>
+                    <dataset name="objective_x" source="ndattribute" ndattribute="objective_x">
+                        <attribute name="units" source="ndattribute" ndattribute="objective_x_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC02"></attribute>
+                        <attribute name="motorname" source="constant" value="G"></attribute>
+                    </dataset>
+                    <dataset name="detector_rotation" source="ndattribute" ndattribute="detector_rotation">
+                        <attribute name="units" source="ndattribute" ndattribute="detector_rotation_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC02"></attribute>
+                        <attribute name="motorname" source="constant" value="C"></attribute>
+                    </dataset>
+                    <dataset name="cmos_focus" source="ndattribute" ndattribute="cmos_focus">
+                        <attribute name="units" source="ndattribute" ndattribute="cmos_focus_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC02"></attribute>
+                        <attribute name="motorname" source="constant" value="F"></attribute>
+                    </dataset>
+                </group>
+                <group name="translation">
+                    <group name="geometry">
+                        <dataset name="cmos_detector_x_offset" source="ndattribute" ndattribute="cmos_detector_x_offset"></dataset>
+                        <dataset name="fp_detector_x_offset" source="ndattribute" ndattribute="fp_detector_x_offset"></dataset>                        
+			<dataset name="detector_wedge_offset" source="ndattribute" ndattribute="detector_wedge_offset"></dataset>
+                        <dataset name="detector_z_offset" source="ndattribute" ndattribute="detector_z_offset"></dataset>
+                        <dataset name="objective_x_offset" source="ndattribute" ndattribute="objective_x_offset"></dataset>
+                        <dataset name="detector_rotation_offset" source="ndattribute" ndattribute="detector_rotation_offset"></dataset>
+                        <dataset name="cmos_focus_offset" source="ndattribute" ndattribute="cmos_focus_offset"></dataset>
+                    </group>
+                </group>
+            </group>
+            <group name="sample">
+                <group name="setup">
+                    <dataset name="sample_x" source="ndattribute" ndattribute="sample_x">
+                        <attribute name="units" source="ndattribute" ndattribute="sample_x_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC01"></attribute>
+                        <attribute name="motorname" source="constant" value="C"></attribute>
+                    </dataset>
+                    <dataset name="sample_y" source="ndattribute" ndattribute="sample_y">
+                        <attribute name="units" source="ndattribute" ndattribute="sample_y_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC01"></attribute>
+                        <attribute name="motorname" source="constant" value="D"></attribute>
+                    </dataset>
+                    <dataset name="sample_z" source="ndattribute" ndattribute="sample_z">
+                        <attribute name="units" source="ndattribute" ndattribute="sample_z_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC01"></attribute>
+                        <attribute name="motorname" source="constant" value="E"></attribute>
+                    </dataset>
+                    <dataset name="sample_theta" source="ndattribute" ndattribute="sample_theta">
+                        <attribute name="units" source="ndattribute" ndattribute="sample_theta_units"></attribute>
+                        <attribute name="ioc" source="constant" value="pxm1"></attribute>
+                        <attribute name="motorname" source="constant" value="m1"></attribute>
+                    </dataset>
+                    <!--<dataset name="sample_carriage" source="ndattribute" ndattribute="sample_carriage">
+                        <attribute name="units" source="ndattribute" ndattribute="sample_carriage_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC04"></attribute>
+                        <attribute name="motorname" source="constant" value="F"></attribute>
+                    </dataset>-->
+                </group>
+                <group name="translation">
+                    <group name="geometry">
+                        <dataset name="sample_x_offset" source="ndattribute" ndattribute="sample_x_offset"></dataset>
+                        <dataset name="sample_y_offset" source="ndattribute" ndattribute="sample_y_offset"></dataset>
+                        <dataset name="sample_z_offset" source="ndattribute" ndattribute="sample_z_offset"></dataset>
+			            <dataset name="sample_theta_offset" source="ndattribute" ndattribute="sample_theta_offset"></dataset>
+                        <!--<dataset name="sample_carriage_offset" source="ndattribute" ndattribute="sample_carriage_offset"></dataset>-->
+                    </group>
+                </group>
+            </group>
+            <group name="source">
+                <!--<dataset name="dage_target" source="constant" value="tungsten"></dataset>
+                <dataset name="dage_filament_voltage" source="ndattribute" ndattribute="dage_filament_voltage">
+                    <attribute name="units" source="constant" value="volts"></attribute>
+                </dataset>
+                <dataset name="dage_voltage_setpoint" source="ndattribute" ndattribute="dage_voltage_setpoint">
+                    <attribute name="units" source="constant" value="kilovolts"></attribute>
+                </dataset>
+                <dataset name="dage_voltage_readback" source="ndattribute" ndattribute="dage_voltage_readback">
+                    <attribute name="units" source="constant" value="kilovolts"></attribute>
+                </dataset>
+                <dataset name="dage_power_setpoint" source="ndattribute" ndattribute="dage_power_setpoint">
+                    <attribute name="units" source="constant" value="milliamperes"></attribute>
+                </dataset>
+                <dataset name="dage_power_readback" source="ndattribute" ndattribute="dage_power_readback">
+                    <attribute name="units" source="constant" value="milliamperes"></attribute>
+                </dataset>
+                <dataset name="dage_focus_current_setpoint" source="ndattribute" ndattribute="dage_focus_current_setpoint">
+                    <attribute name="units" source="constant" value="milliamperes"></attribute>
+                </dataset>
+                <dataset name="dage_focus_current_readback" source="ndattribute" ndattribute="dage_focus_current_readback">
+                    <attribute name="units" source="constant" value="milliamperes"></attribute>
+                </dataset>
+                <dataset name="dage_source_on" source="ndattribute" ndattribute="dage_source_on"></dataset>
+                <dataset name="dage_spot_index" source="ndattribute" ndattribute="dage_spot_index"></dataset>
+                <dataset name="dage_interlock_status" source="ndattribute" ndattribute="dage_interlock_status"></dataset>
+                <dataset name="dage_vacuum_pressure" source="ndattribute" ndattribute="dage_vacuum_pressure">
+                    <attribute name="units" source="constant" value="Torr"></attribute>
+                </dataset>-->
+                <dataset name="srps_target" source="ndattribute" ndattribute="srps_target">
+                    <attribute name="units" source="constant" value="NA"></attribute>
+                </dataset>
+                <dataset name="srps_g1" source="ndattribute" ndattribute="srps_g1">
+                    <attribute name="units" source="constant" value="kV"></attribute>
+                </dataset>
+                <dataset name="srps_g2" source="ndattribute" ndattribute="srps_g2">
+                    <attribute name="units" source="constant" value="kV"></attribute>
+                </dataset>
+                <dataset name="srps_g3" source="ndattribute" ndattribute="srps_g3">
+                    <attribute name="units" source="constant" value="kV"></attribute>
+                </dataset>
+                <dataset name="srps_filament_voltage" source="ndattribute" ndattribute="srps_filament_voltage">
+                    <attribute name="units" source="constant" value="V"></attribute>
+                </dataset>
+                <dataset name="srps_voltage" source="ndattribute" ndattribute="srps_voltage">
+                    <attribute name="units" source="constant" value="kV"></attribute>
+                </dataset>
+                <dataset name="srps_current" source="ndattribute" ndattribute="srps_current">
+                    <attribute name="units" source="constant" value="kV"></attribute>
+                </dataset>
+                <dataset name="srps_source_on" source="ndattribute" ndattribute="srps_source_on">
+                    <attribute name="units" source="constant" value="kV"></attribute>
+                </dataset>
+                <dataset name="srps_vacuum_pressure" source="ndattribute" ndattribute="srps_vacuum_pressure">
+                    <attribute name="units" source="constant" value="kV"></attribute>
+                </dataset>
+                <group name="setup">
+                    <dataset name="source_x" source="ndattribute" ndattribute="source_x">
+                        <attribute name="units" source="ndattribute" ndattribute="source_x_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC01"></attribute>
+                        <attribute name="motorname" source="constant" value="B"></attribute>
+                    </dataset>
+                    <dataset name="source_z" source="ndattribute" ndattribute="source_z">
+                        <attribute name="units" source="ndattribute" ndattribute="source_z_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC01"></attribute>
+                        <attribute name="motorname" source="constant" value="A"></attribute>
+                    </dataset>
+                    <dataset name="filter_wheel" source="ndattribute" ndattribute="filter_wheel">
+                        <attribute name="units" source="ndattribute" ndattribute="filter_wheel_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC01"></attribute>
+                        <attribute name="motorname" source="constant" value="C"></attribute>
+                    </dataset>
+                    <dataset name="aperture_x" source="ndattribute" ndattribute="aperture_x">
+                        <attribute name="units" source="ndattribute" ndattribute="aperture_x_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC01"></attribute>
+                        <attribute name="motorname" source="constant" value="D"></attribute>
+                    </dataset>
+                    <dataset name="aperture_y" source="ndattribute" ndattribute="aperture_y">
+                        <attribute name="units" source="ndattribute" ndattribute="aperture_y_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC01"></attribute>
+                        <attribute name="motorname" source="constant" value="E"></attribute>
+                    </dataset>
+                    <dataset name="srps_arm_rot" source="ndattribute" ndattribute="srps_arm_rot">
+                        <attribute name="units" source="ndattribute" ndattribute="srps_arm_rot_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC01"></attribute>
+                        <attribute name="motorname" source="constant" value="G"></attribute>
+                    </dataset>
+                    <dataset name="srps_target" source="ndattribute" ndattribute="srps_target">
+                        <attribute name="units" source="ndattribute" ndattribute="srps_target_units"></attribute>
+                        <attribute name="ioc" source="constant" value="DMC01"></attribute>
+                        <attribute name="motorname" source="constant" value="H"></attribute>
+                    </dataset>
+                </group>
+                <group name="translation">
+                    <group name="geometry">
+                        <dataset name="source_x_offset" source="ndattribute" ndattribute="source_x_offset"></dataset>
+                        <dataset name="source_z_offset" source="ndattribute" ndattribute="source_z_offset"></dataset>
+                        <dataset name="filter_wheel_offset" source="ndattribute" ndattribute="filter_wheel_offset"></dataset>
+                        <dataset name="aperture_x_offset" source="ndattribute" ndattribute="aperture_x_offset"></dataset>
+                        <dataset name="aperture_y_offset" source="ndattribute" ndattribute="aperture_y_offset"></dataset>
+                        <dataset name="srps_arm_rot_offset" source="ndattribute" ndattribute="srps_arm_rot_offset"></dataset>
+                        <dataset name="srps_target_offset" source="ndattribute" ndattribute="srps_target_offset"></dataset>
+                    </group>
+                </group>
+            </group>
+    </group>
+    <group name="process">
+        <group name="acquisition">
+            <group name="setup">
+                <dataset name="image_exposure_time" source="ndattribute" ndattribute="image_exposure_time">
+                    <attribute name="units" source="constant" value="seconds"></attribute>
+                </dataset>
+                <dataset name="angular_step" source="ndattribute" when="OnFileClose" ndattribute="angular_step">
+                    <attribute name="units" source="ndattribute" ndattribute="sample_theta_units"></attribute>
+                </dataset>
+                <dataset name="number_of_projections" source="ndattribute" when="OnFileClose" ndattribute="number_of_projections"></dataset>
+                <dataset name="rotation_start_angle" source="ndattribute" when="OnFileClose" ndattribute="rotation_start_angle">
+                    <attribute name="units" source="ndattribute" ndattribute="sample_theta_units"></attribute>
+                </dataset>
+                <dataset name="rotation_end_angle" source="ndattribute" when="OnFileClose" ndattribute="rotation_end_angle">
+                    <attribute name="units" source="ndattribute" ndattribute="sample_theta_units"></attribute>
+                </dataset>
+            </group>
+        </group>
+    </group>
+<group name="defaults" ndattr_default="true">
+</group>
+</group>
+</hdf5_layout>

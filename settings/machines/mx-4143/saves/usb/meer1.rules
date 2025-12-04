@@ -1,0 +1,1 @@
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="AL048XK5", GROUP="sigray", SYMLINK+="meer1"

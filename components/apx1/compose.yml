@@ -1,0 +1,39 @@
+services:
+  apx1-base:
+    container_name: apx1-base
+    image: sigray/apx1:$REMOTE_TAG-base
+
+    # Build arguments
+    build:
+      dockerfile: $CIDER_REPO/components/apx1/Dockerfile.apx1_ioc
+      context: $CIDER_REPO/components/apx1/common
+      target: apx1-base
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+        EPICS_CA_SERVER_PORT: $PXM1_PORT
+        breakpt: 12
+        BITBUCKET_APP_PASSWORD: $BITBUCKET_APP_PASSWORD
+
+  apx1-old:
+    container_name: apx1-old
+    image: sigray/apx1:$TAG
+    extends:
+      file: $CIDER_REPO/components/apx1/common-services.yml
+      service: apx1-common
+
+  apx1-apex-1519:
+    container_name: apx1-apex-1519
+    image: sigray/apx1:$TAG-apex-1519
+    extends:
+      file: $CIDER_REPO/components/apx1/common-services.yml
+      service: apx1-common
+    build:
+      context: $CIDER_REPO/components/apx1/apex-1519
+      args:
+        HAS_ROBOT_ARM: true
+    environment:
+      DEV_NAME: DMC
+    volumes:
+      - $IOC_DATA/thorlabs/autosave:/opt/epics/synApps/support/motor-R7-1/modules/motorThorLabs/iocs/thorlabsIOC/iocBoot/iocThorLabs/autosave
+      - $IOC_DATA/thorlabs/iocInfo:/opt/epics/synApps/support/motor-R7-1/modules/motorThorLabs/iocs/thorlabsIOC/iocBoot/iocThorLabs/iocInfo

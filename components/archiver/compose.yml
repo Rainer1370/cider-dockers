@@ -1,0 +1,41 @@
+services:
+  archiver-old:
+    container_name: archiver
+    image: sigray/archiver:$TAG
+    # Build arguments
+    build:
+      # Use the imagej submodule's Dockerfile because there's only one repo
+      context: $CIDER_REPO/components/archiver/common
+      dockerfile: $CIDER_REPO/components/archiver/Dockerfile.archiver
+      network: host
+      args:
+        IOC_DATA: $IOC_DATA
+        breakpt: here
+
+    # Run arguments     
+    privileged: true
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    ports:
+      - $ARCHIVER_PORT:$ARCHIVER_PORT
+    network_mode: "host"
+    environment:
+      FQ_HOSTNAME: $HOSTNAME
+    volumes:
+      - $IOC_DATA/archiver:/$IOC_DATA/archiver
+      - mysql-data:/var/lib/mysql
+    command:
+      # Restarts tomcat twice as the site won't load consistently when restarting
+      [
+        "bash",
+        "-c",
+        "/opt/archiver/mysql_start.sh && ./sampleStartup.sh restart && \ 
+        ./sampleStartup.sh restart && /bin/bash"
+      ]
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+
+volumes:
+  mysql-data:

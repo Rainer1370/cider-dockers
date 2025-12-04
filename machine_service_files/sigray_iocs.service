@@ -1,0 +1,16 @@
+[Unit]
+Description=Start all IOCs
+After=network.target
+
+[Service]
+EnvironmentFile=/opt/epics/dockers/cider-dockers/settings/current_machine/environment.config
+Environment="CIDER_REPO=/opt/epics/dockers/cider-dockers"
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/epics/dockers/cider-dockers
+ExecStart=/bin/sh /opt/epics/dockers/cider-dockers/settings/machines/${MACHINE_SERIAL}/service.sh
+RemainAfterExit=true
+
+[Install]
+WantedBy=multi-user.target 

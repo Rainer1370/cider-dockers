@@ -1,0 +1,194 @@
+FROM ubuntu:22.04 AS base
+
+# Set EPICS environment variables
+ENV PATH=${PATH}:/opt/epics/base/bin/linux-x86_64:/opt/epics/synApps/support/utils:/opt/epics/extensions/bin/linux-x86_64
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Run some updates, install EPICS dependencies, make an epics directory
+RUN apt-get update && apt-get install -y \
+    autoconf \
+    build-essential \
+    cmake \
+    curl \
+    git \
+    gobject-introspection \
+    gstreamer1.0-plugins-base \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-bad \
+    gstreamer1.0-plugins-ugly \
+    gstreamer1.0-libav \
+    #gstreamer1.0-doc \
+    gstreamer1.0-tools \
+    gstreamer1.0-x \
+    gstreamer1.0-alsa \
+    gstreamer1.0-gl \
+    gstreamer1.0-gtk3 \
+    gstreamer1.0-qt5 \
+    gstreamer1.0-pulseaudio \
+    gtk-doc-tools \
+    iputils-ping \
+    intltool \
+    libgirepository1.0-dev \
+    libglib2.0-dev \
+    libglibmm-2.4-dev \
+    libgstreamer1.0-0 \
+    libgstreamer-plugins-base1.0-dev \
+    libgtk-3-dev \
+    libnotify-dev \
+    libreadline-dev \
+    libtool \
+    libusb-dev \
+    libusb-1.0-0 \
+    libusb-1.0-0-dev \
+    libx11-dev \
+    libxext-dev \
+    libxml2-dev \
+    net-tools \
+    pkg-config \
+    python3 \
+    python3-pip \
+    python3-setuptools \
+    python3-wheel \
+    #qt5-default \
+    ninja-build \
+    re2c \
+    screen \
+    tzdata \
+    rsync \
+    usbutils \
+    telnet \
+    vim \
+    sudo \
+    wget \
+    wmctrl \
+    # For eiger
+    libzmq3-dev \
+    # For assemble_synapps
+    libntirpc-dev perl\
+    # For archiver
+    apt-utils \
+    debconf \
+    dialog \
+    libcap-dev \
+    locate \
+    zenity \
+    python2 \
+    && mkdir -p /opt/epics
+
+# Install MySQL server & client
+RUN echo "mysql-server mysql-server/root_password password epics\nmysql-server mysql-server/root_password_again password epics\n" | debconf-set-selections && \
+    apt-get update &&  apt-get install -y mysql-server mysql-client
+
+# mysql Connector-J install for archiver
+RUN wget https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j_9.4.0-1ubuntu22.04_all.deb && \
+    apt install ./mysql-connector-j_9.4.0-1ubuntu22.04_all.deb && \
+    rm mysql-connector-j_9.4.0-1ubuntu22.04_all.deb
+
+# Compile EPICS base
+ARG EPICS_BASE
+ENV EPICS_BASE=$EPICS_BASE
+WORKDIR /opt/epics
+RUN wget https://epics.anl.gov/download/base/base-3.15.9.tar.gz && \
+    tar xvzf base-3.15.9.tar.gz && \
+    ln -sf base-3.15.9 base
+WORKDIR $EPICS_BASE
+RUN make clean && make -j
+
+# Compile synApps from frozen file
+WORKDIR /opt/epics
+RUN apt-get install -y libntirpc-dev perl
+# Install Parallel::ForkManager to clone repositories in parallel
+RUN cpan Parallel::ForkManager
+COPY assemble_synapps.sh /opt/epics
+# Increase git buffer size to prevent it from randomly failing to clone
+# Source: https://github.com/orgs/community/discussions/48568
+# Source: https://stackoverflow.com/questions/66366582/github-unexpected-disconnect-while-reading-sideband-packet
+RUN git config --global http.postBuffer 157286400
+RUN /bin/perl assemble_synapps.sh && \
+    cd  /opt/epics/synApps/support && \
+    ## note white space matters in sed /WITH_PVA__=_YES There are two spaces after PVA
+    sed -i 's/WITH_PVA  = YES/WITH_PVA = NO/' areaDetector-R3-14/configure/CONFIG_SITE.local
+
+WORKDIR /opt/epics/synApps/support
+RUN make clean && make -j
+
+# Compile aravis library
+WORKDIR /usr/local
+RUN git clone --branch 0.8.30 https://github.com/AravisProject/aravis.git && \
+    pip3 install meson
+WORKDIR aravis
+RUN meson build
+WORKDIR build
+RUN ninja && \
+    ninja install && \
+    ldconfig
+
+# Install support for extensions
+#ARG checkpt=unknown
+RUN apt-get install -y libxt-dev libxmuu-dev libxmuu1 libnetcdf-dev libhdf5-dev libbz2-dev libxml2-dev libmotif-dev x11proto-dev xfonts-100dpi libxpm-dev libxt-dev libxmu-headers libxmu-dev libxmu6 libice-dev xfonts-75dpi libnet1-dev libxtst-dev zip
+
+# Install MEDM & StripTool
+WORKDIR /opt/epics
+RUN git clone https://github.com/epics-extensions/extensions.git
+WORKDIR extensions
+RUN make clean && make -j
+WORKDIR src
+RUN git clone https://github.com/epics-extensions/medm.git
+RUN git clone https://github.com/epics-extensions/StripTool.git
+
+# Download ImageJ bundled with Java
+WORKDIR /opt
+RUN wget http://wsr.imagej.net/distros/linux/ij152-linux64-java8.zip && \
+    unzip ij152-linux64-java8.zip && \
+    # Add EPICS Area Detector
+    git clone https://github.com/areaDetector/ADViewers.git && \
+    cp -R /opt/ADViewers/ImageJ/EPICS_areaDetector /opt/ImageJ/plugins/
+
+# Add HDF5 plugin
+WORKDIR /opt/ImageJ/plugins/jars
+RUN wget --no-check-certificate https://lmb.informatik.uni-freiburg.de/resources/opensource/imagej_plugins/2014-08-27/HDF5_Vibez.jar && \
+    wget --no-check-certificate https://lmb.informatik.uni-freiburg.de/resources/opensource/imagej_plugins/2014-08-22/cisd-jhdf5-batteries_included_lin_win_mac.jar
+
+#WORKDIR /opt/epics/synApps/support/xxx-R6-2-1
+
+# Install procServ to run the IOC in the background with telnet connection
+WORKDIR /opt
+RUN wget https://github.com/ralphlange/procServ/releases/download/v2.8.0/procServ-2.8.0.tar.gz && \
+    tar xvf procServ-2.8.0.tar.gz
+WORKDIR /opt/procServ-2.8.0
+RUN sh configure --enable-access-from-anywhere && \
+    make && make install && \
+    cd ..; rm -rf procServ-2.8.0*
+
+# Install required ximea SDK
+WORKDIR /opt/epics
+RUN wget https://www.ximea.com/support/attachments/download/271/XIMEA_Linux_SP.tgz && \
+    tar xzf XIMEA_Linux_SP.tgz && \
+    cd package && \
+    ./install -noudev
+ENV GENICAM_GENTL64_PATH=/opt/XIMEA/lib/
+
+# Install logging package for ADTeledyne IOC
+WORKDIR /opt
+RUN git clone https://github.com/gabime/spdlog.git spdlog
+RUN cd spdlog && git reset --hard v1.14.1
+WORKDIR /opt/spdlog/build
+RUN cmake .. && make -j
+
+
+RUN apt-get install -y  \
+    # Install qt development tools for compiling tucsen's demo software TUCamSample for debugging
+    qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools \
+    # Install pydm dependencies
+    libxcb-cursor0 && \
+    pip install pydm==1.27.1 pyside6==6.9.1
+
+# Compile the ADSimDetector.
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADSimDetector
+RUN make -j
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADSimDetector/iocs/simDetectorIOC
+RUN make -j
+
+# Clone zebra
+WORKDIR /opt/epics/synApps/support/
+RUN git clone https://github.com/quantumdetectors/zebra-epics.git zebra-master

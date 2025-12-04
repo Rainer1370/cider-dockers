@@ -1,0 +1,59 @@
+
+    <h1 class="no_mobile">Settings</h1>
+
+    <div class="form">
+        <ul>
+
+
+            <li class="clearfix">
+                <label>Show in eV
+                    <span class="small">Show values in Energy rather than Channels</span>
+                </label>
+                <input type="checkbox" name="show_in_energy" value="1" />
+            </li>
+
+            <li class="clearfix">
+                <label>Linear Energy Factor
+                    <span class="small">Linear value to scale channels by</span>
+                </label>
+                <input type="text" name="e_linear" />
+            </li>
+
+            <li class="clearfix">
+                <label># Header Rows
+                    <span class="small"># rows per file to skip for header</span>
+                </label>
+                <input type="text" name="header" />
+            </li>
+
+            <li class="clearfix">
+                <label>Group by ROI &amp; Column
+                    <span class="small">Group trends by ROI and Column</span>
+                </label>
+                <input type="checkbox" name="groupByRoiCol" />
+            </li>
+
+            <li class="clearfix">
+                <label>Logarithmic Scale
+                    <span class="small">Show plots on logarithmic scale</span>
+                </label>
+                <input type="checkbox" name="log_scale" />
+            </li>
+
+            <li class="clearfix">
+                <label>Show Trends in Counts/s
+                    <span class="small">If frametime is defined show counts per second rather than total counts</span>
+                </label>
+                <input type="checkbox" name="trend_show_cps" />
+            </li>
+
+            <li class="clearfix">
+                <label>Default Frame Time (s)
+                    <span class="small">Default frame time for a loaded file</span>
+                </label>
+                <input type="text" name="default_frame_time" />
+            </li>
+
+        </ul>
+    </div>
+

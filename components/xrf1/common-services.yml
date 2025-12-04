@@ -1,0 +1,40 @@
+services:
+  xrf1-common:
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+    
+    # Build arguments
+    build:
+      context: $CIDER_REPO/components/xrf1/common
+      dockerfile: $CIDER_REPO/components/xrf1/Dockerfile.xrf1_ioc
+      target: xrf1-variation
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+
+    # Run arguments     
+    privileged: true
+    network_mode: "host"
+    ports:
+      - $PXM1_PORT:$PXM1_PORT
+      - $PXM1_PORT:$PXM1_PORT/udp
+      - $MOTION_TL_PORT:$MOTION_TL_PORT
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    volumes:
+      - /dev:/dev
+      - /data:/data
+      - $IOC_DATA/xrf1/autosave:/opt/epics/synApps/iocs/xrf1/iocBoot/iocxrf1/autosave
+      - $IOC_DATA/xrf1/iocInfo:/opt/epics/synApps/iocs/xrf1/iocBoot/iocxrf1/iocInfo
+      # Run-time settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/xrf1/st.cmd:/opt/epics/synApps/iocs/xrf1/iocBoot/iocxrf1/st.cmd
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/xrf1/auto_settings.req:/opt/epics/synApps/iocs/xrf1/iocBoot/iocxrf1/auto_settings.req
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD xrf1 $MOTION_TL_PORT ../../bin/linux-x86_64/xrf1 st.cmd; /bin/bash"
+      ]
+    depends_on:
+      - xrf1-base

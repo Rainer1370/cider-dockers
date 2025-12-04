@@ -1,0 +1,2976 @@
+
+file {
+	name="c:\epics\synApps\iocs\dageMk4Tube\dageMk4TubeApp\op\adl\dage.adl"
+	version=030109
+}
+display {
+	object {
+		x=907
+		y=31
+		width=650
+		height=1020
+	}
+	clr=14
+	bclr=4
+	cmap=""
+	gridSpacing=5
+	gridOn=0
+	snapToGrid=0
+}
+"color map" {
+	ncolors=65
+	colors {
+		ffffff,
+		ececec,
+		dadada,
+		c8c8c8,
+		bbbbbb,
+		aeaeae,
+		9e9e9e,
+		919191,
+		858585,
+		787878,
+		696969,
+		5a5a5a,
+		464646,
+		2d2d2d,
+		000000,
+		00d800,
+		1ebb00,
+		339900,
+		2d7f00,
+		216c00,
+		fd0000,
+		de1309,
+		be190b,
+		a01207,
+		820400,
+		5893ff,
+		597ee1,
+		4b6ec7,
+		3a5eab,
+		27548d,
+		fbf34a,
+		f9da3c,
+		eeb62b,
+		e19015,
+		cd6100,
+		ffb0ff,
+		d67fe2,
+		ae4ebc,
+		8b1a96,
+		610a75,
+		a4aaff,
+		8793e2,
+		6a73c1,
+		4d52a4,
+		343386,
+		c7bb6d,
+		b79d5c,
+		a47e3c,
+		7d5627,
+		58340f,
+		99ffff,
+		73dfff,
+		4ea5f9,
+		2a63e4,
+		0a00b8,
+		ebf1b5,
+		d4db9d,
+		bbc187,
+		a6a462,
+		8b8239,
+		73ff6b,
+		52da3b,
+		3cb420,
+		289315,
+		1a7309,
+	}
+}
+text {
+	object {
+		x=231
+		y=5
+		width=150
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Nordson Dage Mk4 NT Tube"
+}
+"message button" {
+	object {
+		x=429
+		y=8
+		width=100
+		height=20
+	}
+	control {
+		chan="$(P)$(R)kVOn"
+		clr=14
+		bclr=15
+	}
+	label="X-ray on"
+	press_msg="1"
+}
+"message button" {
+	object {
+		x=429
+		y=33
+		width=100
+		height=20
+	}
+	control {
+		chan="$(P)$(R)kVOn"
+		clr=14
+		bclr=20
+	}
+	label="X-ray off"
+	press_msg="0"
+}
+text {
+	object {
+		x=241
+		y=83
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Tube State"
+}
+"text update" {
+	object {
+		x=326
+		y=83
+		width=200
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TubeState_RBV"
+		clr=54
+		bclr=4
+	}
+	format="string"
+	limits {
+	}
+}
+text {
+	object {
+		x=480
+		y=814
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="State"
+}
+rectangle {
+	object {
+		x=146
+		y=839
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_Error"
+	}
+}
+text {
+	object {
+		x=9
+		y=839
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="ERROR"
+}
+rectangle {
+	object {
+		x=146
+		y=839
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_Error"
+	}
+}
+text {
+	object {
+		x=102
+		y=798
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Events"
+}
+rectangle {
+	object {
+		x=146
+		y=864
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_kV"
+	}
+}
+text {
+	object {
+		x=9
+		y=864
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="KV CHANGE"
+}
+rectangle {
+	object {
+		x=146
+		y=864
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_kV"
+	}
+}
+rectangle {
+	object {
+		x=146
+		y=889
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_Getter"
+	}
+}
+text {
+	object {
+		x=9
+		y=889
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="GETTER CHANGE"
+}
+rectangle {
+	object {
+		x=146
+		y=889
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_Getter"
+	}
+}
+rectangle {
+	object {
+		x=146
+		y=914
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_State"
+	}
+}
+text {
+	object {
+		x=9
+		y=914
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="XRAY STATE CHANGE"
+}
+rectangle {
+	object {
+		x=146
+		y=914
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_State"
+	}
+}
+rectangle {
+	object {
+		x=146
+		y=939
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_XRWarm"
+	}
+}
+text {
+	object {
+		x=9
+		y=939
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="XRAY WARMING CHANGE"
+}
+rectangle {
+	object {
+		x=146
+		y=939
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_XRWarm"
+	}
+}
+rectangle {
+	object {
+		x=328
+		y=865
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_kVArrive"
+	}
+}
+text {
+	object {
+		x=191
+		y=865
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="KV ARRIVED "
+}
+rectangle {
+	object {
+		x=328
+		y=865
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_kVArrive"
+	}
+}
+rectangle {
+	object {
+		x=328
+		y=890
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_Focus"
+	}
+}
+text {
+	object {
+		x=191
+		y=890
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="FOCUS STABLE"
+}
+rectangle {
+	object {
+		x=328
+		y=890
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_Focus"
+	}
+}
+rectangle {
+	object {
+		x=328
+		y=915
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_Cent"
+	}
+}
+text {
+	object {
+		x=191
+		y=915
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="CENTER COMPLETE"
+}
+rectangle {
+	object {
+		x=328
+		y=915
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_Cent"
+	}
+}
+rectangle {
+	object {
+		x=328
+		y=940
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_Single"
+	}
+}
+text {
+	object {
+		x=191
+		y=940
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="SINGLE CENTER "
+}
+rectangle {
+	object {
+		x=328
+		y=940
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_Single"
+	}
+}
+rectangle {
+	object {
+		x=328
+		y=965
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_Warm"
+	}
+}
+text {
+	object {
+		x=191
+		y=965
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="WARMING COMPLETE"
+}
+rectangle {
+	object {
+		x=328
+		y=965
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_Warm"
+	}
+}
+rectangle {
+	object {
+		x=146
+		y=964
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_WattsArrive"
+	}
+}
+text {
+	object {
+		x=9
+		y=964
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="WATTS ARRIVED"
+}
+rectangle {
+	object {
+		x=146
+		y=964
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_WattsArrive"
+	}
+}
+rectangle {
+	object {
+		x=328
+		y=840
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A>0"
+		chan="$(P)$(R)Evt_WattsMax"
+	}
+}
+text {
+	object {
+		x=191
+		y=840
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="WATTS MAXED"
+}
+rectangle {
+	object {
+		x=328
+		y=840
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=30
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Evt_WattsMax"
+	}
+}
+text {
+	object {
+		x=141
+		y=722
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Log Directory"
+}
+"text entry" {
+	object {
+		x=225
+		y=722
+		width=250
+		height=20
+	}
+	control {
+		chan="$(P)$(R)LogDir"
+		clr=14
+		bclr=51
+	}
+	format="string"
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=225
+		y=747
+		width=250
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)LogDir_RBV"
+		clr=54
+		bclr=4
+	}
+	format="string"
+	limits {
+	}
+}
+text {
+	object {
+		x=245
+		y=109
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Total Time kV On"
+}
+"text update" {
+	object {
+		x=370
+		y=109
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TotTimeOn_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=245
+		y=134
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Fil Time Above 40%"
+}
+"text update" {
+	object {
+		x=370
+		y=134
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)FilTimeOn_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=245
+		y=159
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Time On This Spot"
+}
+"text update" {
+	object {
+		x=370
+		y=159
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)SpotTimeOn_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=245
+		y=184
+		width=120
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Ion Pump On Time"
+}
+"text update" {
+	object {
+		x=370
+		y=184
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)IPTimeOn_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=245
+		y=208
+		width=120
+		height=19
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Tube Up Time"
+}
+"text update" {
+	object {
+		x=370
+		y=209
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TubeUpTime_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+"message button" {
+	object {
+		x=507
+		y=157
+		width=120
+		height=16
+	}
+	control {
+		chan="$(P)$(R)AutoCenter"
+		clr=14
+		bclr=51
+	}
+	label="AutoCenter"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=507
+		y=178
+		width=120
+		height=20
+	}
+	control {
+		chan="$(P)$(R)WarmStandard"
+		clr=14
+		bclr=51
+	}
+	label="Standard Warmup"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=507
+		y=203
+		width=120
+		height=20
+	}
+	control {
+		chan="$(P)$(R)Warm24"
+		clr=14
+		bclr=51
+	}
+	label="24 Hour Burn"
+	press_msg="1"
+	release_msg="0"
+}
+rectangle {
+	object {
+		x=605
+		y=853
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)TFMValid_RBV"
+	}
+}
+rectangle {
+	object {
+		x=605
+		y=853
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)TFMValid_RBV"
+	}
+}
+text {
+	object {
+		x=528
+		y=853
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="TFM VALID"
+}
+rectangle {
+	object {
+		x=605
+		y=878
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Maint_RBV"
+	}
+}
+rectangle {
+	object {
+		x=605
+		y=878
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)Maint_RBV"
+	}
+}
+text {
+	object {
+		x=528
+		y=878
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="MAINTENANCE"
+}
+rectangle {
+	object {
+		x=605
+		y=903
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)Error_RBV"
+	}
+}
+rectangle {
+	object {
+		x=605
+		y=903
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)Error_RBV"
+	}
+}
+text {
+	object {
+		x=528
+		y=903
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="ERROR"
+}
+rectangle {
+	object {
+		x=605
+		y=928
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)ContCent_RBV"
+	}
+}
+rectangle {
+	object {
+		x=605
+		y=928
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)ContCent_RBV"
+	}
+}
+text {
+	object {
+		x=528
+		y=928
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="CONT. CENT."
+}
+rectangle {
+	object {
+		x=605
+		y=953
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)AKRunning_RBV"
+	}
+}
+rectangle {
+	object {
+		x=605
+		y=953
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)AKRunning_RBV"
+	}
+}
+text {
+	object {
+		x=528
+		y=953
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="AUTOKNEE"
+}
+rectangle {
+	object {
+		x=488
+		y=854
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)kVDetect_RBV"
+	}
+}
+text {
+	object {
+		x=411
+		y=854
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="XRAYS"
+}
+rectangle {
+	object {
+		x=488
+		y=854
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)kVDetect_RBV"
+	}
+}
+rectangle {
+	object {
+		x=488
+		y=879
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)IPState_RBV"
+	}
+}
+text {
+	object {
+		x=411
+		y=879
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="ION PUMP"
+}
+rectangle {
+	object {
+		x=488
+		y=879
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)IPState_RBV"
+	}
+}
+text {
+	object {
+		x=411
+		y=904
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="AUTOCENTER"
+}
+rectangle {
+	object {
+		x=488
+		y=904
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)ACRunning_RBV"
+	}
+}
+rectangle {
+	object {
+		x=488
+		y=904
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)ACRunning_RBV"
+	}
+}
+text {
+	object {
+		x=411
+		y=929
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="TCC"
+}
+rectangle {
+	object {
+		x=488
+		y=929
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)TCC_RBV"
+	}
+}
+rectangle {
+	object {
+		x=488
+		y=929
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)TCC_RBV"
+	}
+}
+text {
+	object {
+		x=411
+		y=954
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="TFM"
+}
+rectangle {
+	object {
+		x=488
+		y=954
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)TFM_RBV"
+	}
+}
+rectangle {
+	object {
+		x=488
+		y=954
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)TFM_RBV"
+	}
+}
+text {
+	object {
+		x=10
+		y=324
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Voltage"
+}
+"text entry" {
+	object {
+		x=95
+		y=324
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)Voltage"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=160
+		y=325
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)Voltage_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=10
+		y=349
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Tube Current"
+}
+"text entry" {
+	object {
+		x=95
+		y=349
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)TubeCurrent"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=160
+		y=350
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TubeCurrent_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=160
+		y=300
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Setpoint"
+}
+"text update" {
+	object {
+		x=245
+		y=325
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)VoltageMeas_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=245
+		y=350
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TubeCurrentMeas_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=11
+		y=399
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Target Power"
+}
+"text entry" {
+	object {
+		x=96
+		y=399
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)TargetPower"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=161
+		y=399
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TargetPower_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=246
+		y=399
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TargetPowerMeas_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=13
+		y=423
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Max Power"
+}
+"text update" {
+	object {
+		x=98
+		y=423
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)MaxPower_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=13
+		y=446
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Filament"
+}
+"text entry" {
+	object {
+		x=98
+		y=446
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)Filament"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=163
+		y=446
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)Filament_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=248
+		y=446
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)FilamentVolt_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=13
+		y=471
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Center X1"
+}
+"text entry" {
+	object {
+		x=98
+		y=471
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)CentX1"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=163
+		y=471
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)CentX1_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=245
+		y=300
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Measured"
+}
+"text update" {
+	object {
+		x=248
+		y=471
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)CentX1Meas_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=13
+		y=496
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Center X2"
+}
+"text entry" {
+	object {
+		x=98
+		y=496
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)CentX2"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=163
+		y=496
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)CentX2_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=248
+		y=496
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)CentX2Meas_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=13
+		y=521
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Center Y1"
+}
+"text entry" {
+	object {
+		x=98
+		y=521
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)CentY1"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=163
+		y=521
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)CentY1_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=248
+		y=521
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)CentY1Meas_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=13
+		y=546
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Center Y2"
+}
+"text entry" {
+	object {
+		x=98
+		y=546
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)CentY2"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=163
+		y=546
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)CentY2_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=248
+		y=546
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)CentY2Meas_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=13
+		y=573
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Focus"
+}
+"text entry" {
+	object {
+		x=98
+		y=573
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)Focus"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=163
+		y=573
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)Focus_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=248
+		y=573
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)FocusMeas_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=13
+		y=598
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Spot Index"
+}
+"text entry" {
+	object {
+		x=98
+		y=598
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)SpotIndex"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=163
+		y=598
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)SpotIndex_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=11
+		y=374
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Target Current"
+}
+"text entry" {
+	object {
+		x=96
+		y=374
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)TargetCurrent"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=246
+		y=375
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TargetCurrentMeas_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=557
+		y=253
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)FilamentGlbl_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=253
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Filament Default"
+}
+"text update" {
+	object {
+		x=557
+		y=278
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)FocusStable_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=278
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Focus Stable"
+}
+"text update" {
+	object {
+		x=557
+		y=328
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)SupprMag_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=328
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Suppress Magnetics"
+}
+text {
+	object {
+		x=452
+		y=353
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Ion Pump Voltage"
+}
+"text update" {
+	object {
+		x=557
+		y=353
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)IonPumpVoltage_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=378
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Tube Vac (Torr)"
+}
+"text update" {
+	object {
+		x=557
+		y=378
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TubeVacuum_RBV"
+		clr=54
+		bclr=4
+	}
+	format="exponential"
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=403
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Tube Vac State"
+}
+"text update" {
+	object {
+		x=557
+		y=403
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TubeState_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=453
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Beam Efficiency"
+}
+"text update" {
+	object {
+		x=557
+		y=428
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)PCBTemp_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=428
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	"dynamic attribute" {
+		chan="$(P)$(R)BeamEff"
+	}
+	textix="Tube PCB Temp"
+}
+"text update" {
+	object {
+		x=557
+		y=453
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)BeamEff_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=478
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="TFM Grid Percent"
+}
+"text update" {
+	object {
+		x=557
+		y=478
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TFMGridPerc_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=503
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="TFM Grid Volt"
+}
+"text update" {
+	object {
+		x=557
+		y=503
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TFMGridVolt_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=528
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Target Clamp"
+}
+"text update" {
+	object {
+		x=557
+		y=528
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TargetClamp_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=553
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Default CC Mode"
+}
+"text update" {
+	object {
+		x=557
+		y=553
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)DefCCMode_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=578
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Inst. Target Current"
+}
+"text update" {
+	object {
+		x=557
+		y=578
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)InstTargCrnt_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+rectangle {
+	object {
+		x=223
+		y=1
+		width=162
+		height=22
+	}
+	"basic attribute" {
+		clr=14
+		fill="outline"
+	}
+}
+text {
+	object {
+		x=28
+		y=135
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Power Supply"
+}
+"text update" {
+	object {
+		x=113
+		y=135
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)HVPSU_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=28
+		y=160
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Firmware"
+}
+"text update" {
+	object {
+		x=113
+		y=160
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)FWVersion_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=28
+		y=185
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Heavy Base"
+}
+"text update" {
+	object {
+		x=113
+		y=185
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)HeavyBase_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=28
+		y=210
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Tube Type"
+}
+"text update" {
+	object {
+		x=113
+		y=210
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TubeType_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=26
+		y=12
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="DLL Version"
+}
+"text update" {
+	object {
+		x=111
+		y=12
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)DLLVer_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=26
+		y=37
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Serial Number"
+}
+"text update" {
+	object {
+		x=111
+		y=37
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)SerialNumber_RBV"
+		clr=54
+		bclr=4
+	}
+	format="string"
+	limits {
+	}
+}
+text {
+	object {
+		x=26
+		y=62
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="IP Address"
+}
+"text update" {
+	object {
+		x=111
+		y=62
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)IPAddress_RBV"
+		clr=54
+		bclr=4
+	}
+	format="string"
+	limits {
+	}
+}
+text {
+	object {
+		x=26
+		y=87
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Connected"
+}
+"text update" {
+	object {
+		x=111
+		y=87
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)Connected_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=26
+		y=112
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Interlock"
+}
+"text update" {
+	object {
+		x=111
+		y=112
+		width=100
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)Interlock_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=557
+		y=303
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)FocusMode_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=303
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Focus Mode"
+}
+text {
+	object {
+		x=452
+		y=603
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Warm State"
+}
+"text update" {
+	object {
+		x=557
+		y=603
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)WarmState_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=411
+		y=979
+		width=60
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="WARM RUNNING"
+}
+rectangle {
+	object {
+		x=488
+		y=979
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==1"
+		chan="$(P)$(R)WarmRunning_RBV"
+	}
+}
+rectangle {
+	object {
+		x=488
+		y=979
+		width=20
+		height=20
+	}
+	"basic attribute" {
+		clr=20
+		fill="outline"
+	}
+	"dynamic attribute" {
+		vis="calc"
+		calc="A==0"
+		chan="$(P)$(R)WarmRunning_RBV"
+	}
+}
+text {
+	object {
+		x=452
+		y=628
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="AutoKnee State"
+}
+"text update" {
+	object {
+		x=557
+		y=628
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)AKState_RBV"
+		clr=54
+		bclr=4
+	}
+	format="string"
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=653
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="AutoKnee Percent"
+}
+"text update" {
+	object {
+		x=557
+		y=653
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)AKState_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}
+text {
+	object {
+		x=452
+		y=678
+		width=100
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="AutoKnee Result"
+}
+"text update" {
+	object {
+		x=557
+		y=678
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)AKResult_RBV"
+		clr=54
+		bclr=4
+	}
+	format="string"
+	limits {
+	}
+}
+composite {
+	object {
+		x=536
+		y=22
+		width=60
+		height=23
+	}
+	"composite name"=""
+	children {
+		text {
+			object {
+				x=536
+				y=22
+				width=60
+				height=23
+			}
+			"basic attribute" {
+				clr=20
+			}
+			"dynamic attribute" {
+				vis="calc"
+				calc="A==1"
+				chan="$(P)$(R)kVDetect_RBV"
+			}
+			textix="XRAYS ON!"
+		}
+		text {
+			object {
+				x=536
+				y=22
+				width=60
+				height=23
+			}
+			"basic attribute" {
+				clr=15
+			}
+			"dynamic attribute" {
+				vis="calc"
+				calc="A==0"
+				chan="$(P)$(R)kVDetect_RBV"
+			}
+			textix="XRAYS OFF"
+		}
+	}
+}
+"message button" {
+	object {
+		x=507
+		y=72
+		width=120
+		height=20
+	}
+	control {
+		chan="$(P)$(R)TCC"
+		clr=14
+		bclr=51
+	}
+	label="TCC"
+	press_msg="1"
+	release_msg="0"
+}
+"message button" {
+	object {
+		x=507
+		y=97
+		width=120
+		height=20
+	}
+	control {
+		chan="$(P)$(R)TFM"
+		clr=14
+		bclr=51
+	}
+	label="TFM"
+	press_msg="1"
+	release_msg="0"
+}
+"related display" {
+	object {
+		x=507
+		y=122
+		width=121
+		height=30
+	}
+	display[0] {
+		name="autoknee.adl"
+		args="P=$(P),R=$(R)"
+	}
+	clr=14
+	bclr=51
+	label="  AutoKnee"
+}
+text {
+	object {
+		x=13
+		y=623
+		width=80
+		height=20
+	}
+	"basic attribute" {
+		clr=14
+	}
+	textix="Tube Timeout"
+}
+"text entry" {
+	object {
+		x=98
+		y=623
+		width=60
+		height=20
+	}
+	control {
+		chan="$(P)$(R)TubeTimeout"
+		clr=14
+		bclr=51
+	}
+	limits {
+	}
+}
+"text update" {
+	object {
+		x=163
+		y=623
+		width=80
+		height=20
+	}
+	monitor {
+		chan="$(P)$(R)TubeTimeout_RBV"
+		clr=54
+		bclr=4
+	}
+	limits {
+	}
+}

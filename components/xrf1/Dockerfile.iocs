@@ -1,0 +1,21 @@
+ARG SIGRAY_BASE_TAG
+
+FROM sigray/iocs:$SIGRAY_BASE_TAG AS variation
+
+ARG EPICS_CA_SERVER_PORT=8100
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+WORKDIR /opt/epics/synApps/iocs/xrf1/
+
+COPY --chown=sigray:sigray Optics.h xrf1App/src
+COPY --chown=sigray:sigray opticstracker.st xrf1App/src
+
+RUN make clean && make -j
+
+WORKDIR /opt/epics/synApps/iocs/xrf1/iocBoot/iocxrf1
+
+# Prevent host file permission issues by making the IOC folder be owned by user sigray and logging in as user sigray
+RUN chown -R sigray:sigray /opt/epics/synApps/iocs
+
+USER sigray

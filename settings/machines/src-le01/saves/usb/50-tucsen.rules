@@ -1,0 +1,4 @@
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="5453", ATTRS{idProduct}=="e408", GROUP="sigray", MODE="0666"
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="5453", ATTRS{idProduct}=="e404", GROUP="sigray", MODE="0666"
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="5453", ATTRS{idProduct}=="6404", GROUP="sigray", MODE="0666"
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="5453", ATTRS{idProduct}=="e422", GROUP="sigray", MODE="0666"

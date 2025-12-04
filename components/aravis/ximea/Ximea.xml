@@ -1,0 +1,4418 @@
+<?xml version="1.0"?>
+<!--XIMEA product model name:MC124CG-SY-->
+<RegisterDescription xmlns="http://www.genicam.org/GenApi/Version_1_1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.genicam.org/GenApi/Version_1_1         http://www.emva.org/cms/upload/Standards/GenICam_Downloads/GenApiSchema_Version_1_1.xsd" ModelName="xiAPI" VendorName="XIMEA" ToolTip="xiAPI Camera Interface" StandardNameSpace="None" SchemaMajorVersion="1" SchemaMinorVersion="1" SchemaSubMinorVersion="1" MajorVersion="02" MinorVersion="31" SubMinorVersion="1" ProductGuid="4475E586-4038-41e2-B0E5-3247876BC976" VersionGuid="847E6651-ACD9-40a0-8EBA-816B09BD31E7">
+  <Group Comment="RootCategory">
+    <Category Name="Root">
+      <ToolTip>Root category</ToolTip>
+      <DisplayName>Camera Features</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pFeature>DeviceControl</pFeature>
+      <pFeature>ImageFormatControl</pFeature>
+      <pFeature>AcquisitionControl</pFeature>
+      <pFeature>DigitalIOControl</pFeature>
+      <pFeature>CounterAndTimerControl</pFeature>
+      <pFeature>AnalogControl</pFeature>
+      <pFeature>LUTControl</pFeature>
+      <pFeature>TransportLayerControl</pFeature>
+      <pFeature>UserSetControl</pFeature>
+      <pFeature>LEDControl</pFeature>
+    </Category>
+  </Group>
+  <Group Comment="Subcategories">
+    <Category Name="DeviceControl" NameSpace="Standard">
+      <ToolTip>Features for device information and control</ToolTip>
+      <Description>Category of features for device information and control</Description>
+      <DisplayName>Device Control</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pFeature>DeviceModelName</pFeature>
+      <pFeature>DeviceFirmwareVersion</pFeature>
+      <pFeature>DeviceID</pFeature>
+      <pFeature>DeviceUserID</pFeature>
+      <pFeature>DeviceTemperatureSelector</pFeature>
+      <pFeature>DeviceTemperature</pFeature>
+      <pFeature>TLParamsLocked</pFeature>
+      <pFeature>DeviceReset</pFeature>
+      <pFeature>DeviceLinkThroughputLimitMode</pFeature>
+      <pFeature>DeviceLinkThroughputLimit</pFeature>
+      <pFeature>TestPendingAck</pFeature>
+      <pFeature>TimeStamp</pFeature>
+      <pFeature>DeviceVersion</pFeature>
+      <pFeature>DeviceSerialNumber</pFeature>
+      <pFeature>SensorOutputChannelCount</pFeature>
+      <pFeature>DeviceUnitSelector</pFeature>
+      <pFeature>DeviceUnitRegisterSelector</pFeature>
+      <pFeature>DeviceUnitRegister</pFeature>
+      <pFeature>DeviceFirmwareVersionSelector</pFeature>
+      <pFeature>DeviceStatus</pFeature>
+      <pFeature>DeviceInitToDefaults</pFeature>
+      <pFeature>SensorBlackLevelOffsetRaw</pFeature>
+    </Category>
+    <Category Name="ImageFormatControl" NameSpace="Standard">
+      <ToolTip>Features controlling image format</ToolTip>
+      <Description>Category of features controlling image format</Description>
+      <DisplayName>Image Format Control</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pFeature>SensorWidth</pFeature>
+      <pFeature>SensorHeight</pFeature>
+      <pFeature>Width</pFeature>
+      <pFeature>Height</pFeature>
+      <pFeature>PixelFormat</pFeature>
+      <pFeature>BinningHorizontal</pFeature>
+      <pFeature>BinningVertical</pFeature>
+      <pFeature>DecimationHorizontal</pFeature>
+      <pFeature>DecimationVertical</pFeature>
+      <pFeature>OffsetX</pFeature>
+      <pFeature>OffsetY</pFeature>
+      <pFeature>TestPattern</pFeature>
+      <pFeature>DeviceModeID</pFeature>
+      <pFeature>SensorBitDepth</pFeature>
+      <pFeature>TestPatternGeneratorSelector</pFeature>
+      <pFeature>BinningSelector</pFeature>
+      <pFeature>DecimationSelector</pFeature>
+      <pFeature>ImageAbsoluteOffsetX</pFeature>
+      <pFeature>ImageAbsoluteOffsetY</pFeature>
+      <pFeature>SensorShutterMode</pFeature>
+      <pFeature>ReverseX</pFeature>
+      <pFeature>ReverseY</pFeature>
+      <pFeature>WidthMax</pFeature>
+      <pFeature>BinningHorizontalPattern</pFeature>
+      <pFeature>BinningVerticalPattern</pFeature>
+      <pFeature>DecimationHorizontalPattern</pFeature>
+      <pFeature>DecimationVerticalPattern</pFeature>
+      <pFeature>HeightMax</pFeature>
+      <pFeature>BinningHorizontalMode</pFeature>
+      <pFeature>BinningVerticalMode</pFeature>
+    </Category>
+    <Category Name="AcquisitionControl" NameSpace="Standard">
+      <ToolTip>Features for acquisition and trigger control</ToolTip>
+      <Description>Category of features for acquisition and trigger control.</Description>
+      <DisplayName>Acquisition Control</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pFeature>AcquisitionMode</pFeature>
+      <pFeature>AcquisitionStart</pFeature>
+      <pFeature>AcquisitionStop</pFeature>
+      <pFeature>ExposureMode</pFeature>
+      <pFeature>ExposureTime</pFeature>
+      <pFeature>TriggerSelector</pFeature>
+      <pFeature>TriggerMode</pFeature>
+      <pFeature>TriggerSoftware</pFeature>
+      <pFeature>TriggerSource</pFeature>
+      <pFeature>TriggerActivation</pFeature>
+      <pFeature>AcquisitionFrameRate</pFeature>
+      <pFeature>AcquisitionBurstFrameCount</pFeature>
+      <pFeature>AcquisitionTimingMode</pFeature>
+      <pFeature>AcquisitionFrameCount</pFeature>
+      <pFeature>TriggerOverlap</pFeature>
+      <pFeature>AcquisitionAbort</pFeature>
+      <pFeature>ExposureBurstCount</pFeature>
+      <pFeature>AcquisitionStatus</pFeature>
+      <pFeature>AcquisitionStatusSelector</pFeature>
+      <pFeature>TriggerDelay</pFeature>
+      <pFeature>SensorLinePeriod</pFeature>
+    </Category>
+    <Category Name="DigitalIOControl" NameSpace="Standard">
+      <ToolTip>Features controlling the digital I/O lines</ToolTip>
+      <Description>Category of features controlling the digital I/O lines.</Description>
+      <DisplayName>Digital I/O Control</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pFeature>LineSelector</pFeature>
+      <pFeature>LineMode</pFeature>
+      <pFeature>LineInverter</pFeature>
+      <pFeature>LineStatus</pFeature>
+      <pFeature>LineSource</pFeature>
+      <pFeature>LineFormat</pFeature>
+      <pFeature>UserOutputSelector</pFeature>
+      <pFeature>UserOutputValue</pFeature>
+      <pFeature>LineStatusAll</pFeature>
+      <pFeature>UserOutputValueAll</pFeature>
+      <pFeature>UserOutputValueAllMask</pFeature>
+      <pFeature>LineDebounceTimeRisingEdge</pFeature>
+      <pFeature>LineDebounceTimeFallingEdge</pFeature>
+    </Category>
+    <Category Name="CounterAndTimerControl" NameSpace="Standard">
+      <ToolTip>Features controlling counters and timers</ToolTip>
+      <Description>Category of features controlling counters and timers.</Description>
+      <DisplayName>Counter and Timer Control</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pFeature>TimestampResetSource</pFeature>
+      <pFeature>TimestampResetMode</pFeature>
+      <pFeature>TimestampReset</pFeature>
+      <pFeature>TimestampResetSourceInvert</pFeature>
+    </Category>
+    <Category Name="AnalogControl" NameSpace="Standard">
+      <ToolTip>Features controlling analog characteristics of the video signal</ToolTip>
+      <Description>Category of features controlling analog characteristics of the video signal.</Description>
+      <DisplayName>Analog Control</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pFeature>GainSelector</pFeature>
+      <pFeature>Gain</pFeature>
+    </Category>
+    <Category Name="LUTControl" NameSpace="Standard">
+      <ToolTip>Look-up table (LUT) control features</ToolTip>
+      <Description>Category of look-up table (LUT) control features.</Description>
+      <DisplayName>LUT Control</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pFeature>LUTEnable</pFeature>
+      <pFeature>LUTIndex</pFeature>
+      <pFeature>LUTValue</pFeature>
+    </Category>
+    <Category Name="TransportLayerControl" NameSpace="Standard">
+      <ToolTip>Transport layer specific features</ToolTip>
+      <Description>Category of transport layer specifica features.</Description>
+      <DisplayName>Transport Layer Control</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pFeature>PayloadSize</pFeature>
+    </Category>
+    <Category Name="UserSetControl" NameSpace="Standard">
+      <ToolTip>Features controlling user sets</ToolTip>
+      <Description>Category of features controlling user sets.</Description>
+      <DisplayName>User Sets</DisplayName>
+      <Visibility>Beginner</Visibility>
+    </Category>
+    <Category Name="LEDControl" NameSpace="Custom">
+      <ToolTip>LED Function Control</ToolTip>
+      <Description>Category of features controlling camera signalling LEDs.</Description>
+      <DisplayName>LED Function Control</DisplayName>
+      <Visibility>Beginner</Visibility>
+    </Category>
+  </Group>
+  <Group Comment="DeviceControl feature list">
+    <String Name="DeviceModelName" NameSpace="Standard">
+      <ToolTip>Indicates the model name of the device</ToolTip>
+      <Description>This is a read only element. It is a text description that indicates the model name of the device.</Description>
+      <DisplayName>Model Name</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>DeviceModelNameReg</pValue>
+    </String>
+    <String Name="DeviceFirmwareVersion" NameSpace="Standard">
+      <ToolTip>Indicates the version of the device</ToolTip>
+      <Description>This is a read only element. It is a string that indicates the version of the device</Description>
+      <DisplayName>Device Firmware Version</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>DeviceFirmwareVersionReg</pValue>
+    </String>
+    <String Name="DeviceID" NameSpace="Standard">
+      <ToolTip>A unique identifier for the device such as a serial number or a GUID</ToolTip>
+      <Description>This is a read only element. It is a string that provides a unique identifier for the device such as a serial number or a GUID.</Description>
+      <DisplayName>Device ID</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>DeviceIDReg</pValue>
+    </String>
+    <String Name="DeviceUserID" NameSpace="Standard">
+      <ToolTip>A device ID that is user programmable</ToolTip>
+      <Description>Custom device ID to be set by user.</Description>
+      <DisplayName>Device User ID</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>DeviceUserIDReg</pValue>
+    </String>
+    <Enumeration Name="DeviceTemperatureSelector" NameSpace="Custom">
+      <ToolTip>Lists the temperature sources available for readout</ToolTip>
+      <Description>Lists the temperature sources available for readout</Description>
+      <DisplayName>Temperature Selector</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="SensorBoard" NameSpace="Custom">
+        <ToolTip>Temperature on sensor board</ToolTip>
+        <Description>Temperature on sensor board</Description>
+        <DisplayName>SensorBoard</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <EnumEntry Name="ImageSensorDieRaw" NameSpace="Custom">
+        <ToolTip>Raw temperature of image sensor die (not calibrated)</ToolTip>
+        <Description>Raw temperature of image sensor die (not calibrated)</Description>
+        <DisplayName>ImageSensorDieRaw</DisplayName>
+        <Value>4</Value>
+      </EnumEntry>
+      <pValue>DeviceTemperatureSelectorReg</pValue>
+    </Enumeration>
+    <Float Name="DeviceTemperature" NameSpace="Custom">
+      <ToolTip>Shows the current temperature of the selected target in degrees celcius</ToolTip>
+      <Description>Shows the current temperature of the selected target in degrees celcius</Description>
+      <DisplayName>Temperature</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>DeviceTemperatureReg</pValue>
+    </Float>
+    <Integer Name="TLParamsLocked" NameSpace="Standard">
+      <ToolTip>Used by the Transport Layer to prevent critical features changes during acquisition.</ToolTip>
+      <Description>Used by the Transport Layer to prevent critical features changes during acquisition.</Description>
+      <DisplayName>TLParamsLocked</DisplayName>
+      <Visibility>Invisible</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>TLParamsLockedReg</pValue>
+      <Representation>PureNumber</Representation>
+    </Integer>
+    <Command Name="DeviceReset" NameSpace="Standard">
+      <ToolTip>Resets the device to its power up state.</ToolTip>
+      <Description>Resets the device to its power up state.</Description>
+      <DisplayName>Device Reset</DisplayName>
+      <Visibility>Guru</Visibility>
+      <ImposedAccessMode>WO</ImposedAccessMode>
+      <pValue>DeviceResetReg</pValue>
+      <CommandValue>1</CommandValue>
+    </Command>
+    <Enumeration Name="DeviceLinkThroughputLimitMode" NameSpace="Standard">
+      <ToolTip>Controls if the DeviceLinkThroughputLimit is active</ToolTip>
+      <Description>Controls if the DeviceLinkThroughputLimit is active</Description>
+      <DisplayName>DeviceLinkThroughputLimitMode</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="Off" NameSpace="Standard">
+        <ToolTip>DeviceLinkThroughputLimit is disabled</ToolTip>
+        <Description>DeviceLinkThroughputLimit is disabled</Description>
+        <DisplayName>DeviceLinkThroughputLimit is disabled</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="On" NameSpace="Standard">
+        <ToolTip>DeviceLinkThroughputLimit is enabled</ToolTip>
+        <Description>DeviceLinkThroughputLimit is enabled</Description>
+        <DisplayName>DeviceLinkThroughputLimit is enabled</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <pValue>DeviceLinkThroughputLimitModeReg</pValue>
+    </Enumeration>
+    <Integer Name="DeviceLinkThroughputLimit" NameSpace="Standard">
+      <ToolTip>Limits the maximum bandwidth (in Bytes per second) of the data that will be streamed out by the device on the selected Link. If necessary, delays will be uniformly inserted between transport layer packets in order to control the peak bandwidth.</ToolTip>
+      <Description>Limits the maximum bandwidth (in Bytes per second) of the data that will be streamed out by the device on the selected Link. If necessary, delays will be uniformly inserted between transport layer packets in order to control the peak bandwidth.</Description>
+      <DisplayName>DeviceLinkThroughputLimit</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsAvailable>DeviceLinkThroughputLimit_AvailCalc</pIsAvailable>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>DeviceLinkThroughputLimitReg</pValue>
+      <pMin>DeviceLinkThroughputLimitRangeMinReg</pMin>
+      <pMax>DeviceLinkThroughputLimitRangeMaxReg</pMax>
+      <Representation>PureNumber</Representation>
+    </Integer>
+    <IntSwissKnife Name="DeviceLinkThroughputLimit_AvailCalc" NameSpace="Custom"><Visibility>Invisible</Visibility><pVariable Name="DEVLINKTHRMODE">DeviceLinkThroughputLimitModeReg</pVariable><Formula><![CDATA[DEVLINKTHRMODE=1]]></Formula></IntSwissKnife>
+    <Integer Name="TestPendingAck" NameSpace="Standard">
+      <ToolTip>On write, the device waits a time period of TestPendingAck ms before acknowledging the write.</ToolTip>
+      <Description>On write, the device waits a time period of TestPendingAck ms before acknowledging the write.</Description>
+      <DisplayName>TestPendingAck</DisplayName>
+      <Visibility>Invisible</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>TestPendingAckReg</pValue>
+    </Integer>
+    <Integer Name="TimeStamp" NameSpace="Custom">
+      <ToolTip>Current value of the device timestamp counter</ToolTip>
+      <Description>Current value of the device timestamp counter</Description>
+      <DisplayName>Time Stamp</DisplayName>
+      <Visibility>Guru</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>TimeStampReg</pValue>
+      <Representation>Linear</Representation>
+    </Integer>
+    <String Name="DeviceVersion" NameSpace="Standard">
+      <ToolTip>Indicates the version of device (hardware)</ToolTip>
+      <Description>This is a read only element. It indicates if the device hardware version</Description>
+      <DisplayName>Device Version</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>DeviceVersionReg</pValue>
+    </String>
+    <String Name="DeviceSerialNumber" NameSpace="Standard">
+      <ToolTip>Serial number of device</ToolTip>
+      <Description>Serial number of device</Description>
+      <DisplayName>Device Serial Number</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>DeviceSerialNumberReg</pValue>
+    </String>
+    <Integer Name="SensorOutputChannelCount" NameSpace="Custom">
+      <ToolTip>Number of digital data output channels from sensor used</ToolTip>
+      <Description>Number of digital data output channels from sensor used</Description>
+      <DisplayName>SensorOutputChannelCount</DisplayName>
+      <Visibility>Guru</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>SensorOutputChannelCountReg</pValue>
+      <pMin>SensorOutputChannelCountRangeMinReg</pMin>
+      <pMax>SensorOutputChannelCountRangeMaxReg</pMax>
+      <pInc>SensorOutputChannelCountRangeIncReg</pInc>
+    </Integer>
+    <Enumeration Name="DeviceUnitSelector" NameSpace="Custom">
+      <ToolTip>Selects unit on device</ToolTip>
+      <Description>This enumeration selects unit on device</Description>
+      <DisplayName>Device Unit Selector</DisplayName>
+      <Visibility>Invisible</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Sensor1" NameSpace="Custom">
+        <ToolTip>First sensor on device</ToolTip>
+        <Description>First sensor on device</Description>
+        <DisplayName>Sensor1</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="FPGA1" NameSpace="Custom">
+        <ToolTip>First FPGA on device</ToolTip>
+        <Description>First FPGA on device</Description>
+        <DisplayName>FPGA1</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <EnumEntry Name="SAL" NameSpace="Custom">
+        <ToolTip>SAL module in API</ToolTip>
+        <Description>SAL module in API</Description>
+        <DisplayName>SAL</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <EnumEntry Name="SCM" NameSpace="Custom">
+        <ToolTip>Sensor Correction Module in API</ToolTip>
+        <Description>Sensor Correction Module in API</Description>
+        <DisplayName>SCM</DisplayName>
+        <Value>4</Value>
+      </EnumEntry>
+      <EnumEntry Name="DAL" NameSpace="Custom">
+        <ToolTip>DAL module in API</ToolTip>
+        <Description>DAL module in API</Description>
+        <DisplayName>DAL</DisplayName>
+        <Value>3</Value>
+      </EnumEntry>
+      <EnumEntry Name="FGenTL" NameSpace="Custom">
+        <ToolTip>FGenTL interface in API</ToolTip>
+        <Description>FGenTL interface in API</Description>
+        <DisplayName>FGenTL</DisplayName>
+        <Value>5</Value>
+      </EnumEntry>
+      <EnumEntry Name="MCU1" NameSpace="Custom">
+        <ToolTip>MCU1 interface in API</ToolTip>
+        <Description>MCU1 interface in API</Description>
+        <DisplayName>MCU1</DisplayName>
+        <Value>6</Value>
+      </EnumEntry>
+      <EnumEntry Name="MCU2" NameSpace="Custom">
+        <ToolTip>MCU2 interface in API</ToolTip>
+        <Description>MCU2 interface in API</Description>
+        <DisplayName>MCU2</DisplayName>
+        <Value>7</Value>
+      </EnumEntry>
+      <EnumEntry Name="CHF" NameSpace="Custom">
+        <ToolTip>CHF interface in API</ToolTip>
+        <Description>CHF interface in API</Description>
+        <DisplayName>CHF</DisplayName>
+        <Value>8</Value>
+      </EnumEntry>
+      <pValue>DeviceUnitSelectorReg</pValue>
+    </Enumeration>
+    <Integer Name="DeviceUnitRegisterSelector" NameSpace="Custom">
+      <ToolTip>Selects register of device unit</ToolTip>
+      <Description>This enumeration selects register of device unit</Description>
+      <DisplayName>Device Unit Register Selector</DisplayName>
+      <Visibility>Invisible</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>DeviceUnitRegisterSelectorReg</pValue>
+    </Integer>
+    <Integer Name="DeviceUnitRegister" NameSpace="Custom">
+      <ToolTip>Sets/gets register value of device unit</ToolTip>
+      <Description>This enumeration sets/gets register value of device unit</Description>
+      <DisplayName>Device Unit Register</DisplayName>
+      <Visibility>Invisible</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>DeviceUnitRegisterReg</pValue>
+      <pMin>DeviceUnitRegisterRangeMinReg</pMin>
+      <pMax>DeviceUnitRegisterRangeMaxReg</pMax>
+    </Integer>
+    <Enumeration Name="DeviceFirmwareVersionSelector" NameSpace="Custom">
+      <ToolTip>Lists the device units which contain firmware</ToolTip>
+      <Description>Lists the device units which contain firmware</Description>
+      <DisplayName>Device Firmware Version Selector</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="FPGA1" NameSpace="Custom">
+        <ToolTip>Firmware version of FPGA1</ToolTip>
+        <Description>Firmware version of FPGA1</Description>
+        <DisplayName>FPGA1</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="MCU1" NameSpace="Custom">
+        <ToolTip>Firmware version of MCU1</ToolTip>
+        <Description>Firmware version of MCU1</Description>
+        <DisplayName>MCU1</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <EnumEntry Name="MCU2" NameSpace="Custom">
+        <ToolTip>Firmware version of MCU2</ToolTip>
+        <Description>Firmware version of MCU2</Description>
+        <DisplayName>MCU2</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <pValue>DeviceFirmwareVersionSelectorReg</pValue>
+    </Enumeration>
+    <Integer Name="DeviceStatus" NameSpace="Custom">
+      <ToolTip>Reads the state of the device.</ToolTip>
+      <Description>Reads the state of the device.</Description>
+      <DisplayName>Reads the state of the device.</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>DeviceStatusReg</pValue>
+      <Representation>PureNumber</Representation>
+    </Integer>
+    <Command Name="DeviceInitToDefaults" NameSpace="Standard">
+      <ToolTip>Resets the device to defaults.</ToolTip>
+      <Description>Resets the device to defaults.</Description>
+      <DisplayName>Device Init to Defaults</DisplayName>
+      <Visibility>Guru</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>WO</ImposedAccessMode>
+      <pValue>DeviceInitToDefaultsReg</pValue>
+      <CommandValue>1</CommandValue>
+    </Command>
+    <Integer Name="SensorBlackLevelOffsetRaw" NameSpace="Custom">
+      <ToolTip>Access to sensor black leve offset control</ToolTip>
+      <Description>This value sets the sensor black level offset</Description>
+      <DisplayName>SensorBlackLevelOffsetRaw</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>SensorBlackLevelOffsetRawReg</pValue>
+      <Representation>Linear</Representation>
+    </Integer>
+  </Group>
+  <Group Comment="ImageFormatControl feature list">
+    <Integer Name="SensorWidth" NameSpace="Standard">
+      <ToolTip>Indicates the width of the camera</ToolTip>
+      <Description>This is a read only element. It is an integer that indicates the actual width of the camera</Description>
+      <DisplayName>Sensor Width</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>SensorWidthReg</pValue>
+      <pMin>SensorWidthRangeMinReg</pMin>
+      <pMax>SensorWidthRangeMaxReg</pMax>
+      <pInc>SensorWidthRangeIncReg</pInc>
+      <Representation>PureNumber</Representation>
+    </Integer>
+    <Integer Name="SensorHeight" NameSpace="Standard">
+      <ToolTip>Indicates the height of the camera</ToolTip>
+      <Description>This is a read only element. It is an integer that indicates the actual height of the camera</Description>
+      <DisplayName>Sensor Height</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>SensorHeightReg</pValue>
+      <pMin>SensorHeightRangeMinReg</pMin>
+      <pMax>SensorHeightRangeMaxReg</pMax>
+      <pInc>SensorHeightRangeIncReg</pInc>
+      <Representation>PureNumber</Representation>
+    </Integer>
+    <Integer Name="Width" NameSpace="Standard">
+      <ToolTip>Sets the width of the area of interest in pixels</ToolTip>
+      <Description>This value sets the width of the area of interest in pixels.</Description>
+      <DisplayName>Width</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>WidthReg</pValue>
+      <pMin>WidthRangeMinReg</pMin>
+      <pMax>WidthRangeMaxReg</pMax>
+      <pInc>WidthRangeIncReg</pInc>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Integer Name="Height" NameSpace="Standard">
+      <ToolTip>Sets the height of the area of interest in pixels</ToolTip>
+      <Description>This value sets the height of the area of interest in pixels.</Description>
+      <DisplayName>Height</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>HeightReg</pValue>
+      <pMin>HeightRangeMinReg</pMin>
+      <pMax>HeightRangeMaxReg</pMax>
+      <pInc>HeightRangeIncReg</pInc>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Enumeration Name="PixelFormat" NameSpace="Standard">
+      <ToolTip>Sets the format of the pixel data transmitted for acquired images</ToolTip>
+      <Description>This enumeration sets the format of the pixel data transmitted for acquired images. </Description>
+      <DisplayName>Pixel Format</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="BayerBG10" NameSpace="Standard">
+        <ToolTip>Pixel format 'Bayer BG 10'</ToolTip>
+        <Description>Pixel format 'Bayer BG 10'</Description>
+        <DisplayName>Bayer BG 10</DisplayName>
+        <Value>0x0110000F</Value>
+      </EnumEntry>
+      <EnumEntry Name="BayerBG10p" NameSpace="Standard">
+        <ToolTip>Pixel format 10bit packed (4 pixels in 5 bytes)</ToolTip>
+        <Description>Pixel format 10bit packed (4 pixels in 5 bytes)</Description>
+        <DisplayName>Bayer BG 10 packed</DisplayName>
+        <Value>0x010A0052</Value>
+      </EnumEntry>
+      <EnumEntry Name="BayerBG12" NameSpace="Standard">
+        <ToolTip>Pixel format </ToolTip>
+        <Description>Pixel format </Description>
+        <DisplayName>Bayer BG 12</DisplayName>
+        <Value>0x01100013</Value>
+      </EnumEntry>
+      <EnumEntry Name="BayerBG12p" NameSpace="Standard">
+        <ToolTip>Pixel format 12bit packed (2 pixels in 3 bytes)</ToolTip>
+        <Description>Pixel format 12bit packed (2 pixels in 3 bytes)</Description>
+        <DisplayName>Bayer BG 12 packed</DisplayName>
+        <Value>0x010C0053</Value>
+      </EnumEntry>
+      <EnumEntry Name="BayerBG8" NameSpace="Standard">
+        <ToolTip>Pixel format 'Bayer BG 8'</ToolTip>
+        <Description>Pixel format 'Bayer BG 8'</Description>
+        <DisplayName>Bayer BG 8</DisplayName>
+        <Value>0x0108000B</Value>
+      </EnumEntry>
+      <pValue>PixelFormatReg</pValue>
+    </Enumeration>
+    <Integer Name="BinningHorizontal" NameSpace="Standard">
+      <ToolTip>Sets the horizontal binning value</ToolTip>
+      <Description>This value sets the horizontal binning value.</Description>
+      <DisplayName>Horizontal Binning</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>BinningHorizontalReg</pValue>
+      <pMin>BinningHorizontalRangeMinReg</pMin>
+      <pMax>BinningHorizontalRangeMaxReg</pMax>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Integer Name="BinningVertical" NameSpace="Standard">
+      <ToolTip>Sets the vertical binning value</ToolTip>
+      <Description>This value sets the vertical binning value.</Description>
+      <DisplayName>Vertical Binning</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>BinningVerticalReg</pValue>
+      <pMin>BinningVerticalRangeMinReg</pMin>
+      <pMax>BinningVerticalRangeMaxReg</pMax>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Integer Name="DecimationHorizontal" NameSpace="Standard">
+      <ToolTip>Sets the horizontal decimation value</ToolTip>
+      <Description>This value sets the horizontal decimation value.</Description>
+      <DisplayName>Horizontal Decimation</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>DecimationHorizontalReg</pValue>
+      <pMin>DecimationHorizontalRangeMinReg</pMin>
+      <pMax>DecimationHorizontalRangeMaxReg</pMax>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Integer Name="DecimationVertical" NameSpace="Standard">
+      <ToolTip>Sets the vertical decimation value</ToolTip>
+      <Description>This value sets the vertical decimation value.</Description>
+      <DisplayName>Vertical Decimation</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>DecimationVerticalReg</pValue>
+      <pMin>DecimationVerticalRangeMinReg</pMin>
+      <pMax>DecimationVerticalRangeMaxReg</pMax>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Integer Name="OffsetX" NameSpace="Standard">
+      <ToolTip>Sets the X offset (left offset) of the area of interest in pixels</ToolTip>
+      <Description>This value sets the X offset (left offset) for the area of interest in pixels.</Description>
+      <DisplayName>X Offset</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>OffsetXReg</pValue>
+      <pMin>OffsetXRangeMinReg</pMin>
+      <pMax>OffsetXRangeMaxReg</pMax>
+      <pInc>OffsetXRangeIncReg</pInc>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Integer Name="OffsetY" NameSpace="Standard">
+      <ToolTip>Sets the Y offset (top offset) of the area of interest in pixels</ToolTip>
+      <Description>This value sets the Y offset (top offset) for the area of interest in pixels.</Description>
+      <DisplayName>Y Offset</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>OffsetYReg</pValue>
+      <pMin>OffsetYRangeMinReg</pMin>
+      <pMax>OffsetYRangeMaxReg</pMax>
+      <pInc>OffsetYRangeIncReg</pInc>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Enumeration Name="TestPattern" NameSpace="Standard">
+      <ToolTip>Selects the type of test pattern</ToolTip>
+      <Description>Selects the type of test pattern that is generated by the device as image source</Description>
+      <DisplayName>Test Pattern</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Off" NameSpace="Standard">
+        <ToolTip>Image is coming from the sensor</ToolTip>
+        <Description>Image is coming from the sensor</Description>
+        <DisplayName>Off</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="GreyHorizontalRamp" NameSpace="Standard">
+        <ToolTip>Select test pattern - Grey Horizontal Ramp</ToolTip>
+        <Description>Image is filled horizontally with an image that goes from the darkest possible value to the brightest</Description>
+        <DisplayName>GreyHorizontalRamp</DisplayName>
+        <Value>3</Value>
+      </EnumEntry>
+      <EnumEntry Name="DeviceSpecific_Counter" NameSpace="Custom">
+        <ToolTip>128 bit counter</ToolTip>
+        <Description>128 bit counter</Description>
+        <DisplayName>DeviceSpecific_Counter</DisplayName>
+        <Value>11</Value>
+      </EnumEntry>
+      <pValue>TestPatternReg</pValue>
+    </Enumeration>
+    <Integer Name="DeviceModeID" NameSpace="Custom">
+      <ToolTip>Gets current device mode ID</ToolTip>
+      <Description>This enumeration gets current device mode ID</Description>
+      <DisplayName>Device Mode ID</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>DeviceModeIDReg</pValue>
+    </Integer>
+    <Integer Name="SensorBitDepth" NameSpace="Custom">
+      <ToolTip>Sets the Sensor Bit Depth</ToolTip>
+      <Description>Sensor Bit Depth provided by the analog to digital converter</Description>
+      <DisplayName>Sensor Bit Depth</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>SensorBitDepthReg</pValue>
+      <pMin>SensorBitDepthRangeMinReg</pMin>
+      <pMax>SensorBitDepthRangeMaxReg</pMax>
+      <pInc>SensorBitDepthRangeIncReg</pInc>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Enumeration Name="TestPatternGeneratorSelector" NameSpace="Standard">
+      <ToolTip>Selects test pattern generator</ToolTip>
+      <Description>Selects which test pattern generator is controlled by the TestPattern feature</Description>
+      <DisplayName>Test Pattern Generator Selector</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Sensor" NameSpace="Standard">
+        <ToolTip>Chooses sensor pattern generator</ToolTip>
+        <Description>TestPattern feature will control the sensor test pattern generator</Description>
+        <DisplayName>Sensor</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="Fpga" NameSpace="Standard">
+        <ToolTip>Chooses fpga pattern generator</ToolTip>
+        <Description>TestPattern feature will control the fpga test pattern generator</Description>
+        <DisplayName>Fpga</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <pValue>TestPatternGeneratorSelectorReg</pValue>
+    </Enumeration>
+    <Enumeration Name="BinningSelector" NameSpace="Standard">
+      <ToolTip>Selects binning engine</ToolTip>
+      <Description>Selects which binning engine is controlled by the BinningHorizontal and BinningVertical features.</Description>
+      <DisplayName>Binning Selector</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Sensor" NameSpace="Standard">
+        <ToolTip>Select sensor binning</ToolTip>
+        <Description>Selected features will control the sensor binning</Description>
+        <DisplayName>Sensor</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>BinningSelectorReg</pValue>
+    </Enumeration>
+    <Enumeration Name="DecimationSelector" NameSpace="Standard">
+      <ToolTip>Selects decimation engine</ToolTip>
+      <Description>Selects which decimation engine is controlled by the BinningHorizontal and BinningVertical features.</Description>
+      <DisplayName>Decimation Selector</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Sensor" NameSpace="Standard">
+        <ToolTip>Select sensor decimation </ToolTip>
+        <Description>Selected features will control the sensor decimation</Description>
+        <DisplayName>Sensor</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>DecimationSelectorReg</pValue>
+    </Enumeration>
+    <Integer Name="ImageAbsoluteOffsetX" NameSpace="Custom">
+      <ToolTip>Gets offset of image to sensor first possible pixel</ToolTip>
+      <Description>Gets offset of image to sensor first possible pixel</Description>
+      <DisplayName>ImageAbsoluteOffsetX</DisplayName>
+      <Visibility>Guru</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>ImageAbsoluteOffsetXReg</pValue>
+    </Integer>
+    <Integer Name="ImageAbsoluteOffsetY" NameSpace="Custom">
+      <ToolTip>Gets offset of image to sensor first possible pixel</ToolTip>
+      <Description>Gets offset of image to sensor first possible pixel</Description>
+      <DisplayName>ImageAbsoluteOffsetY</DisplayName>
+      <Visibility>Guru</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>ImageAbsoluteOffsetYReg</pValue>
+    </Integer>
+    <Enumeration Name="SensorShutterMode" NameSpace="Standard">
+      <ToolTip>Sets the shutter mode of the device</ToolTip>
+      <Description>Sets the shutter mode of the device</Description>
+      <DisplayName>Sensor Shutter Mode</DisplayName>
+      <Visibility>Guru</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Global" NameSpace="Standard">
+        <ToolTip>The shutter opens and closes at the same time for all pixels</ToolTip>
+        <Description>The shutter opens and closes at the same time for all pixels</Description>
+        <DisplayName>Global</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>SensorShutterModeReg</pValue>
+    </Enumeration>
+    <Boolean Name="ReverseX" NameSpace="Standard">
+      <ToolTip>Flip horizontally the image sent by the device.</ToolTip>
+      <Description>Flip horizontally the image sent by the device.</Description>
+      <DisplayName>ReverseX</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>ReverseXReg</pValue>
+    </Boolean>
+    <Boolean Name="ReverseY" NameSpace="Standard">
+      <ToolTip>Flip vertically the image sent by the device.</ToolTip>
+      <Description>Flip vertically the image sent by the device.</Description>
+      <DisplayName>ReverseY</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>ReverseYReg</pValue>
+    </Boolean>
+    <Integer Name="WidthMax" NameSpace="Standard">
+      <ToolTip>Maximum width of the image (in pixels). The</ToolTip>
+      <Description>Maximum width of the image (in pixels). The</Description>
+      <DisplayName>WidthMax</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>WidthMaxReg</pValue>
+      <pMin>WidthMaxRangeMinReg</pMin>
+      <pMax>WidthMaxRangeMaxReg</pMax>
+      <pInc>WidthMaxRangeIncReg</pInc>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Enumeration Name="BinningHorizontalPattern" NameSpace="Custom">
+      <ToolTip>Selects binning horizontal pattern format</ToolTip>
+      <Description>Selects which binning horizontal pattern is used</Description>
+      <DisplayName>Binning Horizontal Pattern</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Bayer" NameSpace="Standard">
+        <ToolTip>Bayer binning pattern</ToolTip>
+        <Description>Bayer binning pattern</Description>
+        <DisplayName>Bayer</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <pValue>BinningHorizontalPatternReg</pValue>
+    </Enumeration>
+    <Enumeration Name="BinningVerticalPattern" NameSpace="Custom">
+      <ToolTip>Selects binning vertical pattern format</ToolTip>
+      <Description>Selects which binning vertical pattern is used</Description>
+      <DisplayName>Binning Vertical Pattern</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Bayer" NameSpace="Standard">
+        <ToolTip>Bayer binning pattern</ToolTip>
+        <Description>Bayer binning pattern</Description>
+        <DisplayName>Bayer</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <pValue>BinningVerticalPatternReg</pValue>
+    </Enumeration>
+    <Enumeration Name="DecimationHorizontalPattern" NameSpace="Custom">
+      <ToolTip>Selects decimation horizontal pattern format</ToolTip>
+      <Description>Selects which decimation horizontal pattern is used</Description>
+      <DisplayName>Decimation Horizontal Pattern</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Bayer" NameSpace="Standard">
+        <ToolTip>Bayer decimation pattern</ToolTip>
+        <Description>Bayer decimation pattern</Description>
+        <DisplayName>Bayer</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <pValue>DecimationHorizontalPatternReg</pValue>
+    </Enumeration>
+    <Enumeration Name="DecimationVerticalPattern" NameSpace="Custom">
+      <ToolTip>Selects decimation vertical pattern format</ToolTip>
+      <Description>Selects which decimation vertical pattern is used</Description>
+      <DisplayName>Decimation Vertical Pattern</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Bayer" NameSpace="Standard">
+        <ToolTip>Bayer decimation pattern</ToolTip>
+        <Description>Bayer decimation pattern</Description>
+        <DisplayName>Bayer</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <pValue>DecimationVerticalPatternReg</pValue>
+    </Enumeration>
+    <Integer Name="HeightMax" NameSpace="Standard">
+      <ToolTip>Maximum height of the image (in pixels).</ToolTip>
+      <Description>Maximum height of the image (in pixels).</Description>
+      <DisplayName>HeightMax</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>HeightMaxReg</pValue>
+      <pMin>HeightMaxRangeMinReg</pMin>
+      <pMax>HeightMaxRangeMaxReg</pMax>
+      <pInc>HeightMaxRangeIncReg</pInc>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Enumeration Name="BinningHorizontalMode" NameSpace="Standard">
+      <ToolTip>Sets the mode to use to combine horizontal pixels together </ToolTip>
+      <Description>Sets the mode to use to combine horizontal photo-sensitive cells together when BinningHorizontal</Description>
+      <DisplayName>Binning Horizontal Mode</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Sum" NameSpace="Standard">
+        <ToolTip>Select sum response</ToolTip>
+        <Description>The response from the combined cells will be added</Description>
+        <DisplayName>Sum</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>BinningHorizontalModeReg</pValue>
+    </Enumeration>
+    <Enumeration Name="BinningVerticalMode" NameSpace="Standard">
+      <ToolTip>Sets the mode used to combine horizontal pixels together when BinningVertical</ToolTip>
+      <Description>Sets the mode used to combine horizontal photo-sensitive cells together when BinningVertical</Description>
+      <DisplayName>Binning Vertical Mode</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Sum" NameSpace="Standard">
+        <ToolTip>Select sum response</ToolTip>
+        <Description>The response from the combined cells will be added</Description>
+        <DisplayName>Sum</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>BinningVerticalModeReg</pValue>
+    </Enumeration>
+  </Group>
+  <Group Comment="AcquisitionControl feature list">
+    <Enumeration Name="AcquisitionMode" NameSpace="Standard">
+      <ToolTip>Sets the image acquisition mode</ToolTip>
+      <Description>This enumeration sets the image acquisition mode. </Description>
+      <DisplayName>Acquisition Mode</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Continuous" NameSpace="Standard">
+        <ToolTip>Sets the acquisition mode to continuous</ToolTip>
+        <Description>This enumeration value sets the camera's acquisition mode to continuous.</Description>
+        <DisplayName>Continuous</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <pValue>AcquisitionModeReg</pValue>
+    </Enumeration>
+    <Command Name="AcquisitionStart" NameSpace="Standard">
+      <ToolTip>Starts the acquisition of images</ToolTip>
+      <Description>This command starts the acquisition of images. If the camera is set for single frame acquisition, it will start acquisition of one frame. If the camera is set for continuous frame acquisition, it will start continuous acquisition of frames.</Description>
+      <DisplayName>Acquisition Start</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>WO</ImposedAccessMode>
+      <pValue>AcquisitionStartReg</pValue>
+      <CommandValue>1</CommandValue>
+    </Command>
+    <Command Name="AcquisitionStop" NameSpace="Standard">
+      <ToolTip>Stops the acquisition of images</ToolTip>
+      <Description>If the camera is set for continuous image acquisition and acquisition has been started, this command stops the acquisition of images.</Description>
+      <DisplayName>Acquisition Stop</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>WO</ImposedAccessMode>
+      <pValue>AcquisitionStopReg</pValue>
+      <CommandValue>0</CommandValue>
+    </Command>
+    <Enumeration Name="ExposureMode" NameSpace="Standard">
+      <ToolTip>Sets the exposure mode</ToolTip>
+      <Description>This enumeration sets the exposure mode.</Description>
+      <DisplayName>Exposure Mode</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Timed" NameSpace="Standard">
+        <ToolTip>Timed exposure. The exposure duration time is set using the ExposureTime</ToolTip>
+        <Description>Timed exposure. The exposure duration time is set using the ExposureTime</Description>
+        <DisplayName>Timed</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <EnumEntry Name="TriggerWidth" NameSpace="Standard">
+        <ToolTip>Uses the width of the current Frame or Line trigger signal(s) pulse to control the exposure duration.</ToolTip>
+        <Description>Uses the width of the current Frame or Line trigger signal(s) pulse to control the exposure duration.</Description>
+        <DisplayName>Trigger Width</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <pValue>ExposureModeReg</pValue>
+    </Enumeration>
+    <Float Name="ExposureTime" NameSpace="Standard">
+      <ToolTip>Directly sets the camera exposure time</ToolTip>
+      <Description>This integer value sets the camera exposure time</Description>
+      <DisplayName>Exposure Time</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>ExposureTimeReg</pValue>
+      <pMin>ExposureTimeRangeMinReg</pMin>
+      <pMax>ExposureTimeRangeMaxReg</pMax>
+    </Float>
+    <Enumeration Name="TriggerSelector" NameSpace="Standard">
+      <ToolTip>Selects the trigger type to configure. Once a trigger type has been selected, all changes to the trigger settings will be applied to the selected trigger.</ToolTip>
+      <Description>This enumeration selects the trigger type to configure. Once a trigger type has been selected, all changes to the trigger settings will be applied to the selected trigger.</Description>
+      <DisplayName>Trigger Selector</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="FrameBurstStart" NameSpace="Standard">
+        <ToolTip>Selects a trigger starting the capture of the bursts of frames in an acquisition.ng the capture of the bursts of frames in an acquisition.</ToolTip>
+        <Description>This enumeration value selects the frame start trigger for configuration.</Description>
+        <DisplayName>Frame Burst Start</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <EnumEntry Name="ExposureActive" NameSpace="Standard">
+        <ToolTip>Selects a trigger controlling the duration of one frame.</ToolTip>
+        <Description>This enumeration value selects the frame start trigger for configuration.</Description>
+        <DisplayName>Exposure Active</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <EnumEntry Name="AcquisitionStart" NameSpace="Standard">
+        <ToolTip>Selects a trigger that starts the Acquisition of one or many frames according to AcquisitionMode</ToolTip>
+        <Description>Selects a trigger that starts the Acquisition of one or many frames according to AcquisitionMode</Description>
+        <DisplayName>AcquisitionStart</DisplayName>
+        <Value>4</Value>
+      </EnumEntry>
+      <EnumEntry Name="ExposureStart" NameSpace="Standard">
+        <ToolTip>Selects a trigger controlling the start of the exposure of one Frame.</ToolTip>
+        <Description>This enumeration value selects the exposure start trigger for configuration.</Description>
+        <DisplayName>Exposure Start</DisplayName>
+        <Value>5</Value>
+      </EnumEntry>
+      <EnumEntry Name="FrameStart" NameSpace="Standard">
+        <ToolTip>Selects the frame start trigger for configuration</ToolTip>
+        <Description>This enumeration value selects the frame start trigger for configuration.</Description>
+        <DisplayName>Frame Start</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>TriggerSelectorReg</pValue>
+    </Enumeration>
+    <Enumeration Name="TriggerMode" NameSpace="Standard">
+      <ToolTip>Sets the mode for the selected trigger</ToolTip>
+      <Description>This enumeration sets the trigger mode for the selected trigger.</Description>
+      <DisplayName>Trigger Mode</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Off" NameSpace="Standard">
+        <ToolTip>Sets the mode for the selected trigger to off</ToolTip>
+        <Description>This enumeration value sets the mode for the selected trigger to off.</Description>
+        <DisplayName>Off</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="On" NameSpace="Standard">
+        <ToolTip>Sets the mode for the selected trigger to on</ToolTip>
+        <Description>This enumeration value sets the mode for the selected trigger to on.</Description>
+        <DisplayName>On</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <pValue>TriggerModeReg</pValue>
+    </Enumeration>
+    <Command Name="TriggerSoftware" NameSpace="Standard">
+      <ToolTip>Generates a software trigger signal that is used when the trigger source is set to </ToolTip>
+      <Description>This command generates a software trigger signal. The software trigger signal will be used if the trigger source is set to </Description>
+      <DisplayName>Generate Software Trigger</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>WO</ImposedAccessMode>
+      <pValue>TriggerSoftwareReg</pValue>
+      <CommandValue>1</CommandValue>
+    </Command>
+    <Enumeration Name="TriggerSource" NameSpace="Standard">
+      <ToolTip>Sets the signal source for the selected trigger</ToolTip>
+      <Description>This enumeration sets the signal source for the selected trigger.</Description>
+      <DisplayName>Trigger Source</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="Line5" NameSpace="Standard">
+        <ToolTip>Sets the signal source for the selected trigger to line 4</ToolTip>
+        <Description>This enumeration value sets the signal source for the selected trigger to line 4.</Description>
+        <DisplayName>Line 5</DisplayName>
+        <Value>5</Value>
+      </EnumEntry>
+      <EnumEntry Name="Line6" NameSpace="Standard">
+        <ToolTip>Sets the signal source for the selected trigger to line 4</ToolTip>
+        <Description>This enumeration value sets the signal source for the selected trigger to line 4.</Description>
+        <DisplayName>Line 6</DisplayName>
+        <Value>6</Value>
+      </EnumEntry>
+      <EnumEntry Name="Line7" NameSpace="Standard">
+        <ToolTip>Sets the signal source for the selected trigger to line 4</ToolTip>
+        <Description>This enumeration value sets the signal source for the selected trigger to line 4.</Description>
+        <DisplayName>Line 7</DisplayName>
+        <Value>7</Value>
+      </EnumEntry>
+      <EnumEntry Name="Line8" NameSpace="Standard">
+        <ToolTip>Sets the signal source for the selected trigger to line 4</ToolTip>
+        <Description>This enumeration value sets the signal source for the selected trigger to line 4.</Description>
+        <DisplayName>Line 8</DisplayName>
+        <Value>8</Value>
+      </EnumEntry>
+      <EnumEntry Name="Software" NameSpace="Standard">
+        <ToolTip>Sets the software trigger as the signal source for the selected trigger</ToolTip>
+        <Description>This enumeration value sets the signal source for the selected trigger to software trigger.</Description>
+        <DisplayName>Software Trigger</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>TriggerSourceReg</pValue>
+    </Enumeration>
+    <Enumeration Name="TriggerActivation" NameSpace="Standard">
+      <ToolTip>Trigger Activation Signal Type</ToolTip>
+      <Description>Specifies the activation mode of the trigger.</Description>
+      <DisplayName>Trigger Activation</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="AnyEdge" NameSpace="Standard">
+        <ToolTip>Specifies that the trigger is considered valid on the falling or rising edge of the source signal</ToolTip>
+        <Description>Specifies that the trigger is considered valid on the falling or rising edge of the source signal</Description>
+        <DisplayName>Any Edge</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <EnumEntry Name="FallingEdge" NameSpace="Standard">
+        <ToolTip>Sets the selected trigger to become active on the falling edge of the source signal</ToolTip>
+        <Description>Sets the selected trigger to become active on the falling edge of the source signal</Description>
+        <DisplayName>Falling Edge</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <EnumEntry Name="LevelHigh" NameSpace="Standard">
+        <ToolTip>Specifies that the trigger is considered valid as long as the level of the source signal is high</ToolTip>
+        <Description>Specifies that the trigger is considered valid as long as the level of the source signal is high</Description>
+        <DisplayName>Level High</DisplayName>
+        <Value>3</Value>
+      </EnumEntry>
+      <EnumEntry Name="LevelLow" NameSpace="Standard">
+        <ToolTip>Specifies that the trigger is considered valid as long as the level of the source signal is low</ToolTip>
+        <Description>Specifies that the trigger is considered valid as long as the level of the source signal is low</Description>
+        <DisplayName>Level Low</DisplayName>
+        <Value>4</Value>
+      </EnumEntry>
+      <EnumEntry Name="Off" NameSpace="Custom">
+        <ToolTip>Specifies that the trigger is not considered valid</ToolTip>
+        <Description>Specifies that the trigger is not considered valid</Description>
+        <DisplayName>Off</DisplayName>
+        <Value>5</Value>
+      </EnumEntry>
+      <EnumEntry Name="RisingEdge" NameSpace="Standard">
+        <ToolTip>Sets the selected trigger to become active on the rising edge of the source signal</ToolTip>
+        <Description>This enumeration value sets the sets the selected trigger to become active on the rising edge of the source signal.</Description>
+        <DisplayName>Rising Edge</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>TriggerActivationReg</pValue>
+    </Enumeration>
+    <Float Name="AcquisitionFrameRate" NameSpace="Standard">
+      <ToolTip>Camera frame rate in Hz.</ToolTip>
+      <Description>Define framerate in Hz.</Description>
+      <DisplayName>Frame rate</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>AcquisitionFrameRateReg</pValue>
+      <pMin>AcquisitionFrameRateRangeMinReg</pMin>
+      <pMax>AcquisitionFrameRateRangeMaxReg</pMax>
+    </Float>
+    <Integer Name="AcquisitionBurstFrameCount" NameSpace="Custom">
+      <ToolTip>Sets number of frames acquired by burst.</ToolTip>
+      <Description>Sets number of frames acquired by burst.</Description>
+      <DisplayName>Acquisition Burst Frame Count</DisplayName>
+      <Visibility>Guru</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>AcquisitionBurstFrameCountReg</pValue>
+      <pMin>AcquisitionBurstFrameCountRangeMinReg</pMin>
+      <pMax>AcquisitionBurstFrameCountRangeMaxReg</pMax>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Enumeration Name="AcquisitionTimingMode" NameSpace="Custom">
+      <ToolTip>Sets the acquisition timing</ToolTip>
+      <Description>This enumeration sets the image acquisition timing mode. </Description>
+      <DisplayName>Acquisition Timing Mode</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="FrameRateLimit" NameSpace="Custom">
+        <ToolTip>Acquisition frame rate is limited by FrameRate feature</ToolTip>
+        <Description>Acquisition frame rate is limited by FrameRate feature</Description>
+        <DisplayName>FrameRate</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <EnumEntry Name="FreeRun" NameSpace="Custom">
+        <ToolTip>Acquisition free run - maximum frame rate at given exposure</ToolTip>
+        <Description>Acquisition free run - maximum frame rate at given exposure</Description>
+        <DisplayName>FreeRun</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>AcquisitionTimingModeReg</pValue>
+    </Enumeration>
+    <Integer Name="AcquisitionFrameCount" NameSpace="Custom">
+      <ToolTip>Number of frames to acquire in MultiFrame Acquisition mode.</ToolTip>
+      <Description>Number of frames to acquire in MultiFrame Acquisition mode.</Description>
+      <DisplayName>Acquisition Frame Count</DisplayName>
+      <Visibility>Guru</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>AcquisitionFrameCountReg</pValue>
+      <pMin>AcquisitionFrameCountRangeMinReg</pMin>
+      <pMax>AcquisitionFrameCountRangeMaxReg</pMax>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Enumeration Name="TriggerOverlap" NameSpace="Custom">
+      <ToolTip>Trigger overlap mode</ToolTip>
+      <Description>Trigger overlap mode</Description>
+      <DisplayName>Trigger Overlap</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="All" NameSpace="Custom">
+        <ToolTip>All overlaps are accepted</ToolTip>
+        <Description>All overlaps are accepted</Description>
+        <DisplayName>All</DisplayName>
+        <Value>3</Value>
+      </EnumEntry>
+      <EnumEntry Name="Off" NameSpace="Standard">
+        <ToolTip>No trigger overlap is permitted</ToolTip>
+        <Description>No trigger overlap is permitted</Description>
+        <DisplayName>Off</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="PreviousFrame" NameSpace="Standard">
+        <ToolTip>Trigger is accepted (latched) at any time during the capture of the previous frame.</ToolTip>
+        <Description>Trigger is accepted (latched) at any time during the capture of the previous frame.</Description>
+        <DisplayName>PreviousFrame</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <EnumEntry Name="ReadOut" NameSpace="Standard">
+        <ToolTip>Trigger is accepted immediately after the exposure period.</ToolTip>
+        <Description>Trigger is accepted immediately after the exposure period.</Description>
+        <DisplayName>ReadOut</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <pValue>TriggerOverlapReg</pValue>
+    </Enumeration>
+    <Command Name="AcquisitionAbort" NameSpace="Standard">
+      <ToolTip>Aborts the acquisition of images</ToolTip>
+      <Description>Aborts the Acquisition immediately.</Description>
+      <DisplayName>Acquisition Abort</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>WO</ImposedAccessMode>
+      <pValue>AcquisitionAbortReg</pValue>
+      <CommandValue>0</CommandValue>
+    </Command>
+    <Integer Name="ExposureBurstCount" NameSpace="Custom">
+      <ToolTip>Set the number of times of exposure</ToolTip>
+      <Description>Set the number of times of exposure at Multi Exposure</Description>
+      <DisplayName>Exposure Burst Count</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>ExposureBurstCountReg</pValue>
+      <pMin>ExposureBurstCountRangeMinReg</pMin>
+      <pMax>ExposureBurstCountRangeMaxReg</pMax>
+      <pInc>ExposureBurstCountRangeIncReg</pInc>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Boolean Name="AcquisitionStatus" NameSpace="Standard">
+      <ToolTip>Reads the state of the internal acquisition signal selected using AcquisitionStatusSelector.</ToolTip>
+      <Description>Reads the state of the internal acquisition signal selected using AcquisitionStatusSelector.</Description>
+      <DisplayName>Reads the state of the internal acquisition signal selected using AcquisitionStatusSelector.</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>AcquisitionStatusReg</pValue>
+    </Boolean>
+    <Enumeration Name="AcquisitionStatusSelector" NameSpace="Custom">
+      <ToolTip>Selects the internal acquisition signal to read using XI_PRM_ACQUISITION_STATUS.</ToolTip>
+      <Description>Selects the internal acquisition signal to read using XI_PRM_ACQUISITION_STATUS.</Description>
+      <DisplayName>Acquisition status selector</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="AcquisitionStatusActive" NameSpace="Standard">
+        <ToolTip>Device is currently doing an acquisition of one or many frames.</ToolTip>
+        <Description>Device is currently doing an acquisition of one or many frames.</Description>
+        <DisplayName>Device is currently doing an acquisition of one or many frames.</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>AcquisitionStatusSelectorReg</pValue>
+    </Enumeration>
+    <Float Name="TriggerDelay" NameSpace="Standard">
+      <ToolTip>Specifies the delay in microseconds (us).</ToolTip>
+      <Description>Specifies the delay in microseconds (us) to apply after the trigger reception before activating it.</Description>
+      <DisplayName>TriggerDelay</DisplayName>
+      <Visibility>Expert</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>TriggerDelayReg</pValue>
+      <pMin>TriggerDelayRangeMinReg</pMin>
+      <pMax>TriggerDelayRangeMaxReg</pMax>
+    </Float>
+    <Float Name="SensorLinePeriod" NameSpace="Custom">
+      <ToolTip>Image sensor line period in us</ToolTip>
+      <Description>Image sensor line period in us</Description>
+      <DisplayName>Image sensor line period in us</DisplayName>
+      <Visibility>Guru</Visibility>
+      <pIsLocked>TLParamsLocked</pIsLocked>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>SensorLinePeriodReg</pValue>
+      <pMin>SensorLinePeriodRangeMinReg</pMin>
+      <pMax>SensorLinePeriodRangeMaxReg</pMax>
+      <pInc>SensorLinePeriodRangeIncReg</pInc>
+    </Float>
+  </Group>
+  <Group Comment="DigitalIOControl feature list">
+    <Enumeration Name="LineSelector" NameSpace="Standard">
+      <ToolTip>Selects the I/O line to configure. Once a line has been selected, all changes to the line settings will be applied to the selected line.</ToolTip>
+      <Description>This enumeration selects the I/O line to configure. Once a line has been selected, all changes to the line settings will be applied to the selected line.</Description>
+      <DisplayName>Line Selector</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="Line1" NameSpace="Standard">
+        <ToolTip>Selects the physical line 1</ToolTip>
+        <Description>Selects the physical line 1</Description>
+        <DisplayName>Line 1</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="Line2" NameSpace="Standard">
+        <ToolTip>Selects the physical line  2</ToolTip>
+        <Description>Selects the physical line  2</Description>
+        <DisplayName>Line 2</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <EnumEntry Name="Line3" NameSpace="Standard">
+        <ToolTip>Selects the physical line 3</ToolTip>
+        <Description>Selects the physical line 3.</Description>
+        <DisplayName>Line 3</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <EnumEntry Name="Line4" NameSpace="Standard">
+        <ToolTip>Selects the physical line 4</ToolTip>
+        <Description>Selects the physical line 4.</Description>
+        <DisplayName>Line 4</DisplayName>
+        <Value>3</Value>
+      </EnumEntry>
+      <EnumEntry Name="Line5" NameSpace="Standard">
+        <ToolTip>Selects the physical line 5</ToolTip>
+        <Description>Selects the physical line 5.</Description>
+        <DisplayName>Line 5</DisplayName>
+        <Value>4</Value>
+      </EnumEntry>
+      <EnumEntry Name="Line6" NameSpace="Standard">
+        <ToolTip>Selects the physical line 6</ToolTip>
+        <Description>Selects the physical line 6.</Description>
+        <DisplayName>Line 6</DisplayName>
+        <Value>5</Value>
+      </EnumEntry>
+      <EnumEntry Name="Line7" NameSpace="Standard">
+        <ToolTip>Selects the physical line 7</ToolTip>
+        <Description>Selects the physical line 7.</Description>
+        <DisplayName>Line 7</DisplayName>
+        <Value>6</Value>
+      </EnumEntry>
+      <EnumEntry Name="Line8" NameSpace="Standard">
+        <ToolTip>Selects the physical line 8</ToolTip>
+        <Description>Selects the physical line 8.</Description>
+        <DisplayName>Line 8</DisplayName>
+        <Value>7</Value>
+      </EnumEntry>
+      <pValue>LineSelectorReg</pValue>
+    </Enumeration>
+    <Enumeration Name="LineMode" NameSpace="Standard">
+      <ToolTip>Controls if the physical Line is used to Input or Output a signal.</ToolTip>
+      <Description>Controls if the physical Line is used to Input or Output a signal.</Description>
+      <DisplayName>Line Mode</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="Input" NameSpace="Standard">
+        <ToolTip>Sets the mode for the selected line to input</ToolTip>
+        <Description>This enumeration value sets the mode for the selected line to input.</Description>
+        <DisplayName>Input</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="Output" NameSpace="Standard">
+        <ToolTip>Sets the mode for the selected line to output</ToolTip>
+        <Description>This enumeration value sets the mode for the selected line to output</Description>
+        <DisplayName>Output</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <pValue>LineModeReg</pValue>
+    </Enumeration>
+    <Boolean Name="LineInverter" NameSpace="Standard">
+      <ToolTip>Enables the inverter function for the selected line</ToolTip>
+      <Description>This boolean value enables the inverter function for the selected line.</Description>
+      <DisplayName>Line Inverter</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>LineInverterReg</pValue>
+    </Boolean>
+    <Boolean Name="LineStatus" NameSpace="Standard">
+      <ToolTip>Status of the selected line</ToolTip>
+      <Description>Reports the current status of the selected line.</Description>
+      <DisplayName>Line Status</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>LineStatusReg</pValue>
+    </Boolean>
+    <Enumeration Name="LineSource" NameSpace="Standard">
+      <ToolTip>Sets the source signal for the selected line (if the selected line is an output)</ToolTip>
+      <Description>This enumeration selects the internally generated camera signal (source signal) for the selected line when the selected line is an output. </Description>
+      <DisplayName>Line Source</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="Blink" NameSpace="Custom">
+        <ToolTip>Line output is blinking</ToolTip>
+        <Description>Line output is blinking</Description>
+        <DisplayName>Blink</DisplayName>
+        <Value>11</Value>
+      </EnumEntry>
+      <EnumEntry Name="ExposureActive" NameSpace="Standard">
+        <ToolTip>Device is doing the exposure of a Frame (or Line).</ToolTip>
+        <Description>Device is doing the exposure of a Frame (or Line).</Description>
+        <DisplayName>Exposure Active</DisplayName>
+        <Value>4</Value>
+      </EnumEntry>
+      <EnumEntry Name="FrameActive" NameSpace="Standard">
+        <ToolTip>Device is currently doing the capture of a Frame.</ToolTip>
+        <Description>Device is currently doing the capture of a Frame.</Description>
+        <DisplayName>Frame Active</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <EnumEntry Name="IOStatus1" NameSpace="Custom">
+        <ToolTip>Source for selected line is IO Status of Line1</ToolTip>
+        <Description>Source for selected line is IO Status of Line1</Description>
+        <DisplayName>IOStatus1</DisplayName>
+        <Value>20</Value>
+      </EnumEntry>
+      <EnumEntry Name="IOStatus2" NameSpace="Custom">
+        <ToolTip>Source for selected line is IO Status of Line2</ToolTip>
+        <Description>Source for selected line is IO Status of Line2</Description>
+        <DisplayName>IOStatus2</DisplayName>
+        <Value>21</Value>
+      </EnumEntry>
+      <EnumEntry Name="IOStatus3" NameSpace="Custom">
+        <ToolTip>Source for selected line is IO Status of Line3</ToolTip>
+        <Description>Source for selected line is IO Status of Line3</Description>
+        <DisplayName>IOStatus3</DisplayName>
+        <Value>22</Value>
+      </EnumEntry>
+      <EnumEntry Name="IOStatus4" NameSpace="Custom">
+        <ToolTip>Source for selected line is IO Status of Line4</ToolTip>
+        <Description>Source for selected line is IO Status of Line4</Description>
+        <DisplayName>IOStatus4</DisplayName>
+        <Value>23</Value>
+      </EnumEntry>
+      <EnumEntry Name="IOStatus5" NameSpace="Custom">
+        <ToolTip>Source for selected line is IO Status of Line5</ToolTip>
+        <Description>Source for selected line is IO Status of Line5</Description>
+        <DisplayName>IOStatus5</DisplayName>
+        <Value>24</Value>
+      </EnumEntry>
+      <EnumEntry Name="IOStatus6" NameSpace="Custom">
+        <ToolTip>Source for selected line is IO Status of Line6</ToolTip>
+        <Description>Source for selected line is IO Status of Line6</Description>
+        <DisplayName>IOStatus6</DisplayName>
+        <Value>25</Value>
+      </EnumEntry>
+      <EnumEntry Name="IOStatus7" NameSpace="Custom">
+        <ToolTip>Source for selected line is IO Status of Line7</ToolTip>
+        <Description>Source for selected line is IO Status of Line7</Description>
+        <DisplayName>IOStatus7</DisplayName>
+        <Value>26</Value>
+      </EnumEntry>
+      <EnumEntry Name="IOStatus8" NameSpace="Custom">
+        <ToolTip>Source for selected line is IO Status of Line8</ToolTip>
+        <Description>Source for selected line is IO Status of Line8</Description>
+        <DisplayName>IOStatus8</DisplayName>
+        <Value>27</Value>
+      </EnumEntry>
+      <EnumEntry Name="Off" NameSpace="Standard">
+        <ToolTip>Line output is disabled. Off.</ToolTip>
+        <Description>Line output is disabled. Off.</Description>
+        <DisplayName>Off</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="On" NameSpace="Custom">
+        <ToolTip>Line output is disabled. On.</ToolTip>
+        <Description>Line output is disabled. On.</Description>
+        <DisplayName>On</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <EnumEntry Name="PCIeLane" NameSpace="Custom">
+        <ToolTip>Describes number of PCIe lanes</ToolTip>
+        <Description>Describes number of PCIe lanes</Description>
+        <DisplayName>PCIeLane</DisplayName>
+        <Value>14</Value>
+      </EnumEntry>
+      <EnumEntry Name="PCIeSpeed" NameSpace="Custom">
+        <ToolTip>Describes PCIe speed</ToolTip>
+        <Description>Describes PCIe speed</Description>
+        <DisplayName>PCIeSpeed</DisplayName>
+        <Value>13</Value>
+      </EnumEntry>
+      <EnumEntry Name="Readout" NameSpace="Custom">
+        <ToolTip>Device is currently doing readout</ToolTip>
+        <Description>Device is currently doing readout</Description>
+        <DisplayName>Readout</DisplayName>
+        <Value>15</Value>
+      </EnumEntry>
+      <pValue>LineSourceReg</pValue>
+    </Enumeration>
+    <Enumeration Name="LineFormat" NameSpace="Standard">
+      <ToolTip>Sets the electrical configuration of the selected line</ToolTip>
+      <Description>Controls the current electrical format of the selected physical input or output Line.</Description>
+      <DisplayName>Line Format</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="LED" NameSpace="Custom">
+        <ToolTip>Selected line is LED indicator</ToolTip>
+        <Description>Selected line is LED indicator</Description>
+        <DisplayName>LED</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <EnumEntry Name="NonIsolated" NameSpace="Custom">
+        <ToolTip>Selected line is non isolated (e.g. bidirectional)</ToolTip>
+        <Description>Selected line is non isolated (e.g. bidirectional)</Description>
+        <DisplayName>NonIsolated</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <EnumEntry Name="OptoCoupled" NameSpace="Standard">
+        <ToolTip>Sets the electrical configuration of the selected line to opto-coupled</ToolTip>
+        <Description>This enumeration value sets the electrical configuration of the selected line to opto-coupled.</Description>
+        <DisplayName>Opto Coupled</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <pValue>LineFormatReg</pValue>
+    </Enumeration>
+    <Enumeration Name="UserOutputSelector" NameSpace="Standard">
+      <ToolTip>User Output Selector</ToolTip>
+      <Description>Selects which bit of the User Output register will be set by UserOutputValue.</Description>
+      <DisplayName>User Output Selector</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="UserOutput0" NameSpace="Standard">
+        <ToolTip>Select output 0 for logic level</ToolTip>
+        <Description>Select output 0 for logic level</Description>
+        <DisplayName>UserOutput 0</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <EnumEntry Name="UserOutput1" NameSpace="Standard">
+        <ToolTip>Select output 1 for logic level</ToolTip>
+        <Description>Select output 1 for logic level</Description>
+        <DisplayName>UserOutput 1</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <EnumEntry Name="UserOutput2" NameSpace="Standard">
+        <ToolTip>Select output 2 for logic level</ToolTip>
+        <Description>Select output 2 for logic level</Description>
+        <DisplayName>UserOutput 2 </DisplayName>
+        <Value>3</Value>
+      </EnumEntry>
+      <EnumEntry Name="UserOutput3" NameSpace="Standard">
+        <ToolTip>Select output 3 for logic level</ToolTip>
+        <Description>Select output 3 for logic level</Description>
+        <DisplayName>UserOutput 3</DisplayName>
+        <Value>4</Value>
+      </EnumEntry>
+      <pValue>UserOutputSelectorReg</pValue>
+    </Enumeration>
+    <Boolean Name="UserOutputValue" NameSpace="Standard">
+      <ToolTip>User Output Value</ToolTip>
+      <Description>Sets the value of the bit selected by UserOutputSelector.</Description>
+      <DisplayName>User Output Value</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>UserOutputValueReg</pValue>
+    </Boolean>
+    <Integer Name="LineStatusAll" NameSpace="Standard">
+      <ToolTip>The current status of all available Line signals at time of polling in a single bitfield</ToolTip>
+      <Description>Reports the current status of all available Line signals at time of polling in a single bitfield</Description>
+      <DisplayName>Line Status</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>LineStatusAllReg</pValue>
+    </Integer>
+    <Boolean Name="UserOutputValueAll" NameSpace="Standard">
+      <ToolTip>User Output Value All</ToolTip>
+      <Description>Value of all the bits of the User Output register. It is subject to the UserOutputValueAllMask</Description>
+      <DisplayName>User Output Value All</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>UserOutputValueAllReg</pValue>
+    </Boolean>
+    <Boolean Name="UserOutputValueAllMask" NameSpace="Standard">
+      <ToolTip>User Output Value All Mask</ToolTip>
+      <Description>Write Mask to apply to the value specified by UserOutputValueAll before writing it in the User Output register</Description>
+      <DisplayName>User Output Value All</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>UserOutputValueAllMaskReg</pValue>
+    </Boolean>
+    <Integer Name="LineDebounceTimeRisingEdge" NameSpace="Custom">
+      <ToolTip>Debounce time for rising edge</ToolTip>
+      <Description>Debounce time for rising edge</Description>
+      <DisplayName>Debounce time for rising edge</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>LineDebounceTimeRisingEdgeReg</pValue>
+      <pMin>LineDebounceTimeRisingEdgeRangeMinReg</pMin>
+      <pMax>LineDebounceTimeRisingEdgeRangeMaxReg</pMax>
+      <Representation>PureNumber</Representation>
+    </Integer>
+    <Integer Name="LineDebounceTimeFallingEdge" NameSpace="Custom">
+      <ToolTip>Debounce time for falling edge</ToolTip>
+      <Description>Debounce time for falling edge</Description>
+      <DisplayName>Debounce time for falling edge</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>LineDebounceTimeFallingEdgeReg</pValue>
+      <pMin>LineDebounceTimeFallingEdgeRangeMinReg</pMin>
+      <pMax>LineDebounceTimeFallingEdgeRangeMaxReg</pMax>
+      <Representation>PureNumber</Representation>
+    </Integer>
+  </Group>
+  <Group Comment="CounterAndTimerControl feature list">
+    <Enumeration Name="TimestampResetSource" NameSpace="Standard">
+      <ToolTip>Select timestamp reset source.</ToolTip>
+      <Description>Select timestamp reset source.</Description>
+      <DisplayName>Time Stamp Reset Source</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="ResetOff" NameSpace="Standard">
+        <ToolTip>No source selected, timestamp reset effectively disabled</ToolTip>
+        <Description>No source selected, timestamp reset effectively disabled</Description>
+        <DisplayName>ResetOff</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="ResetSourceExposureActive" NameSpace="Standard">
+        <ToolTip>TimeStamp reset source selected exposure active </ToolTip>
+        <Description>TimeStamp reset source selected exposure active </Description>
+        <DisplayName>ResetSourceExposureActive</DisplayName>
+        <Value>20</Value>
+      </EnumEntry>
+      <EnumEntry Name="ResetSourceFrameValid" NameSpace="Standard">
+        <ToolTip>TimeStamp reset source selected frame valid signal from sensor</ToolTip>
+        <Description>TimeStamp reset source selected frame valid signal from sensor</Description>
+        <DisplayName>ResetSourceFrameValid</DisplayName>
+        <Value>22</Value>
+      </EnumEntry>
+      <EnumEntry Name="ResetSourceLine5" NameSpace="Standard">
+        <ToolTip>TimeStamp reset source selected Line5</ToolTip>
+        <Description>TimeStamp reset source selected Line5</Description>
+        <DisplayName>ResetSourceLine4</DisplayName>
+        <Value>32</Value>
+      </EnumEntry>
+      <EnumEntry Name="ResetSourceLine7" NameSpace="Standard">
+        <ToolTip>TimeStamp reset source selected Line7</ToolTip>
+        <Description>TimeStamp reset source selected Line7</Description>
+        <DisplayName>ResetSourceLine4</DisplayName>
+        <Value>34</Value>
+      </EnumEntry>
+      <EnumEntry Name="ResetSourceLine8" NameSpace="Standard">
+        <ToolTip>TimeStamp reset source selected Line8</ToolTip>
+        <Description>TimeStamp reset source selected Line8</Description>
+        <DisplayName>ResetSourceLine4</DisplayName>
+        <Value>35</Value>
+      </EnumEntry>
+      <EnumEntry Name="ResetSourceSoftware" NameSpace="Standard">
+        <ToolTip>TimeStamp reset source selected software (has immediate effect and is self cleared)</ToolTip>
+        <Description>TimeStamp reset source selected software (has immediate effect and is self cleared)</Description>
+        <DisplayName>ResetSourceSoftware</DisplayName>
+        <Value>19</Value>
+      </EnumEntry>
+      <EnumEntry Name="ResetSourceTrigger" NameSpace="Standard">
+        <ToolTip>TimeStamp reset source selected TRIGGER (signal for sensor)</ToolTip>
+        <Description>TimeStamp reset source selected TRIGGER (signal for sensor)</Description>
+        <DisplayName>ResetSourceTrigger</DisplayName>
+        <Value>17</Value>
+      </EnumEntry>
+      <pValue>TimestampResetSourceReg</pValue>
+    </Enumeration>
+    <Enumeration Name="TimestampResetMode" NameSpace="Standard">
+      <ToolTip>Time stamp reset arming options.</ToolTip>
+      <Description>Time stamp reset arming options.</Description>
+      <DisplayName>Time Stamp Reset Mode</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <EnumEntry Name="ArmOnce" NameSpace="Standard">
+        <ToolTip>TimeStamp reset is armed once, after execution engine is disabled</ToolTip>
+        <Description>TimeStamp reset is armed once, after execution engine is disabled</Description>
+        <DisplayName>ArmOnce</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="ArmPersist" NameSpace="Standard">
+        <ToolTip>TimeStamp reset is armed permanently if source is selected </ToolTip>
+        <Description>TimeStamp reset is armed permanently if source is selected </Description>
+        <DisplayName>ArmPersist</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <pValue>TimestampResetModeReg</pValue>
+    </Enumeration>
+    <Command Name="TimestampReset" NameSpace="Standard">
+      <ToolTip>Resets the current value of the device timestamp counter.</ToolTip>
+      <Description>This command will reset device timestamp counter. After executing this command, the timestamp counter restarts automatically.</Description>
+      <DisplayName>Reset Timestamp counter</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>WO</ImposedAccessMode>
+      <pValue>TimestampResetReg</pValue>
+      <CommandValue>1</CommandValue>
+    </Command>
+    <Boolean Name="TimestampResetSourceInvert" NameSpace="Standard">
+      <ToolTip>Enables the inverter function for the timestamp reset source</ToolTip>
+      <Description>This boolean value enables the inverter function for the  timestamp reset source.</Description>
+      <DisplayName>TimestampResetSourceInvert</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>TimestampResetSourceInvertReg</pValue>
+    </Boolean>
+  </Group>
+  <Group Comment="AnalogControl feature list">
+    <Enumeration Name="GainSelector" NameSpace="Standard">
+      <ToolTip>Selects the gain control to configure. Once a gain control has been selected, all changes to the gain settings will be applied to the selected control.</ToolTip>
+      <Description>This enumeration selects the gain control to configure. Once a gain control has been selected, all changes to the gain settings will be applied to the selected control.</Description>
+      <DisplayName>Gain Selector</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable/>
+      <EnumEntry Name="All" NameSpace="Standard">
+        <ToolTip>Gain will be applied to all channels or taps.</ToolTip>
+        <Description>Gain will be applied to all channels or taps.</Description>
+        <DisplayName>All</DisplayName>
+        <Value>0</Value>
+      </EnumEntry>
+      <EnumEntry Name="AnalogAll" NameSpace="Standard">
+        <ToolTip>Gain will be applied to all analog channels or taps.</ToolTip>
+        <Description>Gain will be applied to all analog channels or taps.</Description>
+        <DisplayName>AnalogAll</DisplayName>
+        <Value>1</Value>
+      </EnumEntry>
+      <EnumEntry Name="DigitalAll" NameSpace="Standard">
+        <ToolTip>Gain will be applied to all digital channels or taps.</ToolTip>
+        <Description>Gain will be applied to all digital channels or taps.</Description>
+        <DisplayName>DigitalAll</DisplayName>
+        <Value>2</Value>
+      </EnumEntry>
+      <pValue>GainSelectorReg</pValue>
+    </Enumeration>
+    <Float Name="Gain" NameSpace="Standard">
+      <ToolTip>Gain value (in dB).</ToolTip>
+      <Description>Controls the selected gain (in dB) as an absolute physical value. This is an amplification factor applied to the video signal.</Description>
+      <DisplayName>Gain</DisplayName>
+      <Visibility>Beginner</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <Streamable>Yes</Streamable>
+      <pValue>GainReg</pValue>
+      <pMin>GainRangeMinReg</pMin>
+      <pMax>GainRangeMaxReg</pMax>
+    </Float>
+  </Group>
+  <Group Comment="LUTControl feature list">
+    <Boolean Name="LUTEnable" NameSpace="Standard">
+      <ToolTip>Enables the selected LUT</ToolTip>
+      <Description>This boolean value enables the selected LUT.</Description>
+      <DisplayName>LUT Enable</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>LUTEnableReg</pValue>
+    </Boolean>
+    <Integer Name="LUTIndex" NameSpace="Standard">
+      <ToolTip>Sets the LUT element to access </ToolTip>
+      <Description>This value sets the LUT element to access. This value is used to index into a LUT array.</Description>
+      <DisplayName>LUT Index</DisplayName>
+      <Visibility>Guru</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>LUTIndexReg</pValue>
+      <pMin>LUTIndexRangeMinReg</pMin>
+      <pMax>LUTIndexRangeMaxReg</pMax>
+      <Representation>Linear</Representation>
+    </Integer>
+    <Integer Name="LUTValue" NameSpace="Standard">
+      <ToolTip>Sets the value of the LUT element at the LUT index</ToolTip>
+      <Description>This value sets the value of the LUT element at the LUT index.</Description>
+      <DisplayName>LUT Value</DisplayName>
+      <Visibility>Guru</Visibility>
+      <ImposedAccessMode>RW</ImposedAccessMode>
+      <pValue>LUTValueReg</pValue>
+      <pMin>LUTValueRangeMinReg</pMin>
+      <pMax>LUTValueRangeMaxReg</pMax>
+      <Representation>Linear</Representation>
+    </Integer>
+  </Group>
+  <Group Comment="TransportLayerControl feature list">
+    <Integer Name="PayloadSize" NameSpace="Standard">
+      <ToolTip>Size of the payload in bytes</ToolTip>
+      <Description>Size of the payload in bytes. This is the total number of bytes sent in the payload. Image data + chunk data if present. No packet headers.</Description>
+      <DisplayName>Payload Size</DisplayName>
+      <Visibility>Expert</Visibility>
+      <ImposedAccessMode>RO</ImposedAccessMode>
+      <pValue>PayloadSizeReg</pValue>
+      <Representation>PureNumber</Representation>
+    </Integer>
+  </Group>
+  <Group Comment="UserSetControl feature list"/>
+  <Group Comment="LEDControl feature list"/>
+  <Group Comment="DeviceControl register list">
+    <StringReg Name="DeviceModelNameReg" NameSpace="Standard">
+      <ToolTip>Indicates the model name of the device</ToolTip>
+      <Description>Model Name</Description>
+      <Visibility>Beginner</Visibility>
+      <Address>0x200090</Address>
+      <Length>32</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+    </StringReg>
+    <StringReg Name="DeviceFirmwareVersionReg" NameSpace="Standard">
+      <ToolTip>Indicates the version of the device</ToolTip>
+      <Description>Device Firmware Version</Description>
+      <Visibility>Beginner</Visibility>
+      <Address>0x200110</Address>
+      <Length>32</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+    </StringReg>
+    <StringReg Name="DeviceIDReg" NameSpace="Standard">
+      <ToolTip>A unique identifier for the device such as a serial number or a GUID</ToolTip>
+      <Description>Device ID</Description>
+      <Visibility>Beginner</Visibility>
+      <Address>0x200120</Address>
+      <Length>48</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+    </StringReg>
+    <StringReg Name="DeviceUserIDReg" NameSpace="Standard">
+      <ToolTip>A device ID that is user programmable</ToolTip>
+      <Description>Device User ID</Description>
+      <Visibility>Beginner</Visibility>
+      <Address>0x200130</Address>
+      <Length>48</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+    </StringReg>
+    <IntReg Name="DeviceTemperatureSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200140</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceTemperatureSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20014E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <FloatReg Name="DeviceTemperatureReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200160</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>DeviceTemperatureSelectorReg</pInvalidator>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="DeviceTemperatureSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20016E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <IntReg Name="TLParamsLockedReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201090</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TLParamsLockedSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20109E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceResetReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201100</Address>
+      <Length>4</Length>
+      <AccessMode>WO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceResetSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20110E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceLinkThroughputLimitModeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201130</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>DeviceLinkThroughputLimitReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceLinkThroughputLimitModeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20113E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceLinkThroughputLimitReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201140</Address>
+      <Length>8</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceLinkThroughputLimitRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201144</Address>
+      <Length>8</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceLinkThroughputLimitRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201148</Address>
+      <Length>8</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceLinkThroughputLimitSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20114E</Address>
+      <Length>8</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TestPendingAckReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201150</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TestPendingAckSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20115E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TimeStampReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201310</Address>
+      <Length>8</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TimeStampSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20131E</Address>
+      <Length>8</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <StringReg Name="DeviceVersionReg" NameSpace="Standard">
+      <ToolTip>Indicates the version of device (hardware)</ToolTip>
+      <Description>Device Version</Description>
+      <Visibility>Beginner</Visibility>
+      <Address>0x201300</Address>
+      <Length>32</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+    </StringReg>
+    <StringReg Name="DeviceSerialNumberReg" NameSpace="Standard">
+      <ToolTip>Serial number of device</ToolTip>
+      <Description>Device Serial Number</Description>
+      <Visibility>Beginner</Visibility>
+      <Address>0x201320</Address>
+      <Length>48</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+    </StringReg>
+    <IntReg Name="SensorOutputChannelCountReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201810</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorOutputChannelCountRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201814</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorOutputChannelCountRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201818</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorOutputChannelCountRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20181C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorOutputChannelCountSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20181E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceUnitSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201710</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceUnitSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20171E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceUnitRegisterSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201720</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceUnitRegisterSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20172E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceUnitRegisterReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201730</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceUnitRegisterRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201734</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceUnitRegisterRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201738</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceUnitRegisterSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20173E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceFirmwareVersionSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x271930</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceFirmwareVersionSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27193E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceStatusReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272270</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>UserOutputSelectorReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceStatusSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27227E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceInitToDefaultsReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272350</Address>
+      <Length>4</Length>
+      <AccessMode>WO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceInitToDefaultsSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27235E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorBlackLevelOffsetRawReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x273760</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorBlackLevelOffsetRawSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27376E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+  </Group>
+  <Group Comment="ImageFormatControl register list">
+    <IntReg Name="SensorWidthReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200170</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorWidthRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200174</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorWidthRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200178</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorWidthRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20017C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorWidthSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20017E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorHeightReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200180</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorHeightRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200184</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorHeightRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200188</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorHeightRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20018C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorHeightSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20018E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="WidthReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200210</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="WidthRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200214</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="WidthRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200218</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="WidthRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20021C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="WidthSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20021E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="HeightReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200220</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="HeightRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200224</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="HeightRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200228</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="HeightRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20022C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="HeightSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20022E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="PixelFormatReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200230</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="PixelFormatSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20023E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningHorizontalReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200240</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningSelectorReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningHorizontalRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200244</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningSelectorReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningHorizontalRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200248</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningSelectorReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningHorizontalSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20024E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningVerticalReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200250</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningSelectorReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningVerticalRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200254</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningSelectorReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningVerticalRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200258</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningSelectorReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningVerticalSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20025E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationHorizontalReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200260</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationHorizontalRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200264</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationHorizontalRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200268</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationHorizontalSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20026E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationVerticalReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200270</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationVerticalRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200274</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationVerticalRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200278</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationVerticalSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20027E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="OffsetXReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200280</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="OffsetXRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200284</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="OffsetXRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200288</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="OffsetXRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20028C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="OffsetXSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20028E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="OffsetYReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200290</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="OffsetYRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200294</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="OffsetYRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200298</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="OffsetYRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20029C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="OffsetYSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20029E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TestPatternReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201820</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TestPatternSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20182E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceModeIDReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201700</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DeviceModeIDSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20170E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorBitDepthReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201740</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorBitDepthRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201744</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorBitDepthRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201748</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorBitDepthRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20174C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorBitDepthSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20174E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TestPatternGeneratorSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201770</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TestPatternGeneratorSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20177E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x271530</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27153E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x271540</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27154E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ImageAbsoluteOffsetXReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272150</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ImageAbsoluteOffsetXSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27215E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ImageAbsoluteOffsetYReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272160</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ImageAbsoluteOffsetYSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27216E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorShutterModeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272310</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="SensorShutterModeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27231E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ReverseXReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272370</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ReverseXSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27237E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ReverseYReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272380</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ReverseYSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27238E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="WidthMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272610</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="WidthMaxRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272614</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="WidthMaxRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272618</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="WidthMaxRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27261C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="WidthMaxSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27261E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningHorizontalPatternReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272460</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningHorizontalPatternSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27246E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningVerticalPatternReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272470</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningVerticalPatternSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27247E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationHorizontalPatternReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272480</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationHorizontalPatternSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27248E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationVerticalPatternReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272490</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="DecimationVerticalPatternSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27249E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="HeightMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272620</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="HeightMaxRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272624</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="HeightMaxRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272628</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="HeightMaxRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27262C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>PayloadSizeReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="HeightMaxSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27262E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningHorizontalModeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272640</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningHorizontalModeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27264E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningVerticalModeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272650</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="BinningVerticalModeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27265E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+  </Group>
+  <Group Comment="AcquisitionControl register list">
+    <IntReg Name="AcquisitionModeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200300</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionModeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20030E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionStartReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200310</Address>
+      <Length>4</Length>
+      <AccessMode>WO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionStartSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20031E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionStopReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200320</Address>
+      <Length>4</Length>
+      <AccessMode>WO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionStopSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20032E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ExposureModeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200330</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ExposureModeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20033E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <FloatReg Name="ExposureTimeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200340</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>AcquisitionFrameRateReg</pInvalidator>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="ExposureTimeRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200344</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>AcquisitionFrameRateReg</pInvalidator>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="ExposureTimeRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200348</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>AcquisitionFrameRateReg</pInvalidator>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="ExposureTimeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20034E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <IntReg Name="TriggerSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200360</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20036E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerModeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200370</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerModeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20037E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerSoftwareReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200380</Address>
+      <Length>4</Length>
+      <AccessMode>WO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerSoftwareSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20038E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerSourceReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200390</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerSourceSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20039E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerActivationReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200400</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerActivationSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20040E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <FloatReg Name="AcquisitionFrameRateReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201190</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>AcquisitionTimingModeReg</pInvalidator>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>DeviceLinkThroughputLimitReg</pInvalidator>
+      <pInvalidator>ExposureTimeReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="AcquisitionFrameRateRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201194</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>AcquisitionTimingModeReg</pInvalidator>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>DeviceLinkThroughputLimitReg</pInvalidator>
+      <pInvalidator>ExposureTimeReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="AcquisitionFrameRateRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201198</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>AcquisitionTimingModeReg</pInvalidator>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>DeviceLinkThroughputLimitReg</pInvalidator>
+      <pInvalidator>ExposureTimeReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="AcquisitionFrameRateSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20119E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <IntReg Name="AcquisitionBurstFrameCountReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201220</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionBurstFrameCountRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201224</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionBurstFrameCountRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201228</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionBurstFrameCountSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20122E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionTimingModeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201230</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionTimingModeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20123E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionFrameCountReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201270</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionFrameCountRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201274</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionFrameCountRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201278</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionFrameCountSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20127E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerOverlapReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201360</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TriggerOverlapSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20136E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionAbortReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201370</Address>
+      <Length>4</Length>
+      <AccessMode>WO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionAbortSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20137E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ExposureBurstCountReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x271570</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ExposureBurstCountRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x271574</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ExposureBurstCountRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x271578</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ExposureBurstCountRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27157C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="ExposureBurstCountSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27157E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionStatusReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272300</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>UserOutputSelectorReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionStatusSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27230E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionStatusSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272250</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="AcquisitionStatusSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27225E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <FloatReg Name="TriggerDelayReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272410</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="TriggerDelayRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272414</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="TriggerDelayRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272418</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="TriggerDelaySettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27241E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="SensorLinePeriodReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272550</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="SensorLinePeriodRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272554</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="SensorLinePeriodRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272558</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="SensorLinePeriodRangeIncReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27255C</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="SensorLinePeriodSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27255E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+  </Group>
+  <Group Comment="DigitalIOControl register list">
+    <IntReg Name="LineSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200420</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20042E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineModeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200430</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>LineSelectorReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineModeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20043E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineInverterReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200440</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>LineSelectorReg</pInvalidator>
+      <pInvalidator>UserOutputSelectorReg</pInvalidator>
+      <pInvalidator>UserOutputValueReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineInverterSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20044E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineStatusReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200450</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>LineInverterReg</pInvalidator>
+      <pInvalidator>LineModeReg</pInvalidator>
+      <pInvalidator>LineSelectorReg</pInvalidator>
+      <pInvalidator>LineSourceReg</pInvalidator>
+      <pInvalidator>UserOutputSelectorReg</pInvalidator>
+      <pInvalidator>UserOutputValueReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineStatusSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20045E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineSourceReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200470</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineSourceSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20047E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineFormatReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200480</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>LineSelectorReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineFormatSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20048E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="UserOutputSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200490</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>UserOutputValueReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="UserOutputSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20049E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="UserOutputValueReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200500</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>UserOutputSelectorReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="UserOutputValueSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20050E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineStatusAllReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201330</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>LineInverterReg</pInvalidator>
+      <pInvalidator>LineModeReg</pInvalidator>
+      <pInvalidator>LineSelectorReg</pInvalidator>
+      <pInvalidator>LineSourceReg</pInvalidator>
+      <pInvalidator>UserOutputSelectorReg</pInvalidator>
+      <pInvalidator>UserOutputValueReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineStatusAllSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20133E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="UserOutputValueAllReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201340</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>UserOutputSelectorReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="UserOutputValueAllSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20134E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="UserOutputValueAllMaskReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201350</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>UserOutputSelectorReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="UserOutputValueAllMaskSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20135E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineDebounceTimeRisingEdgeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272390</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineDebounceTimeRisingEdgeRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272394</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineDebounceTimeRisingEdgeRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272398</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineDebounceTimeRisingEdgeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27239E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineDebounceTimeFallingEdgeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272400</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineDebounceTimeFallingEdgeRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272404</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineDebounceTimeFallingEdgeRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x272408</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LineDebounceTimeFallingEdgeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27240E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+  </Group>
+  <Group Comment="CounterAndTimerControl register list">
+    <IntReg Name="TimestampResetSourceReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201840</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TimestampResetSourceSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20184E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TimestampResetModeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x201850</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TimestampResetModeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20185E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TimestampResetReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x273070</Address>
+      <Length>4</Length>
+      <AccessMode>WO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TimestampResetSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27307E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TimestampResetSourceInvertReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x273080</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="TimestampResetSourceInvertSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x27308E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+  </Group>
+  <Group Comment="AnalogControl register list">
+    <IntReg Name="GainSelectorReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200530</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="GainSelectorSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20053E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <FloatReg Name="GainReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200540</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="GainRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200544</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="GainRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200548</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+    <FloatReg Name="GainSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20054E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Endianess>LittleEndian</Endianess>
+    </FloatReg>
+  </Group>
+  <Group Comment="LUTControl register list">
+    <IntReg Name="LUTEnableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200610</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LUTEnableSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20061E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LUTIndexReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200620</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LUTIndexRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200624</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LUTIndexRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200628</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LUTIndexSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20062E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LUTValueReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200630</Address>
+      <Length>4</Length>
+      <AccessMode>RW</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>LUTIndexReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LUTValueRangeMinReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200634</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>LUTIndexReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LUTValueRangeMaxReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200638</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>LUTIndexReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="LUTValueSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20063E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+  </Group>
+  <Group Comment="TransportLayerControl register list">
+    <IntReg Name="PayloadSizeReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x200660</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <pInvalidator>BinningHorizontalReg</pInvalidator>
+      <pInvalidator>BinningVerticalReg</pInvalidator>
+      <pInvalidator>DecimationHorizontalReg</pInvalidator>
+      <pInvalidator>DecimationVerticalReg</pInvalidator>
+      <pInvalidator>HeightReg</pInvalidator>
+      <pInvalidator>OffsetXReg</pInvalidator>
+      <pInvalidator>OffsetYReg</pInvalidator>
+      <pInvalidator>PixelFormatReg</pInvalidator>
+      <pInvalidator>WidthReg</pInvalidator>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+    <IntReg Name="PayloadSizeSettableReg" NameSpace="Custom">
+      <Visibility>Invisible</Visibility>
+      <Address>0x20066E</Address>
+      <Length>4</Length>
+      <AccessMode>RO</AccessMode>
+      <pPort>Device</pPort>
+      <Sign>Unsigned</Sign>
+      <Endianess>LittleEndian</Endianess>
+    </IntReg>
+  </Group>
+  <Group Comment="UserSetControl register list"/>
+  <Group Comment="LEDControl register list"/>
+  <Group Comment="Ports">
+    <Port Name="Device" NameSpace="Standard">
+      <ToolTip>Port giving access to the camera.</ToolTip>
+    </Port>
+  </Group>
+</RegisterDescription><!--End of file-->
+

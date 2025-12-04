@@ -1,0 +1,102 @@
+<?xml version="1.0" standalone="no" ?>
+<hdf5_layout  auto_ndattr_default="false">
+  <global name="detector_data_destination" ndattribute="DataDestination"></global>
+  <group name="entry">
+    <group name="detector">
+      <dataset name="data1" source="detector" det_default="true">
+	<attribute name="ECAL" source="constant" value="0.0,0.01,0.0" type="float"></attribute>
+	<attribute name="Machine" source="constant" value="AttoMap300" type="string"></attribute>
+
+	<attribute name="MotorXLineStartRBV" source="ndattribute" ndattribute="MotorXLineStartRBV"></attribute>
+	<attribute name="MotorYLineStartRBV" source="ndattribute" ndattribute="MotorYLineStartRBV"></attribute>
+	<attribute name="ScanXWidth" source="ndattribute" ndattribute="ScanXWidth"></attribute>
+	<attribute name="oldScanXWidth" source="ndattribute" ndattribute="oldScanXWidth"></attribute>
+	<attribute name="ScanXStartingPos" source="ndattribute" ndattribute="ScanXStartingPos"></attribute>
+	<attribute name="ScanXNumPoints" source="ndattribute" ndattribute="ScanXNumPoints"></attribute>
+	<attribute name="PulsesPerTrigger" source="ndattribute" ndattribute="PulsesPerTrigger"></attribute>
+	<attribute name="ScanXMotorVelocity" source="ndattribute" ndattribute="ScanXMotorVelocity"></attribute>
+	<attribute name="ScanYNumberOfPoints" source="ndattribute" ndattribute="ScanYNumberOfPoints"></attribute>
+	<attribute name="ScanYWidth" source="ndattribute" ndattribute="ScanYWidth"></attribute>
+	<attribute name="SaveDest" source="ndattribute" ndattribute="SaveDest"></attribute>
+
+
+      </dataset>
+	<dataset name="MotorX_RBV" source="ndattribute" ndattribute="MotorXRBV">
+	</dataset>
+	<dataset name="MotorY_RBV" source="ndattribute" ndattribute="MotorYLineStartRBV">
+	</dataset>
+	<dataset name="RealTime" source="ndattribute" ndattribute="CHAN1SCA0">
+	</dataset>
+	<dataset name="ResetTicks" source="ndattribute" ndattribute="CHAN1SCA1">
+	</dataset>
+	<dataset name="AllGood" source="ndattribute" ndattribute="CHAN1SCA4">
+	</dataset>
+	<dataset name="Photo_Diode" source="ndattribute" ndattribute="Photo_Diode">
+	</dataset>
+    </group>
+    <group name="Source">
+	<attribute name="SRPS_Voltage" source="ndattribute" ndattribute="SRPS_Voltage"></attribute>
+	<attribute name="SRPS_Current" source="ndattribute" ndattribute="SRPS_Current"></attribute>
+	<attribute name="SRPS_Power" source="ndattribute" ndattribute="SRPS_Power"></attribute>
+	<attribute name="SRPS_G1" source="ndattribute" ndattribute="SRPS_G1"></attribute>
+	<attribute name="SRPS_G2" source="ndattribute" ndattribute="SRPS_G2"></attribute>
+	<attribute name="SRPS_G3" source="ndattribute" ndattribute="SRPS_G3"></attribute>
+	<attribute name="SRPS_Filament" source="ndattribute" ndattribute="SRPS_Filament"></attribute>
+	<attribute name="SRPS_Pressure" source="ndattribute" ndattribute="SRPS_Pressure"></attribute>
+	<attribute name="SRPS_MotorA" source="ndattribute" ndattribute="SRPS_MotorA"></attribute>
+	<attribute name="SRPS_MotorB" source="ndattribute" ndattribute="SRPS_MotorB"></attribute>
+	<attribute name="SRPS_Material" source="ndattribute" ndattribute="SRPS_Material"></attribute>
+	<attribute name="SRPS_Target" source="ndattribute" ndattribute="SRPS_Target"></attribute>
+	<attribute name="SRPS_State" source="ndattribute" ndattribute="SRPS_State"></attribute>
+
+    </group>
+    <group name="Optic">
+	<attribute name="Optic_Position" source="ndattribute" ndattribute="Optic_Position"></attribute>
+	<attribute name="Optic_Description" source="ndattribute" ndattribute="Optic_Description"></attribute>
+	<attribute name="Optic_NAupstream" source="ndattribute" ndattribute="Optic_NAupstream"></attribute>
+	<attribute name="Optic_NAdownstream" source="ndattribute" ndattribute="Optic_NAdownstream"></attribute>
+    </group>
+    <group name="Filter">
+	<attribute name="Filter_Position" source="ndattribute" ndattribute="Filter_Position"></attribute>
+	<attribute name="Filter_Description" source="ndattribute" ndattribute="Filter_Description"></attribute>
+	<attribute name="Filter_Element" source="ndattribute" ndattribute="Filter_Element"></attribute>
+	<attribute name="Filter_Thickness" source="ndattribute" ndattribute="Filter_Thickness"></attribute>
+    </group>
+    <group name="AttoMap">
+	<attribute name="SampleYMotor" source="ndattribute" ndattribute="SampleYMotor"></attribute>
+	<attribute name="SampleXMotor" source="ndattribute" ndattribute="SampleXMotor"></attribute>
+	<attribute name="SampleZMotor" source="ndattribute" ndattribute="SampleZMotor"></attribute>
+
+	<attribute name="SourceZMotor" source="ndattribute" ndattribute="SourceZMotor"></attribute>
+	<attribute name="SourceYMotor" source="ndattribute" ndattribute="SourceYMotor"></attribute>
+	<attribute name="SourceXMotor" source="ndattribute" ndattribute="SourceXMotor"></attribute>
+
+	<attribute name="OpticsZMotor" source="ndattribute" ndattribute="OpticsZMotor"></attribute>
+	<attribute name="OpticsYMotor" source="ndattribute" ndattribute="OpticsYMotor"></attribute>
+	<attribute name="OpticsXMotor" source="ndattribute" ndattribute="OpticsXMotor"></attribute>
+
+	<attribute name="CameraShuttleMotor" source="ndattribute" ndattribute="CameraShuttleMotor"></attribute>
+	<attribute name="DetectorRMotor" source="ndattribute" ndattribute="DetectorRMotor"></attribute>
+	<attribute name="MainRotaionPositionMotor" source="ndattribute" ndattribute="MainRotaionMotor"></attribute>
+
+	<attribute name="AnodeXMotor" source="ndattribute" ndattribute="AnodeXMotor"></attribute>
+	<attribute name="AnodeZMotor" source="ndattribute" ndattribute="AnodeZMotor"></attribute>
+	<attribute name="DetectorRMotor" source="ndattribute" ndattribute="DetectorRMotor"></attribute>
+	<attribute name="InclineYMotor" source="ndattribute" ndattribute="InclineYMotor"></attribute>
+
+
+
+
+    </group>
+    <group name="NDattributes" ndattr_default="false">
+      <attribute name="NX_class" source="constant" value="NXcollection" type="string"/>
+    </group>
+    <group name="instruments"  >
+    </group>
+  </group>
+
+
+
+
+</hdf5_layout>
+

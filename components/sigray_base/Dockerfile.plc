@@ -1,0 +1,26 @@
+ARG SIGRAY_BASE_TAG
+
+FROM sigray/base:$SIGRAY_BASE_TAG AS variation
+
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+ARG SIGRAY_GID
+RUN addgroup --gid $SIGRAY_GID sigray && \
+    adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+WORKDIR /opt/epics/synApps/iocs/plc/
+
+# Install IOC: plc
+WORKDIR /opt/epics/synApps/iocs/
+COPY --from=iocs --chown=sigray:sigray plc plc
+WORKDIR /opt/epics/synApps/iocs/plc
+RUN make clean && make -j
+
+WORKDIR /opt/epics/synApps/iocs/plc/iocBoot/iocplc
+
+# Prevent host file permission issues by making the IOC folder be owned by user sigray and logging in a>
+RUN chown -R sigray:sigray /opt/epics/synApps/iocs/plc
+
+USER sigray

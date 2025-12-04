@@ -1,0 +1,98 @@
+ARG REMOTE_TAG
+
+FROM ubuntu:18.04 AS epics
+
+# Set EPICS environment variables
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PATH=${PATH}:/opt/epics/base/bin/linux-x86_64:/opt/epics/synApps/support/utils:/opt/epics/extensions/bin/linux-x86_64
+
+# Run some updates, install EPICS dependencies, make an epics directory
+RUN apt-get update && apt-get install -y \
+    autoconf \
+    build-essential \
+    cmake \
+    git \
+    iputils-ping \
+    libnet1-dev \
+    libpcap0.8-dev \
+    libreadline-dev \
+    libtool \
+    libxext-dev \
+    libusb-dev \
+    libusb-1.0-0-dev \
+    libx11-dev \
+    net-tools \
+    pkg-config \
+    re2c \
+    screen \
+    telnet \
+    tzdata \
+    usbutils \
+    vim \
+    wget && \
+    mkdir -p /opt/epics
+
+# Install procServ to run the IOC in the background with telnet connection
+WORKDIR /opt
+RUN wget https://github.com/ralphlange/procServ/releases/download/v2.8.0/procServ-2.8.0.tar.gz && \
+    tar xvf procServ-2.8.0.tar.gz
+WORKDIR /opt/procServ-2.8.0
+RUN sh configure --enable-access-from-anywhere && \
+    make && make install && \
+    cd ..; rm -rf procServ-2.8.0*
+
+# Compile EPICS base
+WORKDIR /opt/epics
+RUN wget https://epics.anl.gov/download/base/base-3.15.6.tar.gz && \
+    tar xvzf base-3.15.6.tar.gz && \
+    ln -sf base-3.15.6 base
+WORKDIR /opt/epics/base
+RUN make clean && make -j
+WORKDIR /opt/epics
+
+ARG SIGRAY_GID=1000
+RUN addgroup --gid $SIGRAY_GID sigray && \
+    adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+FROM epics AS apx1-base
+
+ARG EPICS_CA_SERVER_PORT=8100
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Compile synApps from frozen file
+COPY assemble_synApps.sh /opt/epics
+RUN /bin/bash assemble_synApps.sh
+WORKDIR /opt/epics/synApps/support
+RUN make release && make
+
+# Clone IOC and compile
+RUN mkdir -p /opt/epics/synApps/iocs/ 
+WORKDIR /opt/epics/synApps/iocs/ 
+
+ARG breakpt
+ARG BITBUCKET_APP_PASSWORD
+RUN git clone https://sigraydeployment:$BITBUCKET_APP_PASSWORD@bitbucket.org/sigray/apx1.git
+WORKDIR /opt/epics/synApps/iocs/apx1
+RUN make clean && make -j
+
+
+# Use Ernesto's galil configuration files from docker-src-motion
+WORKDIR /opt/epics/synApps/iocs/apx1/iocBoot/iocapx1
+COPY msi msi
+COPY conf conf
+
+FROM sigray/apx1:$REMOTE_TAG-base AS apx1-variation
+
+# Append the post-startup service file to run after IOC INIT
+COPY post.cfg* .
+RUN sed -i '/date/s/$/\n\n< post.cfg/' st.cmd;
+
+# Comment out meer
+RUN sed -i '/< meer/s/^/#/' st.cmd
+
+# Prevent host file permission issues by making the IOC folder be owned by user sigray and logging in as user sigray
+RUN chown -R sigray:sigray /opt/epics/synApps/iocs
+
+WORKDIR /opt/epics/synApps/iocs/apx1/iocBoot/iocapx1
+USER sigray

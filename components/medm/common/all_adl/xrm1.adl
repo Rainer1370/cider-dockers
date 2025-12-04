@@ -1,0 +1,2127 @@
+
+file {
+	name="/home/oxygen/MOONEY/epics/synApps/support/xxx/xrm1App/op/adl/xrm1.adl"
+	version=030107
+}
+display {
+	object {
+		x=1145
+		y=25
+		width=440
+		height=200
+	}
+	clr=64
+	bclr=1
+	cmap=""
+	gridSpacing=10
+	gridOn=0
+	snapToGrid=1
+}
+"color map" {
+	ncolors=65
+	colors {
+		ffffff,
+		ececec,
+		dadada,
+		c8c8c8,
+		bbbbbb,
+		aeaeae,
+		9e9e9e,
+		919191,
+		858585,
+		787878,
+		696969,
+		5a5a5a,
+		464646,
+		2d2d2d,
+		000000,
+		00d800,
+		1ebb00,
+		339900,
+		2d7f00,
+		216c00,
+		fd0000,
+		de1309,
+		be190b,
+		a01207,
+		820400,
+		5893ff,
+		597ee1,
+		4b6ec7,
+		3a5eab,
+		27548d,
+		fbf34a,
+		f9da3c,
+		eeb62b,
+		e19015,
+		cd6100,
+		ffb0ff,
+		d67fe2,
+		ae4ebc,
+		8b1a96,
+		610a75,
+		a4aaff,
+		8793e2,
+		6a73c1,
+		4d52a4,
+		343386,
+		c7bb6d,
+		b79d5c,
+		a47e3c,
+		7d5627,
+		58340f,
+		99ffff,
+		73dfff,
+		4ea5f9,
+		2a63e4,
+		0a00b8,
+		ebf1b5,
+		d4db9d,
+		bbc187,
+		a6a462,
+		8b8239,
+		73ff6b,
+		52da3b,
+		3cb420,
+		289315,
+		1a7309,
+	}
+}
+"related display" {
+	object {
+		x=0
+		y=20
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Table1 (S)"
+		name="table.adl"
+		args="P=xrm1:,Q=Table1,T=table1,M0X=m1,M0Y=m2,M1Y=m3,M2X=m4,M2Y=m5,M2Z=m6"
+	}
+	display[1] {
+		xrm1el="Table1 (L)"
+		name="table_full.adl"
+		args="P=xrm1:,Q=Table1,T=table1,M0X=m1,M0Y=m2,M1Y=m3,M2X=m4,M2Y=m5,M2Z=m6"
+	}
+	display[2] {
+		xrm1el="Table2 (S) (no Z)"
+		name="table.adl"
+		args="P=xrm1:,Q=Table2,T=table2,M0X=m1,M0Y=m2,M1Y=m3,M2X=m4,M2Y=m5,M2Z=junk"
+	}
+	display[3] {
+		xrm1el="Table2 (L) (no Z)"
+		name="table_full.adl"
+		args="P=xrm1:,Q=Table2,T=table2,M0X=m1,M0Y=m2,M1Y=m3,M2X=m4,M2Y=m5,M2Z=junk"
+	}
+	display[4] {
+		xrm1el="Table3 (S) (no X)"
+		name="table.adl"
+		args="P=xrm1:,Q=Table3,T=table3,M0X=junk,M0Y=m2,M1Y=m3,M2X=junk,M2Y=m5,M2Z=m6"
+	}
+	display[5] {
+		xrm1el="Table3 (L) (no X)"
+		name="table_full.adl"
+		args="P=xrm1:,Q=Table3,T=table3,M0X=junk,M0Y=m2,M1Y=m3,M2X=junk,M2Y=m5,M2Z=m6"
+	}
+	display[6] {
+		xrm1el="Table4 (S) (no X or Z)"
+		name="table.adl"
+		args="P=xrm1:,Q=Table4,T=table4,M0X=junk,M0Y=m2,M1Y=m3,M2X=junk,M2Y=m5,M2Z=junk"
+	}
+	display[7] {
+		xrm1el="Table4 (L) (no X or Z)"
+		name="table_full.adl"
+		args="P=xrm1:,Q=Table4,T=table4,M0X=junk,M0Y=m2,M1Y=m3,M2X=junk,M2Y=m5,M2Z=junk"
+	}
+	display[9] {
+		xrm1el="ASRP mirror table"
+		name="ASRPmirrorTable.adl"
+		args="P=xrm1:,TBL=mt1,VERT=xrm1:m7,PITCH=xrm1:m8"
+	}
+	display[10] {
+		xrm1el="Table1 soft (S)"
+		name="table_soft.adl"
+		args="P=xrm1:,Q=Table1,T=table1,M0X=m1,M0Y=m2,M1Y=m3,M2X=m4,M2Y=m5,M2Z=m6"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Tables"
+}
+"related display" {
+	object {
+		x=0
+		y=0
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="1-8"
+		name="topMotors8.adl"
+		args="P=xrm1:,M1=m1,M2=m2,M3=m3,M4=m4,M5=m5,M6=m6,M7=m7,M8=m8"
+	}
+	display[1] {
+		xrm1el="9-16"
+		name="topMotors8.adl"
+		args="P=xrm1:,M1=m9,M2=m10,M3=m11,M4=m12,M5=m13,M6=m14,M7=m15,M8=m16"
+	}
+	display[2] {
+		xrm1el="17-24"
+		name="topMotors8.adl"
+		args="P=xrm1:,M1=m17,M2=m18,M3=m19,M4=m20,M5=m21,M6=m22,M7=m23,M8=m24"
+	}
+	display[3] {
+		xrm1el="25-32"
+		name="topMotors8.adl"
+		args="P=xrm1:,M1=m25,M2=m26,M3=m27,M4=m28,M5=m29,M6=m30,M7=m31,M8=m32"
+	}
+	display[4] {
+		xrm1el="33-40"
+		name="topMotors8.adl"
+		args="P=xrm1:,M1=m33,M2=m34,M3=m35,M4=m36,M5=m37,M6=m38,M7=m39,M8=m40"
+	}
+	display[5] {
+		xrm1el="41-48"
+		name="topMotors8.adl"
+		args="P=xrm1:,M1=m41,M2=m42,M3=m43,M4=m44,M5=m45,M6=m46,M7=m47,M8=m48"
+	}
+	display[6] {
+		xrm1el="soft motors 1-10"
+		name="softMotors10.adl"
+		args="P=xrm1:,SM1=SM1,SM2=SM2,SM3=SM3,SM4=SM4,SM5=SM5,SM6=SM6,SM7=SM7,SM8=SM8,SM9=SM9,SM10=SM10"
+	}
+	display[7] {
+		xrm1el="Pseudo-motors"
+		name="topMotors4.adl"
+		args="P=xrm1:,M1=pm1,M2=pm2,M3=pm3,M4=pm4"
+	}
+	display[8] {
+		xrm1el="motor status 16"
+		name="motorStatus16.adl"
+		args="P=xrm1:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Motors"
+}
+"related display" {
+	object {
+		x=0
+		y=60
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Kohzu Graphic (GEOM 1)"
+		name="kohzuGraphic.adl"
+		args="P=xrm1:,mTH=m9,mY1=m10,mZ2=m11,mCHI2=m12,mTH2=m13,mX=m14,mY=m15,mX2=m16,QE=BraggE,PVE=BraggEAO,QL=BraggLambda,PVL=BraggLambdaAO,QTh=BraggTheta,PVTh=BraggThetaAO"
+	}
+	display[1] {
+		xrm1el="Kohzu Graphic (GEOM 2)"
+		name="kohzu2Graphic.adl"
+		args="P=xrm1:,mTH=m9,mY2=m10,mZ2=m11,mCHI2=m12,mTH2=m13,mX=m14,mY=m15,mX2=m16,QE=BraggE,PVE=BraggEAO,QL=BraggLambda,PVL=BraggLambdaAO,QTh=BraggTheta,PVTh=BraggThetaAO"
+	}
+	display[2] {
+		xrm1el="KohzuSeq (tiny)"
+		name="kohzuSeqCtl_tiny.adl"
+		args="P=xrm1:"
+	}
+	display[3] {
+		xrm1el="KohzuSeq"
+		name="kohzuSeqCtl.adl"
+		args="P=xrm1:"
+	}
+	display[4] {
+		xrm1el="KohzuSeq (All)"
+		name="kohzuSeqCtl_All.adl"
+		args="P=xrm1:"
+	}
+	display[5] {
+		xrm1el="Energy-scan parameters"
+		name="scanParms.adl"
+		args="P=xrm1:,Q=BraggE,PV=BraggEAO"
+	}
+	display[6] {
+		xrm1el="Theta-scan parameters"
+		name="scanParms.adl"
+		args="P=xrm1:,Q=BraggTheta,PV=BraggThetaAO"
+	}
+	display[7] {
+		xrm1el="Wavelength-scan parameters"
+		name="scanParms.adl"
+		args="P=xrm1:,Q=BraggLambda,PV=BraggLambdaAO"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Monochrom"
+}
+"related display" {
+	object {
+		x=140
+		y=0
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Scan1 (for all scans)"
+		name="scan.adl"
+		args="P=xrm1:,N=1,S=scan1"
+	}
+	display[1] {
+		xrm1el="Scan2 (for 2D & higher scans)"
+		name="scan.adl"
+		args="P=xrm1:,N=2,S=scan2"
+	}
+	display[2] {
+		xrm1el="Scan3 (for 3D & higher scans)"
+		name="scan.adl"
+		args="P=xrm1:,N=3,S=scan3"
+	}
+	display[3] {
+		xrm1el="Scan4 (for 4D scans)"
+		name="scan.adl"
+		args="P=xrm1:,N=4,S=scan4"
+	}
+	display[4] {
+		xrm1el="ScanH (for Hardware-assisted scans)"
+		name="scan.adl"
+		args="P=xrm1:,N=H,S=scanH"
+	}
+	display[5] {
+		xrm1el="test scanParms2Pos"
+		name="scanParms2Pos.adl"
+		args="P=xrm1:,Q=m7_8,SCAN=xrm1:scan1,PV1=xrm1:m7,PV2=xrm1:m8"
+	}
+	display[7] {
+		xrm1el="saveData controls"
+		name="scan_saveData.adl"
+		args="P=xrm1:"
+	}
+	display[9] {
+		xrm1el="aux scan"
+		name="scanAux.adl"
+		args="P=xrm1:,S=scanAux"
+	}
+	display[11] {
+		xrm1el="scanProgress"
+		name="ProgressBar.adl"
+		args="P=xrm1:,B=xrm1:scanProgress:"
+	}
+	display[14] {
+		xrm1el="scan1Menu"
+		name="configMenu.adl"
+		args="P=xrm1:,CONFIG=scan1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Scan"
+}
+"related display" {
+	object {
+		x=70
+		y=100
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Scaler 1"
+		name="scaler16m.adl"
+		args="P=xrm1:,S=scaler1"
+	}
+	display[1] {
+		xrm1el="Scaler 2"
+		name="scaler.adl"
+		args="P=xrm1:,S=scaler2"
+	}
+	display[2] {
+		xrm1el="Scaler 3"
+		name="scaler.adl"
+		args="P=xrm1:,S=scaler3"
+	}
+	display[3] {
+		xrm1el="Scaler1 (16 ch)"
+		name="scaler16.adl"
+		args="P=xrm1:,S=scaler1"
+	}
+	display[4] {
+		xrm1el="Scaler1 (32 ch)"
+		name="scaler32.adl"
+		args="P=xrm1:,S=scaler1"
+	}
+	display[5] {
+		xrm1el="Scaler1 (64 ch)"
+		name="scaler64.adl"
+		args="P=xrm1:,S=scaler1"
+	}
+	display[7] {
+		xrm1el="Scaler 1 modCalc"
+		name="scaler16m.adl"
+		args="P=xrm1:,S=scaler1"
+	}
+	display[8] {
+		xrm1el="SIS3820 scaler32"
+		name="scaler32.adl"
+		args="P=xrm1:3820:,S=scaler1"
+	}
+	display[9] {
+		xrm1el="SIS3820 scaler8"
+		name="scaler.adl"
+		args="P=xrm1:3820:,S=scaler1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Scalers"
+}
+"related display" {
+	object {
+		x=210
+		y=100
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Keithley 2000 DMM #1"
+		name="Keithley2kDMM_mf.adl"
+		args="P=xrm1:,Dmm=D1"
+	}
+	display[1] {
+		xrm1el="Keithley 2000 DMM #2"
+		name="Keithley2kDMM_mf.adl"
+		args="P=xrm1:,Dmm=D2"
+	}
+	clr=0
+	bclr=63
+	xrm1el="-DMM"
+}
+"related display" {
+	object {
+		x=140
+		y=120
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="HP Laser Axis 1"
+		name="HPLaserAxis.adl"
+		args="P=xrm1:,Q=HPLaser1"
+	}
+	display[1] {
+		xrm1el="HP Laser Axis 2"
+		name="HPLaserAxis.adl"
+		args="P=xrm1:,Q=HPLaser2"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-HP"
+}
+"related display" {
+	object {
+		x=0
+		y=100
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Spherical Grating Monochromator (tiny)"
+		name="SGM_tiny.adl"
+		args="P=xrm1:,N=1,M_x=m7,M_rIn=m6,M_rOut=m8"
+	}
+	display[1] {
+		xrm1el="Spherical Grating Monochromator"
+		name="SGM.adl"
+		args="P=xrm1:,N=1,M_x=m7,M_rIn=m6,M_rOut=m8"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-SGM mono"
+}
+"related display" {
+	object {
+		x=0
+		y=40
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="2-post Mirror"
+		name="2postMirror.adl"
+		args="P=xrm1:,Q=M1,mDn=m1,mUp=m2"
+	}
+	display[1] {
+		xrm1el=" "
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Mirror"
+}
+"related display" {
+	object {
+		x=0
+		y=80
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="High resolution monochromator (nested)"
+		name="hr_nested.adl"
+		args="P=xrm1:,N=1"
+	}
+	display[1] {
+		xrm1el="High resolution monochromator (symmetric)"
+		name="hr_symmetric.adl"
+		args="P=xrm1:,N=1"
+	}
+	display[2] {
+		xrm1el="High resolution monochromator control"
+		name="hrSeqCtl_All.adl"
+		args="P=xrm1:,N=1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-HR mono"
+}
+"related display" {
+	object {
+		x=280
+		y=60
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="IOC Status soft ioc"
+		name="ioc_stats_soft.adl"
+		args="ioc=xrm1"
+	}
+	display[1] {
+		xrm1el="IOC Status vxworks ioc"
+		name="ioc_stats_vxworks.adl"
+		args="ioc=xrm1"
+	}
+	display[2] {
+		xrm1el="save_restore Status"
+		name="save_restoreStatus.adl"
+		args="P=xrm1:"
+	}
+	display[3] {
+		xrm1el="alive record"
+		name="aliveRecord.adl"
+		args="P=xrm1:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Status"
+}
+"related display" {
+	object {
+		x=140
+		y=40
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="generic VME"
+		name="recVme.adl"
+		args="P=xrm1:,Q=vme1"
+	}
+	display[1] {
+		xrm1el="generic CAMAC"
+		name="CAMAC_IO.adl"
+		args="REC=xrm1:camac1"
+	}
+	display[2] {
+		xrm1el="asyn GPIB"
+		name="asynOctet.adl"
+		args="P=xrm1:,R=gpib1"
+	}
+	display[3] {
+		xrm1el="deviceCmdReply 1"
+		name="deviceCmdReply.adl"
+		args="P=xrm1:,N=1"
+	}
+	display[4] {
+		xrm1el="deviceCmdReply 2"
+		name="deviceCmdReply.adl"
+		args="P=xrm1:,N=2"
+	}
+	display[5] {
+		xrm1el="deviceCmdReply 3"
+		name="deviceCmdReply.adl"
+		args="P=xrm1:,N=3"
+	}
+	display[6] {
+		xrm1el="deviceCmdReply 4"
+		name="deviceCmdReply.adl"
+		args="P=xrm1:,N=4"
+	}
+	display[7] {
+		xrm1el="deviceCmdReply 5"
+		name="deviceCmdReply.adl"
+		args="P=xrm1:,N=5"
+	}
+	display[8] {
+		xrm1el="deviceCmdReply 6"
+		name="deviceCmdReply.adl"
+		args="P=xrm1:,N=6"
+	}
+	display[9] {
+		xrm1el="deviceCmdReply 7"
+		name="deviceCmdReply.adl"
+		args="P=xrm1:,N=7"
+	}
+	display[10] {
+		xrm1el="deviceCmdReply 8"
+		name="deviceCmdReply.adl"
+		args="P=xrm1:,N=8"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-GenericIO"
+}
+"related display" {
+	object {
+		x=280
+		y=20
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="1 BM BPM info"
+		name="xx_BM_BPM.adl"
+		args="xx=28us"
+	}
+	display[1] {
+		xrm1el="1 ID BPM info"
+		name="xx_ID_BPM.adl"
+		args="xx=28us"
+	}
+	display[2] {
+		xrm1el="1 ID basic control"
+		name="IDControl.adl"
+		args="ID=28us"
+	}
+	display[3] {
+		xrm1el="1 ID sync-scan control"
+		name="IDSyncScan.adl"
+		args="ID=28us"
+	}
+	display[4] {
+		xrm1el="new ID control"
+		name="xxIDCtrl.adl"
+		args="P=xrm1:,xx=28"
+	}
+	display[5] {
+		xrm1el="new ID control (us)"
+		name="xxIDCtrl.adl"
+		args="P=xrm1:,xx=28us"
+	}
+	display[6] {
+		xrm1el="24 hr. Beam History"
+		name="beamHistory.adl"
+	}
+	display[7] {
+		xrm1el="24 hr. beam history, etc."
+		name="beamHistory_full.adl"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-OPS"
+}
+"related display" {
+	object {
+		x=70
+		y=0
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el=" "
+	}
+	display[1] {
+		xrm1el="User Filter"
+		name="2filter.adl"
+		args="P=xrm1:,Q1=fltr1:,Q2=fltr2:,LOCK1=fltr_1_2:,LOCK2=fltr_1_2:"
+	}
+	display[2] {
+		xrm1el="User Filter Setup"
+		name="2filter_setup.adl"
+		args="P=xrm1:,Q1=fltr1:,Q2=fltr2:,LOCK1=fltr_1_2:,LOCK2=fltr_1_2:"
+	}
+	display[3] {
+		xrm1el="XIA pfcu"
+		name="pf4.adl"
+		args="P=xrm1:,H=pf401:,A=A,B=B,PV=,MONO="
+	}
+	display[4] {
+		xrm1el="XIA pfcu (synApps 5.2.1)"
+		name="pf4dual.adl"
+		args="P=xrm1:,PV1=xrm1:pf4_1:,PV2=xrm1:Unidig1Bo,MONO=xrm1:BraggERdbkAO"
+	}
+	display[6] {
+		xrm1el="PF4 Filter"
+		name="pf4.adl"
+		args="P=xrm1:,H=pf4:,A=A,B=B,MONO=xrm1:BraggEAO,B1=xrm1:Unidig1Bo3,B2=xrm1:Unidig1Bo4,B3=xrm1:Unidig1Bo5,B4=xrm1:Unidig1Bo6,B5=xrm1:Unidig1Bo7,B6=xrm1:Unidig1Bo8,B7=xrm1:Unidig1Bo9,B8=xrm1:Unidig1Bo10"
+	}
+	display[7] {
+		xrm1el="PF4 Filter small"
+		name="pf4small.adl"
+		args="P=xrm1:,H=pf4:,A=A,B=B,MONO=xrm1:BraggEAO,B1=xrm1:Unidig1Bo3,B2=xrm1:Unidig1Bo4,B3=xrm1:Unidig1Bo5,B4=xrm1:Unidig1Bo6,B5=xrm1:Unidig1Bo7,B6=xrm1:Unidig1Bo8,B7=xrm1:Unidig1Bo9,B8=xrm1:Unidig1Bo10"
+	}
+	display[9] {
+		xrm1el="PF4 Filter fake I/O"
+		name="pf4.adl"
+		args="P=xrm1:,H=pf4:,A=A,B=B"
+	}
+	display[10] {
+		xrm1el="PF4 FilterBank A"
+		name="pf4Bank.adl"
+		args="P=xrm1:,H=pf4:,B=A"
+	}
+	display[12] {
+		xrm1el="Alt PF4 filter 16"
+		name="filter_8_8_more.adl"
+		args="P=xrm1:,R=filter:"
+	}
+	display[13] {
+		xrm1el="Alt PF4 filter 8"
+		name="filter_8_0_more.adl"
+		args="P=xrm1:,R=filter:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Filter"
+}
+"related display" {
+	object {
+		x=280
+		y=40
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Bunch Clock Generator"
+		name="BunchClkGen.adl"
+		args="UNIT=xrm1:BnchClkGen"
+	}
+	display[1] {
+		xrm1el="Bunch Clock display A"
+		name="BunchClkGenA.adl"
+		args="UNIT=xrm1:BnchClkGen"
+	}
+	display[2] {
+		xrm1el="Bunch Clock 3id Top screen"
+		name="BunchClkGenTop.adl"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-BunchClk"
+}
+"related display" {
+	object {
+		x=70
+		y=40
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Queensgate piezo (3id)"
+		name="pzt_3id.adl"
+		args="P=xrm1:"
+	}
+	display[1] {
+		xrm1el="Queensgate piezo (std)"
+		name="pzt.adl"
+		args="P=xrm1:"
+	}
+	display[2] {
+		xrm1el="Nano2k (ch 1)"
+		name="Nano2k.adl"
+		args="P=xrm1:,S=nano,p=1"
+	}
+	display[3] {
+		xrm1el="Nano2k (ch 2)"
+		name="Nano2k.adl"
+		args="P=xrm1:,S=nano,p=2"
+	}
+	display[4] {
+		xrm1el="Huber DMC9200 servo controller"
+		name="HuberDMC4.adl"
+		args="P=xrm1:,Q=DMC1:,M1=1,M2=2,M3=3,M4=4"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Piezo"
+}
+"related display" {
+	object {
+		x=210
+		y=60
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Heidenhain AWE1024"
+		name="HeidEncoder.adl"
+		args="P=xrm1:, A=6"
+	}
+	display[1] {
+		xrm1el="Heidenhain AWE1024"
+		name="HeidEncoder.adl"
+		args="P=xrm1:, A=7"
+	}
+	display[2] {
+		xrm1el="Heidenhain ND261"
+		name="HeidND261.adl"
+		args="P=xrm1:"
+	}
+	display[3] {
+		xrm1el="Heidenhain IK320"
+		name="HeidIK320_group.adl"
+		args="P=xrm1:,card=card0,group=5"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Encoders"
+}
+"related display" {
+	object {
+		x=140
+		y=100
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Autocollimator"
+		name="Elcomat.adl"
+		args="P=xrm1:"
+	}
+	display[1] {
+		xrm1el=" "
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Autocoll"
+}
+"related display" {
+	object {
+		x=280
+		y=0
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="orientation matrix"
+		name="orient.adl"
+		args="P=xrm1:,O=_0,PM=xrm1:,mTTH=m9,mTH=m10,mCHI=m11,mPHI=m12"
+	}
+	display[1] {
+		xrm1el="orient9"
+		name="orient9.adl"
+		args="P=xrm1:,PM=xrm1:,mTTH=m9,mTH=m10,mCHI=m11,mPHI=m12"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-4 Circle"
+}
+"related display" {
+	object {
+		x=210
+		y=0
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Canberra AIM Multichannel Analyzer"
+		name="mca_small.adl"
+		args="P=xrm1:,M=aim_adc1"
+	}
+	display[1] {
+		xrm1el="MCA with ROI's"
+		name="mca.adl"
+		args="P=xrm1:,M=aim_adc1"
+	}
+	display[2] {
+		xrm1el="ADC 1"
+		name="xxIcbAdc.adl"
+		args="P=xrm1:,ADC=adc1"
+	}
+	display[3] {
+		xrm1el="TCA 1"
+		name="xxIcbTCA.adl"
+		args="P=xrm1:,TCA=tca1"
+	}
+	display[4] {
+		xrm1el="HVPS 1"
+		name="xxIcbHVPS.adl"
+		args="P=xrm1:,HVPS=hvps1"
+	}
+	display[5] {
+		xrm1el="AMP 1"
+		name="xxIcbAmp.adl"
+		args="P=xrm1:,AMP=amp1"
+	}
+	display[6] {
+		xrm1el="DSP 1"
+		name="dsp9660Gain.adl"
+		args="P=xrm1:,DSP=dsp1"
+	}
+	display[8] {
+		xrm1el="soft MCA"
+		name="mca_small.adl"
+		args="P=xrm1:,M=softMCA"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-MCA"
+}
+"related display" {
+	object {
+		x=140
+		y=80
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="4-step measurement"
+		name="4step.adl"
+		args="P=xrm1:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-4-step"
+}
+"message button" {
+	object {
+		x=350
+		y=108
+		width=90
+		height=29
+	}
+	control {
+		chan="xrm1:allstop.VAL"
+		clr=30
+		bclr=20
+	}
+	xrm1el="All Stop"
+	press_msg="1"
+}
+composite {
+	object {
+		x=350
+		y=78
+		width=82
+		height=27
+	}
+	"composite name"=""
+	children {
+		text {
+			object {
+				x=351
+				y=79
+				width=80
+				height=25
+			}
+			"basic attribute" {
+				clr=54
+			}
+			"dynamic attribute" {
+				vis="if zero"
+				chan="xrm1:alldone.VAL"
+			}
+			textix="Moving"
+		}
+		text {
+			object {
+				x=352
+				y=80
+				width=80
+				height=25
+			}
+			"basic attribute" {
+				clr=54
+			}
+			"dynamic attribute" {
+				vis="if not zero"
+				chan="xrm1:alldoneBlink.VAL"
+			}
+			textix="Moving"
+		}
+		text {
+			object {
+				x=350
+				y=78
+				width=80
+				height=25
+			}
+			"basic attribute" {
+				clr=50
+			}
+			"dynamic attribute" {
+				vis="if zero"
+				chan="xrm1:alldone.VAL"
+			}
+			textix="Moving"
+		}
+	}
+}
+"related display" {
+	object {
+		x=140
+		y=60
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="interp"
+		name="interp.adl"
+		args="P=xrm1:"
+	}
+	display[1] {
+		xrm1el="arrayTest"
+		name="arrayTest.adl"
+		args="P=xrm1:"
+	}
+	display[2] {
+		xrm1el="pvHistory 1"
+		name="pvHistory.adl"
+		args="P=xrm1:,N=1"
+	}
+	display[3] {
+		xrm1el="interpNew"
+		name="interpNew.adl"
+		args="P=xrm1:,Q=1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Array"
+}
+"related display" {
+	object {
+		x=70
+		y=60
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="vme DAC 1 Chans 1-8"
+		name="VME_DAC8.adl"
+		args="P=xrm1:,D=1"
+	}
+	display[1] {
+		xrm1el="vme DAC 2 Chans 1-8"
+		name="VME_DAC8.adl"
+		args="P=xrm1:,D=2"
+	}
+	display[2] {
+		xrm1el="dac128V 1 Chans 1-8"
+		name="topDAC8.adl"
+		args="P=xrm1:,D=3"
+	}
+	display[3] {
+		xrm1el="vme DAC 1 Chans 1-8"
+		name="topDAC8.adl"
+		args="P=xrm1:,D=1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-DAC"
+}
+"related display" {
+	object {
+		x=210
+		y=20
+		width=70
+		height=20
+	}
+	display[1] {
+		xrm1el="3 element detector"
+		name="3element.adl"
+		args="P=xrm1:med:"
+	}
+	display[3] {
+		xrm1el="summed spectrum (mca0)"
+		name="mca_small.adl"
+		args="P=xrm1:med:,M=mca0"
+	}
+	display[4] {
+		xrm1el="sum control"
+		name="mcaSum3.adl"
+		args="P=xrm1:med:"
+	}
+	display[5] {
+		xrm1el="HV power supply"
+		name="xxIcbHVPS.adl"
+		args="P=xrm1:med:,HVPS=hvps1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-multiMCA"
+}
+"related display" {
+	object {
+		x=210
+		y=40
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="SIS38XX"
+		name="SIS38XX.adl"
+		args="P=xrm1:3820:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Struck"
+}
+"related display" {
+	object {
+		x=210
+		y=120
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="IpUnidig I/O"
+		name="IpUnidig_top.adl"
+		args="P=xrm1:,R=Unidig1"
+	}
+	display[1] {
+		xrm1el=" Acromag 8 in"
+		name="Acromag_8in.adl"
+		args="P=xrm1:,A=1,CH0=0,CH1=1,CH2=2,CH3=3,CH4=4,CH5=5,CH6=6,CH7=7"
+	}
+	display[2] {
+		xrm1el=" Acromag 8 out"
+		name="Acromag_8out.adl"
+		args="P=xrm1:,A=1,CH0=0,CH1=1,CH2=2,CH3=3,CH4=4,CH5=5,CH6=6,CH7=7"
+	}
+	display[3] {
+		xrm1el=" Acromag 16 out"
+		name="Acromag_16out.adl"
+		args="P=xrm1:,A=1"
+	}
+	display[4] {
+		xrm1el=" Acromag 16 in"
+		name="Acromag_16in.adl"
+		args="P=xrm1:,A=1"
+	}
+	clr=0
+	bclr=63
+	xrm1el="-Digital"
+}
+"related display" {
+	object {
+		x=280
+		y=100
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Quad Electrometer Ch.1"
+		name="quadEM.adl"
+		args="P=xrm1:,EM=EM1"
+	}
+	display[1] {
+		xrm1el="Quad Electrometer Ch.2"
+		name="quadEM.adl"
+		args="P=xrm1:,EM=EM2"
+	}
+	display[2] {
+		xrm1el="Quad Electrometer Ch.3"
+		name="quadEM.adl"
+		args="P=xrm1:,EM=EM3"
+	}
+	display[3] {
+		xrm1el="Quad Electrometer Ch.4"
+		name="quadEM.adl"
+		args="P=xrm1:,EM=EM4"
+	}
+	display[5] {
+		xrm1el="Quad Electrometer MCAs"
+		name="quadEM_med.adl"
+		args="P=xrm1:quadEM:, P_FFT=xrm1:quadEM_FFT:"
+	}
+	display[6] {
+		xrm1el="Vertical feedback"
+		name="pid_control.adl"
+		args="P=xrm1:, PID=quadEMVertical,TITLE=Vertical_Feedback"
+	}
+	display[7] {
+		xrm1el="Horizontal feedback"
+		name="pid_control.adl"
+		args="P=xrm1:, PID=quadEMHorizontal,TITLE=Horizontal_Feedback"
+	}
+	clr=0
+	bclr=63
+	xrm1el="-quadEM"
+}
+"related display" {
+	object {
+		x=280
+		y=120
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="asyn record serial1"
+		name="asynOctet.adl"
+		args="P=xrm1:,R=asyn_1"
+	}
+	display[1] {
+		xrm1el="asyn record serial2"
+		name="asynOctet.adl"
+		args="P=xrm1:,R=asyn_2"
+	}
+	display[2] {
+		xrm1el="asyn record serial3"
+		name="asynOctet.adl"
+		args="P=xrm1:,R=asyn_3"
+	}
+	display[3] {
+		xrm1el="asyn record serial4"
+		name="asynOctet.adl"
+		args="P=xrm1:,R=asyn_4"
+	}
+	display[4] {
+		xrm1el="asyn record serial5"
+		name="asynOctet.adl"
+		args="P=xrm1:,R=asyn_5"
+	}
+	display[5] {
+		xrm1el="asyn record serial6"
+		name="asynOctet.adl"
+		args="P=xrm1:,R=asyn_6"
+	}
+	display[6] {
+		xrm1el="asyn record serial7"
+		name="asynOctet.adl"
+		args="P=xrm1:,R=asyn_7"
+	}
+	display[7] {
+		xrm1el="asyn record serial8"
+		name="asynOctet.adl"
+		args="P=xrm1:,R=asyn_8"
+	}
+	display[8] {
+		xrm1el="asyn record serialBiSS"
+		name="asynOctet.adl"
+		args="P=xrm1:,R=BiSS"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-serial"
+}
+"related display" {
+	object {
+		x=210
+		y=140
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="caputRecorder"
+		name="caputRecorder.adl"
+		args="P=xrm1:,L=xrm1:"
+	}
+	display[1] {
+		xrm1el="caputRecorderA"
+		name="caputRecorder.adl"
+		args="P=xrm1A:,L=xrm1:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-caputRec"
+}
+"related display" {
+	object {
+		x=0
+		y=120
+		width=70
+		height=20
+	}
+	display[1] {
+		xrm1el="CoarseFine"
+		name="CoarseFineMotor.adl"
+		args="P=xrm1:cf1:,M=MOT,PM=xrm1:,CM=m1,FM=m2"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-CF"
+}
+"related display" {
+	object {
+		x=70
+		y=140
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="XIA shutter 1"
+		name="XIA_shutter.adl"
+		args="P=xrm1:,S=shutter1"
+	}
+	display[1] {
+		xrm1el="XIA shutter 2"
+		name="XIA_shutterTry.adl"
+		args="P=xrm1:,S=shutter2"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-XIA shutter"
+}
+"related display" {
+	object {
+		x=0
+		y=140
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Io"
+		name="Io.adl"
+		args="P=xrm1:Io:,S=xrm1:scaler1,MONO=xrm1:BraggEAO"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Io"
+}
+"related display" {
+	object {
+		x=70
+		y=20
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Slit 1 (H)"
+		name="2slit.adl"
+		args="P=xrm1:,SLIT=Slit1H,mXp=m5,mXn=m6"
+	}
+	display[1] {
+		xrm1el="Slit 1 (V)"
+		name="2slit.adl"
+		args="P=xrm1:,SLIT=Slit1V,mXp=m3,mXn=m4"
+	}
+	display[2] {
+		xrm1el="Slit 1 Graphic"
+		name="4slitGraphic.adl"
+		args="P=xrm1:,SLIT=Slit_1,H=Slit1H,mXp=m3,mXn=m4,V=Slit1V,mYp=m5,mYn=m6"
+	}
+	display[3] {
+		xrm1el="Slit Motors"
+		name="motor4x.adl"
+		args="P=xrm1:,M1=m3,M2=m4,M3=m5,M4=m6"
+	}
+	display[4] {
+		xrm1el="Slit 2 (H) (soft)"
+		name="2slit_soft.adl"
+		args="P=xrm1:,SLIT=Slit2H,mXp=m15,mXn=m16"
+	}
+	display[5] {
+		xrm1el="Slit 2 (V) (soft)"
+		name="2slit_soft.adl"
+		args="P=xrm1:,SLIT=Slit2V,mXp=m13,mXn=m14"
+	}
+	display[6] {
+		xrm1el="Slit 2 Graphic (soft)"
+		name="4slitGraphic_soft.adl"
+		args="P=xrm1:,SLIT=Slit_2,H=Slit2H,mXp=m15,mXn=m16,V=Slit2V,mYp=m13,mYn=m14"
+	}
+	display[7] {
+		xrm1el="XIA slit 1 (H)"
+		name="xia_slit.adl"
+		args="P=xrm1:,HSC=hsc1:"
+	}
+	display[8] {
+		xrm1el="XIA slit 1 (V)"
+		name="xia_slit.adl"
+		args="P=xrm1:,HSC=hsc2:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Slits"
+}
+"related display" {
+	object {
+		x=280
+		y=80
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Love controllers"
+		name="LoveList4.adl"
+		args="P=xrm1:,Q1=Love1,Q2=Love2,Q3=Love3,Q4=Love4"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Love"
+}
+"related display" {
+	object {
+		x=140
+		y=140
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="ramp/tweak rt1"
+		name="ramp_tweak.adl"
+		args="P=xrm1:,Q=rt1"
+	}
+	display[1] {
+		xrm1el="ramp/tweak rt2"
+		name="ramp_tweak.adl"
+		args="P=xrm1:,Q=rt2"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-ramp_tweak"
+}
+"related display" {
+	object {
+		x=70
+		y=120
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="SRS 570 Current Preamplifier #A1"
+		name="SR570_tiny.adl"
+		args="P=xrm1:,A=A1"
+	}
+	display[1] {
+		xrm1el="SRS 570 Current Preamplifier #A2"
+		name="SR570_tiny.adl"
+		args="P=xrm1:,A=A2"
+	}
+	display[2] {
+		xrm1el="SRS 570 Current Preamplifier #A3"
+		name="SR570_tiny.adl"
+		args="P=xrm1:,A=A3"
+	}
+	display[3] {
+		xrm1el="SRS 570 Current Preamplifier #A4"
+		name="SR570_tiny.adl"
+		args="P=xrm1:,A=A4"
+	}
+	display[4] {
+		xrm1el="SRS 570 Current Preamplifier #A5"
+		name="SR570_tiny.adl"
+		args="P=xrm1:,A=A5"
+	}
+	display[5] {
+		xrm1el="Femto Current Preamplifier"
+		name="femto.adl"
+		args="P=xrm1:,H=fem01:,F=seq01:,AC=xrm1:Unidig1Bo9"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Preamps"
+}
+"related display" {
+	object {
+		x=210
+		y=80
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="LakeShore Temp. Controller"
+		name="LakeShore.adl"
+		args="P=xrm1:,Q=TC1"
+	}
+	display[1] {
+		xrm1el="Keithley DMM (thermistors)"
+		name="KeithleyDMM.adl"
+		args="P=xrm1:"
+	}
+	display[2] {
+		xrm1el="Eurotherm"
+		name="Eurotherm.adl"
+		args="P=xrm1:"
+	}
+	display[3] {
+		xrm1el="Eurotherm 2k"
+		name="Eurotherm2k.adl"
+		args="P=xrm1:,TC=1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-TempCtrl"
+}
+"related display" {
+	object {
+		x=350
+		y=20
+		width=70
+		height=20
+	}
+	display[1] {
+		xrm1el="ml_monoGraphic"
+		name="ml_monoGraphic.adl"
+		args="P=xrm1:,mY1=m1,mZ1=m2,mY2=m9,mZ2=m8,mT1=m7,mT2=m10,mB=m11"
+	}
+	display[2] {
+		xrm1el="ml_monoSeq (tiny)"
+		name="ml_monoSeqCtl_tiny.adl"
+		args="P=xrm1:"
+	}
+	display[3] {
+		xrm1el="ml_monoSeq"
+		name="ml_monoSeqCtl.adl"
+		args="P=xrm1:"
+	}
+	display[4] {
+		xrm1el="ml_monoSeq (All)"
+		name="ml_monoSeqCtl_All.adl"
+		args="P=xrm1:"
+	}
+	display[5] {
+		xrm1el="Energy-scan parameters"
+		name="scanParms.adl"
+		args="P=xrm1:,Q=ml_monoE,PV=ml_monoE"
+	}
+	display[6] {
+		xrm1el="Theta-scan parameters"
+		name="scanParms.adl"
+		args="P=xrm1:,Q=ml_monoTheta,PV=ml_monoTheta"
+	}
+	display[7] {
+		xrm1el="Wavelength-scan parameters"
+		name="scanParms.adl"
+		args="P=xrm1:,Q=ml_monoLambda,PV=ml_monoLambda"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-ML Mono"
+}
+"related display" {
+	object {
+		x=350
+		y=0
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="softGlueMenu"
+		name="softGlueMenu.adl"
+		args="P=xrm1:,H=softGlue:"
+	}
+	display[1] {
+		xrm1el="softGlue2 Menu"
+		name="softGlueMenu.adl"
+		args="P=xrm1:,H=softGlue2:"
+	}
+	display[3] {
+		xrm1el="shift 1"
+		name="softGlue_Shift32_bare.adl"
+		args="P=xrm1:,H=softGlue:,N=1"
+	}
+	display[4] {
+		xrm1el="shift 2"
+		name="softGlue_Shift32_bare.adl"
+		args="P=xrm1:,H=softGlue:,N=2"
+	}
+	display[5] {
+		xrm1el="SoftGlue Circuits"
+		name="configMenu.adl"
+		args="P=xrm1:,CONFIG=SG"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-softGlue"
+}
+"related display" {
+	object {
+		x=350
+		y=40
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="funcGen"
+		name="FuncGen.adl"
+		args="P=xrm1:,Q=fgen"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-FuncGen"
+}
+"related display" {
+	object {
+		x=70
+		y=80
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="ADC 1"
+		name="Ip330Scan.adl"
+		args="P=xrm1:,R=IP330_"
+	}
+	display[1] {
+		xrm1el="ADC 1 sweep"
+		name="mca_small.adl"
+		args="P=xrm1:,M=mip330_1"
+	}
+	display[2] {
+		xrm1el="ADC 2 sweep"
+		name="mca_small.adl"
+		args="P=xrm1:,M=mip330_2"
+	}
+	display[3] {
+		xrm1el="ADC 3 sweep"
+		name="mca_small.adl"
+		args="P=xrm1:,M=mip330_3"
+	}
+	display[4] {
+		xrm1el="ADC 4 sweep"
+		name="mca_small.adl"
+		args="P=xrm1:,M=mip330_4"
+	}
+	display[5] {
+		xrm1el="Slow feedback"
+		name="pid_control.adl"
+		args="P=xrm1:,PID=pid_slow,TITLE=Slow_Feedback"
+	}
+	display[6] {
+		xrm1el="Fast feedback"
+		name="pid_control.adl"
+		args="P=xrm1:,PID=ip330PIDFast,TITLE=Fast_Feedback"
+	}
+	display[7] {
+		xrm1el="Async Slow feedback"
+		name="async_pid_control.adl"
+		args="P=xrm1:,PID=async_pid_slow,TITLE=Slow_Feedback"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-ADC"
+}
+"related display" {
+	object {
+		x=280
+		y=140
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="standard trajectoryScan"
+		name="trajectoryScan.adl"
+		args="P=xrm1:,R=traj1:,TITLE=traj1,M1=m1,M2=m2,M3=m3,M4=m4,M5=m5,M6=m6,M7=m7,M8=m8"
+	}
+	display[1] {
+		xrm1el="trajectoryScan1"
+		name="MAX_trajectoryScan.adl"
+		args="P=xrm1:,R=traj1:,TITLE=traj1,M1=m1,M2=m2,M3=m3,M4=m4,M5=m5,M6=m6,M7=m7,M8=m8"
+	}
+	display[2] {
+		xrm1el="trajectoryScan2"
+		name="MAX_trajectoryScan.adl"
+		args="P=xrm1:,R=traj2:,TITLE=traj2,M1=m9,M2=m10,M3=m11,M4=m12,M5=m13,M6=m14,M7=m15,M8=m16"
+	}
+	display[3] {
+		xrm1el="trajectoryScan1 (2 mot)"
+		name="MAX_trajectoryScan2.adl"
+		args="P=xrm1:,R=traj1:,TITLE=traj1,M1=m1,M2=m2,M3=m3,M4=m4,M5=m5,M6=m6,M7=m7,M8=m8"
+	}
+	display[5] {
+		xrm1el="MM4000 XPS trajectory"
+		name="trajectoryScan.adl"
+		args="P=xrm1:,R=traj1:,TITLE=traj1,M1=m1,M2=m2,M3=m3,M4=m4,M5=m5,M6=m6,M7=m7,M8=m8"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-trajectory"
+}
+"related display" {
+	object {
+		x=350
+		y=140
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Simulator #1 General"
+		name="ADBase.adl"
+		args="P=xrm1:, R=SIM1:cam1:"
+	}
+	display[1] {
+		xrm1el="Simulator #1 Specific"
+		name="simDetector.adl"
+		args="P=xrm1:, R=SIM1:cam1:"
+	}
+	display[2] {
+		xrm1el="Simulator #2 General"
+		name="ADBase.adl"
+		args="P=xrm1:, R=SIM1:cam2:"
+	}
+	display[3] {
+		xrm1el="Simulator #2 Specific"
+		name="simDetector.adl"
+		args="P=xrm1:, R=SIM1:cam2:"
+	}
+	display[4] {
+		xrm1el="AD Top (prebuilts)"
+		name="ADTop.adl"
+		args=""
+	}
+	clr=0
+	bclr=63
+	xrm1el="-AD simDet"
+}
+"related display" {
+	object {
+		x=0
+		y=160
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="count down timer"
+		name="countDownTimer.adl"
+		args="P=xrm1:,N=1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-countDown"
+}
+"related display" {
+	object {
+		x=70
+		y=160
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="alarm clock"
+		name="alarmClock.adl"
+		args="P=xrm1:,A=1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-alarmClock"
+}
+"related display" {
+	object {
+		x=140
+		y=160
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="timer"
+		name="timer.adl"
+		args="P=xrm1:,N=1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-timer"
+}
+"related display" {
+	object {
+		x=280
+		y=160
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="CR74x"
+		name="CR74x.adl"
+		args="P=xrm1:,Q=test:"
+	}
+	display[1] {
+		xrm1el="fieldVector"
+		name="fieldVector.adl"
+		args="P=4idc2:,Q=8p:"
+	}
+	display[2] {
+		xrm1el="selector"
+		name="selector.adl"
+		args="P=xrm1:,R=obj"
+	}
+	display[3] {
+		xrm1el="beamEnergy"
+		name="beamEnergy.adl"
+		args="P=xrm1:"
+	}
+	display[4] {
+		xrm1el="SlewScan"
+		name="slew.adl"
+		args="P=xrm1:,M=m2,MCS=3820:"
+	}
+	display[5] {
+		xrm1el="tomography fly"
+		name="tomoFly.adl"
+		args="P=xrm1:,Q=tomoFly:"
+	}
+	display[6] {
+		xrm1el="hexFly"
+		name="hexFly.adl"
+		args="P=xrm1:,Q=hexFly:"
+	}
+	display[7] {
+		xrm1el="rock"
+		name="rock.adl"
+		args="P=xrm1:,Q=rock:"
+	}
+	display[8] {
+		xrm1el="Ensemble PSO Fly"
+		name="EnsemblePSOFly.adl"
+		args="P=xrm1:,Q=PSOFly:"
+	}
+	display[9] {
+		xrm1el="encoder Fly"
+		name="encoderFly.adl"
+		args="P=xrm1:,Q=eFly:"
+	}
+	display[10] {
+		xrm1el="encoderInterlaceFly"
+		name="encoderInterlaceFly.adl"
+		args="P=xrm1:,Q=iFly:,FLY=xrm1:eFly:"
+	}
+	display[11] {
+		xrm1el="multExposePosFilt"
+		name="multExposePosFilt.adl"
+		args="P=xrm1:,Q=mxpf:"
+	}
+	display[12] {
+		xrm1el="multExposePos"
+		name="multExposePos.adl"
+		args="P=xrm1:,Q=mxp:"
+	}
+	display[13] {
+		xrm1el="Security Control"
+		name="Security_Control.adl"
+		args="P=xrm1:"
+	}
+	display[14] {
+		xrm1el="waveformTypes menu"
+		name="configMenu.adl"
+		args="P=xrm1:,CONFIG=waveformTypes"
+	}
+	display[15] {
+		xrm1el="recordPV"
+		name="recordPV.adl"
+		args="P=xrm1:,Q=recPV:,R=PV1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-test"
+}
+"related display" {
+	object {
+		x=350
+		y=160
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="MLLH"
+		name="MLLH.adl"
+		args="P=xrm1:,Q=MLLH:"
+	}
+	display[1] {
+		xrm1el="MLLH hard motors"
+		name="motor3x.adl"
+		args="P=xrm1:,M1=m2,M2=m1,M3=m3"
+	}
+	display[2] {
+		xrm1el="MLLV"
+		name="MLLV.adl"
+		args="P=xrm1:,Q=MLLV:"
+	}
+	display[3] {
+		xrm1el="MLLV hard motors"
+		name="motor5x.adl"
+		args="P=xrm1:,M1=m4,M2=m5,M3=m6,M4=m7,M5=m8"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-MLL"
+}
+"related display" {
+	object {
+		x=140
+		y=20
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="user calcs 1-10"
+		name="userCalcs10.adl"
+		args="P=xrm1:"
+	}
+	display[1] {
+		xrm1el="user stringCalcs 1-10"
+		name="userStringCalcs10.adl"
+		args="P=xrm1:"
+	}
+	display[2] {
+		xrm1el="user transforms 1-10"
+		name="userTransforms10.adl"
+		args="P=xrm1:"
+	}
+	display[3] {
+		xrm1el="user string seqs 1-10"
+		name="userStringSeqs10.adl"
+		args="P=xrm1:"
+	}
+	display[4] {
+		xrm1el="user arrayCalcs 1-10"
+		name="userArrayCalcs10.adl"
+		args="P=xrm1:"
+	}
+	display[5] {
+		xrm1el="user average 1-10"
+		name="userAve10.adl"
+		args="P=xrm1:"
+	}
+	display[6] {
+		xrm1el="user calcOuts 1-10"
+		name="userCalcOuts10.adl"
+		args="P=xrm1:"
+	}
+	display[7] {
+		xrm1el="user stringCalcs 11-20"
+		name="userStringCalcs10more.adl"
+		args="P=xrm1:,N1=11,N2=12,N3=13,N4=14,N5=15,N6=16,N7=17,N8=18,N9=19,N10=20"
+	}
+	display[8] {
+		xrm1el="user transforms 11-20"
+		name="userTransforms10more.adl"
+		args="P=xrm1:,N1=11,N2=12,N3=13,N4=14,N5=15,N6=16,N7=17,N8=18,N9=19,N10=20"
+	}
+	display[9] {
+		xrm1el="user string seqs 11-20"
+		name="userStringSeqs10more.adl"
+		args="P=xrm1:,N1=11,N2=12,N3=13,N4=14,N5=15,N6=16,N7=17,N8=18,N9=19,N10=20"
+	}
+	display[10] {
+		xrm1el="user arrayCalcs 11-20"
+		name="userArrayCalcs10more.adl"
+		args="P=xrm1:,N1=11,N2=12,N3=13,N4=14,N5=15,N6=16,N7=17,N8=18,N9=19,N10=20"
+	}
+	display[11] {
+		xrm1el="user average 11-20"
+		name="userAve10more.adl"
+		args="P=xrm1:,N1=11,N2=12,N3=13,N4=14,N5=15,N6=16,N7=17,N8=18,N9=19,N10=20"
+	}
+	display[12] {
+		xrm1el="user calcOuts 11-20"
+		name="userCalcOuts10more.adl"
+		args="P=xrm1:,N1=11,N2=12,N3=13,N4=14,N5=15,N6=16,N7=17,N8=18,N9=19,N10=20"
+	}
+	display[13] {
+		xrm1el="user calcs 11-20"
+		name="userCalcs10more.adl"
+		args="P=xrm1:,N1=11,N2=12,N3=13,N4=14,N5=15,N6=16,N7=17,N8=18,N9=19,N10=20"
+	}
+	display[14] {
+		xrm1el="busyRecord"
+		name="xxBusyRecord.adl"
+		args="P=xrm1:,R=mybusy"
+	}
+	display[15] {
+		xrm1el="global enable"
+		name="userCalcsGlobalEnable.adl"
+		args="P=xrm1:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-userCalc"
+}
+"related display" {
+	object {
+		x=350
+		y=60
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="Agilent 33220A"
+		name="Agilent_33220A_test1.adl"
+		args="P=xrm1:,S=1"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-AgilentWG"
+}
+"related display" {
+	object {
+		x=0
+		y=180
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="encoderFly"
+		name="encoderFly.adl"
+		args="P=xrm1:,Q=eFly:"
+	}
+	display[1] {
+		xrm1el="encoderInterlaceFly"
+		name="encoderInterlaceFly.adl"
+		args="P=xrm1:,Q=iFly:,FLY=xrm1:eFly:"
+	}
+	display[2] {
+		xrm1el="encoderTableFly"
+		name="encoderTableFly.adl"
+		args="P=yyy:,Q=tFly:,FLY=xrm1:eFly:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-encoderFly"
+}
+"related display" {
+	object {
+		x=210
+		y=160
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="dlmPlots.adl"
+		name="dlmPlots.adl"
+		args="P=xrm1:,Q=dlm:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-DLM4000"
+}
+"related display" {
+	object {
+		x=70
+		y=180
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="TDS3000 scope"
+		name="tds3000_c.adl"
+		args="scope=xrm1:tds:"
+	}
+	display[1] {
+		xrm1el="asyn record"
+		name="asynRecord.adl"
+		args="P=xrm1:,R=tds:"
+	}
+	display[14] {
+		xrm1el=" "
+	}
+	display[15] {
+		xrm1el=" "
+	}
+	clr=0
+	bclr=17
+	xrm1el="-tds3000"
+}
+"related display" {
+	object {
+		x=140
+		y=180
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="grating"
+		name="grating.adl"
+		args="P=xrm1:,Q=gr:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-grating"
+}
+"related display" {
+	object {
+		x=210
+		y=180
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="encoderFly"
+		name="encoderFly.adl"
+		args="P=xrm1:,Q=eFly:"
+	}
+	display[1] {
+		xrm1el="encoderInterlaceFly"
+		name="encoderInterlaceFly.adl"
+		args="P=xrm1:,Q=iFly:,FLY=xrm1:eFly:"
+	}
+	display[2] {
+		xrm1el="encoderTableFly"
+		name="encoderTableFly.adl"
+		args="P=yyy:,Q=tFly:"
+	}
+	display[3] {
+		xrm1el="interlaceParms"
+		name="interlaceParms.adl"
+		args="P=xrm1:,Q=iParms1:"
+	}
+	display[4] {
+		xrm1el="EnsemblePSOFly"
+		name="EnsemblePSOFly.adl"
+		args="P=xrm1:,Q=PSOFly:"
+	}
+	display[5] {
+		xrm1el="interlaceFly"
+		name="interlaceFly.adl"
+		args="P=xrm1:,Q=iFly:"
+	}
+	display[7] {
+		xrm1el="tablePSOFly"
+		name="tablePSOFly.adl"
+		args="P=yyy:,Q=tFly:"
+	}
+	display[8] {
+		xrm1el="interlaceParms"
+		name="interlaceParms.adl"
+		args="P=xrm1:,Q=iParms2:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-Fly"
+}
+"related display" {
+	object {
+		x=280
+		y=180
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="DG645"
+		name="srsDG645.adl"
+		args="P=xrm1:,R=DG0:"
+	}
+	display[1] {
+		xrm1el="DG535"
+		name="devDG535.adl"
+		args="P=xrm1:,R=DG0:"
+	}
+	display[2] {
+		xrm1el="delaygen.adl"
+		name="delaygen.adl"
+		args="P=xrm1:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-delayGen"
+}
+"related display" {
+	object {
+		x=350
+		y=180
+		width=70
+		height=20
+	}
+	display[0] {
+		xrm1el="calcEnergy"
+		name="calcEnergy.adl"
+		args="P=xrm1:,P_ID=xrm1:,P_MONO=xrm1:,P_SLIT=xrm1:"
+	}
+	clr=0
+	bclr=17
+	xrm1el="-calcEnergy"
+}

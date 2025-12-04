@@ -1,0 +1,91 @@
+services:
+  meer:
+    container_name: meer
+    image: sigray/meer:$TAG
+
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+    
+    # Build arguments
+    build:
+      # Use the meer submodule's Dockerfile because there's only one repo
+      dockerfile: $CIDER_REPO/components/meer/Dockerfile.meer_ioc
+      context: $CIDER_REPO/components/meer/common
+      network: host
+      args:
+        EPICS_CA_SERVER_PORT: $MEER_PORT
+        breakpt: breakup
+        SIGRAY_GID: $SIGRAY_GID
+
+    # Run arguments     
+    privileged: true
+    network_mode: "host"
+    ports:
+      - $MEER_PORT:$MEER_PORT
+      - $MEER_PORT:$MEER_PORT/udp
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    volumes:
+      - /dev:/dev
+      - $IOC_DATA/meer/autosave:/opt/epics/synApps/iocs/meer/iocBoot/iocmeer/autosave
+      - $IOC_DATA/meer/iocInfo:/opt/epics/synApps/iocs/meer/iocBoot/iocmeer/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "screen -dmSL meer -Logfile 'iocInfo/%Y-%m-%d.log' ../../bin/linux-x86_64/meer st.cmd; /bin/bash"
+      ]
+
+  meer-tcp:
+    container_name             : meer-tcp
+    image                      : sigray/meer:$TAG-tcp
+
+    # Allow us to attach and run commands in the container
+    tty                        : true
+    stdin_open                 : true
+    
+    # Build arguments
+    build:
+      # Use the meer submodule's Dockerfile because there's only one repo
+      dockerfile               : $CIDER_REPO/components/meer/Dockerfile.meer-tcp
+      context                  : $CIDER_REPO/components/meer/tcp
+      args:
+        PRD_NAME               : meer-tcp
+        PRD_GROUP              : $PRD_GROUP
+        BITBUCKET_APP_PASSWORD : $BITBUCKET_APP_PASSWORD
+        breakpt: 1
+
+    # Run arguments     
+    privileged: true
+    network_mode: "host"
+    ports:
+      - $MEER_PORT:$MEER_PORT
+      - $MEER_TL_PORT:$MEER_TL_PORT
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config      
+      - $CIDER_REPO/settings/current_machine/environment.config
+    volumes:
+      - /dev:/dev
+      - /data:/data
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - $IOC_DATA/meer/autosave:/opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp/autosave
+      - $IOC_DATA/meer/iocInfo:/opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp/iocInfo
+      # Runtime settings
+      - $CIDER_REPO/components/meer/tcp/conf:/opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp/conf
+      - $CIDER_REPO/components/meer/tcp/st.cmd:/opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp/st.cmd
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV --logfile iocInfo/$(date +%Y-%m-%d).log --allow --name ioc-$PRD_GROUP-meer-tcp --chdir /opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp $MEER_TL_PORT ./st.cmd; /bin/bash"
+      ]
+
+  meer-usb:
+    container_name: meer-usb
+    image: sigray/meer:$TAG-usb
+    extends:
+      service: meer-tcp
+    volumes:
+      - $CIDER_REPO/components/meer/tcp/st.cmd.usb:/opt/epics/synApps/iocs/meer-tcp/iocBoot/ioc-$PRD_GROUP-meer-tcp/st.cmd

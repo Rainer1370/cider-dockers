@@ -1,0 +1,42 @@
+services:
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  sigray-iocs:
+    tty: !reset 'false'
+    stdin_open: !reset 'false'
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-iocs
+
+  labjack:
+    container_name: labjack
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: labjack
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm
+
+  qd:
+    container_name: qd
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: qd
+
+  qd-calibrate:
+    extends:
+      file: ../../../components/qd_calibrate/compose.yml
+      service: qd-calibrate
+
+  xrf1:
+    container_name: xrf1
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: xrf1-attomap-200

@@ -1,0 +1,24 @@
+services:
+  test_env:
+    container_name: test_env
+    image: sigray/test_env
+      # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+    build:
+      context: .
+    environment:
+      TZ: America/Los_Angeles
+      CIDER_REPO: $PWD/..
+    volumes:
+      # Allow us to use docker
+      - /var/run/docker.sock:/var/run/docker.sock
+
+      # Mount cider-dockers no matter where it
+      - $PWD/..:$PWD/..
+
+      # Ignore generated files and folders
+      - $PWD/../test/output
+      - $PWD/../start_scripts
+    working_dir: $PWD/..
+    entrypoint: ["bash", "-c", "./scripts/initialize_system.sh -t; /bin/bash"]

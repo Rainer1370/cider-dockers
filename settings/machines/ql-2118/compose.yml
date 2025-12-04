@@ -1,0 +1,30 @@
+services:
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: sigray-base
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: medm
+
+  qd:
+    container_name: qd
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: qd
+
+  qd-calibrate:
+    container_name: qd_calibrate
+    extends:
+      file: ../../../components/qd_calibrate/compose.yml
+      service: qd-calibrate
+
+  pxm1:
+    container_name: pxm1
+    extends:
+      file: ../../../components/sigray_base/compose.yml
+      service: pxm1

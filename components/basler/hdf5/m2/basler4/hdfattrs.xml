@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<Attributes>
+	
+	<Attribute name="MotorZ_RBV" type="EPICS_PV" source="DMC01:A.RBV" dbrtype="DBR_FLOAT" description="MotorZRBVPos"/>
+	<Attribute name="MotorZ_2_RBV" type="EPICS_PV" source="DMC01:B.RBV" dbrtype="DBR_FLOAT" description="MotorZ2RBVPos"/>
+	<Attribute name="MotorZ_RBVdiff" type="EPICS_PV" source="DMC01:K.RBV" dbrtype="DBR_FLOAT" description="MotorZdiff"/>
+	<Attribute name="MotorZ_DRBV" type="EPICS_PV" source="DMC01:A.DRBV" dbrtype="DBR_FLOAT" description="MotorZDRBVPos"/>
+	<Attribute name="MotorZ_2_DRBV" type="EPICS_PV" source="DMC01:B.DRBV" dbrtype="DBR_FLOAT" description="MotorZ2DRBVPos"/>
+	<Attribute name="MotorZ_DRBVdiff" type="EPICS_PV" source="DMC01:K.DRBV" dbrtype="DBR_FLOAT" description="MotorZdiff"/>
+
+</Attributes>

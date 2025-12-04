@@ -1,0 +1,38 @@
+FROM ubuntu:18.04 AS epics
+
+# Set epics environment variables
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PATH=${PATH}:/opt/epics/base/bin/linux-x86_64:/opt/epics/synApps/support/utils:/opt/epics/extensions/bin/linux-x86_64
+
+# Run some updates and install dependencies
+RUN apt-get update && apt-get install -y \
+cmake \
+git \
+libslf4j-java \
+libxrender-dev \
+libxtst-dev \
+screen \
+tzdata \
+vim \
+wget \
+zip
+
+# Download ImageJ bundled with Java
+WORKDIR /opt
+RUN wget http://wsr.imagej.net/distros/linux/ij153-linux64-java8-2.zip && \
+unzip ij153-linux64-java8-2.zip && \
+# Add EPICS Area Detector
+git clone https://github.com/areaDetector/ADViewers.git && \
+cp -R /opt/ADViewers/ImageJ/EPICS_areaDetector /opt/ImageJ/plugins/ && \
+rm -rf /opt/ImageJ/plugins/EPICS_areaDetector/NetCDF_.jar
+
+# Add HDF5 plugin
+WORKDIR /opt/ImageJ/plugins/
+RUN wget --no-check-certificate https://github.com/paulscherrerinstitute/ch.psi.imagej.hdf5/releases/download/0.13.0/HDF5_Viewer-0.13.0.jar
+
+# Go to ImageJ directory
+WORKDIR /opt/ImageJ
+
+# Install EPICS Area Detector
+COPY Install_AreaDetector.ijm /opt/ImageJ/
+COPY EPICS_AD_Viewer.properties /root

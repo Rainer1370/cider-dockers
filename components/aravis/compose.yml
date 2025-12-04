@@ -1,0 +1,216 @@
+services:
+  aravis-base:
+    container_name: aravis-base
+    image: sigray/aravis:$REMOTE_TAG-base
+
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+
+    # Build arguments
+    build:
+      context: $CIDER_REPO/components/aravis/common
+      dockerfile: $CIDER_REPO/components/aravis/Dockerfile
+      target: aravis-base
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+        SIGRAY_GID: $SIGRAY_GID
+    # Run arguments
+    privileged: true
+    network_mode: host
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    environment:
+      DISPLAY: $DISPLAY
+    volumes:
+      # For USB
+      - /dev:/dev
+
+      # Allow us to view GUI items like arv-viewer
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /root/.Xauthority:/root/.Xauthority:rw
+
+      # Save generated files here
+      - $CIDER_REPO/components/aravis/generated_files:/opt/epics/synApps/support/areaDetector-master/ADGenICam/generated_files
+
+  aravis-base-ubuntu-22:
+    container_name: aravis-base-ubuntu-22
+    image: sigray/aravis:$REMOTE_TAG-base-ubuntu-22
+    extends: aravis-base
+    build:
+      context: $CIDER_REPO/components/aravis/common-ubuntu-22
+      dockerfile: $CIDER_REPO/components/aravis/Dockerfile.ubuntu-22.04
+
+  photonic-old:
+    container_name: photonic-old
+    image: sigray/photonic:$TAG
+    extends: aravis-base
+
+    build:
+      context: $CIDER_REPO/components/photonic/common
+      target: aravis-variation
+      args:
+        EPICS_CA_SERVER_PORT: $PHOTONIC_PORT
+        DETECTOR_NAME: Photonic
+        HDF5_XML_PREFIX: PS_XRM
+    environment:
+      IOC_PREFIX: PHOTONIC1
+      PORT_NAME: PHOTONIC
+      DETECTOR_IP: $PHOTONIC_IP
+    volumes:
+      - /data1:/data1
+      - $IOC_DATA/photonic/autosave:/opt/epics/synApps/support/areaDetector-master/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/autosave
+      - $IOC_DATA/photonic/iocInfo:/opt/epics/synApps/support/areaDetector-master/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD photonic $PHOTONIC_TL_PORT ../../bin/linux-x86_64/ADAravisApp st.cmd; /bin/bash"
+      ]
+    depends_on:
+      - aravis-base
+
+  ximea-old:
+    container_name: ximea-old
+    image: sigray/ximea:$TAG
+    extends: aravis-base
+
+    build:
+      context: $CIDER_REPO/components/aravis/ximea
+      target: aravis-variation
+      args:
+        EPICS_CA_SERVER_PORT: $XIMEA_PORT
+        DETECTOR_NAME: Ximea
+    depends_on:
+      - aravis-base
+
+    environment:
+      IOC_PREFIX: XIMEA1
+      PORT_NAME: XIMEA
+      DETECTOR_IP: Ximea
+    volumes:
+      - /data1:/data1
+      - $IOC_DATA/ximea/autosave:/opt/epics/synApps/support/areaDetector-master/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/autosave
+      - $IOC_DATA/ximea/iocInfo:/opt/epics/synApps/support/areaDetector-master/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD ximea $XIMEA_TL_PORT ../../bin/linux-x86_64/ADAravisApp st.cmd; /bin/bash"
+      ]
+
+  basler-old:
+    container_name: basler-old
+    image: sigray/basler:$TAG
+    extends: aravis-base
+
+    build:
+      context: $CIDER_REPO/components/basler/common
+      target: aravis-variation
+      args:
+        EPICS_CA_SERVER_PORT: $BASLER1_PORT
+        DETECTOR_NAME: Basler
+
+    environment:
+      IOC_PREFIX: BASLER1
+      PORT_NAME: BASLER
+      DETECTOR_IP: $BASLER1_IP
+    volumes:
+      - /data1:/data1
+      - $IOC_DATA/basler/autosave:/opt/epics/synApps/support/areaDetector-master/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/autosave
+      - $IOC_DATA/basler/iocInfo:/opt/epics/synApps/support/areaDetector-master/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD basler $BASLER1_TL_PORT ../../bin/linux-x86_64/ADAravisApp st.cmd; /bin/bash"
+      ]
+    depends_on:
+      - aravis-base
+
+  basler2:
+    container_name: basler2
+    extends: basler-old
+    environment:
+      IOC_PREFIX: BASLER2
+      DETECTOR_IP: $BASLER2_IP
+      EPICS_CA_SERVER_PORT: $BASLER2_PORT
+    volumes:
+      - $IOC_DATA/basler2/autosave:/opt/epics/synApps/support/areaDetector-master/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/autosave
+      - $IOC_DATA/basler2/iocInfo:/opt/epics/synApps/support/areaDetector-master/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD basler2 $BASLER2_TL_PORT ../../bin/linux-x86_64/ADAravisApp st.cmd; /bin/bash"
+      ]
+    depends_on:
+      - aravis-base
+
+  flir-old:
+    container_name: flir-old
+    image: sigray/flir:$TAG
+    extends: aravis-base
+
+    build:
+      context: $CIDER_REPO/components/aravis/flir
+      dockerfile: $CIDER_REPO/components/aravis/Dockerfile
+      target: aravis-variation
+      args:
+        EPICS_CA_SERVER_PORT: $FLIR1_PORT
+        DETECTOR_NAME: Flir
+
+    environment:
+      IOC_PREFIX: FLIR1
+      PORT_NAME: FLIR
+      DETECTOR_IP: $FLIR1_IP
+    volumes:
+      - /data1:/data1
+      - $IOC_DATA/flir/autosave:/opt/epics/synApps/support/areaDetector-master/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/autosave
+      - $IOC_DATA/flir/iocInfo:/opt/epics/synApps/support/areaDetector-master/ADAravis/iocs/aravisIOC/iocBoot/iocAravis/iocInfo
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD flir $FLIR1_TL_PORT ../../bin/linux-x86_64/ADAravisApp st.cmd; /bin/bash"
+      ]
+    depends_on:
+      - aravis-base
+
+  flir-spinnaker:
+    container_name: flir-spinnaker
+    image: sigray/flir:$TAG
+    extends: aravis-base
+
+    build:
+      context: $CIDER_REPO/components/aravis/flir
+      dockerfile: $CIDER_REPO/components/aravis/Dockerfile.ubuntu-22.04
+      target: aravis-variation
+      args:
+        EPICS_CA_SERVER_PORT: $FLIR1_PORT
+        DETECTOR_NAME: Flir
+
+    environment:
+      IOC_PREFIX: FLIR1
+      PORT_NAME: FLIR
+      CAMERA_ID: $FLIR1_SERIAL
+    volumes:
+      - /data1:/data1
+      - $IOC_DATA/flir/autosave:/opt/epics/synApps/support/areaDetector-R3-12-1/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/autosave
+      - $IOC_DATA/flir/iocInfo:/opt/epics/synApps/support/areaDetector-R3-12-1/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/iocInfo
+      # Runtime settings
+      - $CIDER_REPO/components/aravis/flir/st.cmd:/opt/epics/synApps/support/areaDetector-R3-12-1/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/st.cmd
+      - $CIDER_REPO/components/aravis/flir/st.cmd.base:/opt/epics/synApps/support/areaDetector-R3-12-1/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/st.cmd.base
+      - $CIDER_REPO/components/aravis/flir/basler_settings.req:/opt/epics/synApps/support/areaDetector-R3-12-1/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/basler_settings.req
+      - $CIDER_REPO/components/aravis/flir/hdf5:/opt/epics/hdf5
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/flir/auto_settings.req:/opt/epics/synApps/support/areaDetector-R3-12-1/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/auto_settings.req
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/flir/start_iocs.sh:/opt/epics/synApps/support/areaDetector-R3-12-1/ADSpinnaker/iocs/spinnakerIOC/iocBoot/iocSpinnaker/start_iocs.sh
+    command:
+      [
+        "bash",
+        "-c",
+        "./start_iocs.sh; /bin/bash;"
+      ]
+    depends_on:
+      - aravis-base-ubuntu-22

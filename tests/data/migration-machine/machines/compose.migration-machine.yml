@@ -1,0 +1,80 @@
+services:
+  sigray-base:
+    container_name: sigray_base
+    extends:
+      file: ../components/sigray_base/compose.yml
+      service: sigray-base
+
+  medm:
+    container_name: medm
+    extends:
+      file: ../components/sigray_base/compose.yml
+      service: medm
+
+  shadobox:
+    container_name: shadobox
+    extends:
+      file: ../components/sigray_base/compose.yml
+      service: shadobox
+    depends_on:
+      pxm1:
+        condition: service_healthy
+
+  pxm1:
+    container_name: pxm1
+    extends:
+      file: ../components/sigray_base/compose.yml
+      service: pxm1
+
+  meer:
+    container_name: meer
+    extends:
+      file: ../components/meer/compose.yml
+      service: meer-usb
+
+  manta-base:
+    container_name: manta_base
+    extends:
+      file: ../components/manta/compose.yml
+      service: manta-base
+
+  manta:
+    container_name: manta
+    extends:
+      file: ../components/manta/compose.yml
+      service: manta-align
+
+  qd:
+    container_name: qd
+    extends:
+      file: ../components/sigray_base/compose.yml
+      service: qd
+
+  qd-calibrate:
+    container_name: qd_calibrate
+    extends:
+      file: ../components/qd_calibrate/compose.yml
+      service: qd-calibrate
+
+  apx1-base:
+    extends:
+      file: ../components/apx1/compose.yml
+      service: apx1-base
+
+  apx1:
+    container_name: apx1
+    extends:
+      file: ../components/apx1/compose.yml
+      service: apx1-apex-1519
+
+  andor-base:
+    container_name: andor_base
+    extends:
+      file: ../components/andor/compose.yml
+      service: andor-base
+
+  andor:
+    container_name: andor
+    extends:
+      file: ../components/andor/compose.yml
+      service: andor-gen2

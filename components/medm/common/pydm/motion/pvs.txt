@@ -1,0 +1,12 @@
+grep ca:// dmc_motors_home.ui | sort | uniq > dmc_motors_home.pvs
+grep ca:// dmc_io.ui | sort | uniq > dmc_io.pvs
+grep ca:// dmc_tab_settings.ui | sort | uniq > dmc_tab_settings.pvs
+grep ca:// dmc_additional_settings.ui | sort | uniq > dmc_additional_settings.pvs
+grep ca:// dmc_inp-1_8.ui | sort | uniq > dmc_inp-1_8.pvs
+grep ca:// dmc_inp-9_16.ui | sort | uniq > dmc_inp-9_16.pvs
+grep ca:// dmc_out-1_8.ui | sort | uniq > dmc_out-1_8.pvs
+grep ca:// dmc_out-9_16.ui | sort | uniq > dmc_out-9_16.pvs
+grep ca:// dmc_out.ui | sort | uniq > dmc_out.pvs
+grep ca:// dmc_inp.ui | sort | uniq > dmc_inp.pvs
+
+

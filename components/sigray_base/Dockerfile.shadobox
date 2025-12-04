@@ -1,0 +1,52 @@
+ARG SIGRAY_BASE_TAG
+
+FROM sigray/base:$SIGRAY_BASE_TAG
+
+ARG SIGRAY_GID
+RUN addgroup --gid $SIGRAY_GID sigray && \
+    adduser -u $SIGRAY_GID --disabled-password --gecos "" --force-badname --ingroup sigray sigray
+
+ARG EPICS_CA_SERVER_PORT
+EXPOSE $EPICS_CA_SERVER_PORT
+ENV EPICS_CA_SERVER_PORT=$EPICS_CA_SERVER_PORT
+
+# Copy over and install driver
+COPY --chown=sigray:sigray ../DALSA /opt/DALSA
+WORKDIR /opt/DALSA
+RUN TDY_INSTALL_MODE=Silent ./corinstall
+# Compile some useful examples
+ENV GENICAM_ROOT=/opt/genicam_v3_0  
+ENV GENICAM_ROOT_V3_0=/opt/genicam_v3_0  
+ENV GENICAM_CACHE=/var/opt/genicam/xml/cache  
+ENV GENICAM_LOG_CONFIG=/opt/genicam_v3_0/log/config-unix  
+ENV GIGEV_XML_DOWNLOAD=/usr/dalsa/GigeV
+WORKDIR /opt/DALSA/GigeV/examples
+RUN cd dump_features && make && \
+    cd ../gevconsoledemo && make && \
+    cd ../genicam_c_demo && make
+
+# Copy in and compile the IOC
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14
+COPY --from=iocs adteledyne ADTeledyne
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTeledyne
+RUN make clean && make -j
+
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne
+RUN mkdir -p /opt/epics/fly_scan
+
+# Add a generic camera_properties iocsh and generic script for switching to the correct defect files
+COPY --chown=sigray:sigray camera_properties.iocsh .
+
+# Print all PVs
+# TODO: Move this into the IOC
+RUN echo "dbl > all_pvs.txt" >> /opt/epics/synApps/support/areaDetector-R3-14/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne/st.cmd
+
+WORKDIR /opt/epics/synApps/support/areaDetector-R3-14/ADTeledyne/iocs/teledyneIOC/iocBoot/iocTeledyne
+
+# Make sure user sigray can read and write to the IOC
+RUN chown -R sigray:sigray /opt/epics/synApps/support/areaDetector-R3-14/ADTeledyne
+RUN chown -R sigray:sigray /opt/epics/fly_scan
+RUN chmod a+rw /opt/epics
+
+# Log in as sigray
+USER sigray

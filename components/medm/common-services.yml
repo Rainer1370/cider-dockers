@@ -1,0 +1,21 @@
+services:
+  medm-common:
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+    
+    # Run arguments     
+    privileged: true
+    environment:
+      DISPLAY: $DISPLAY
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    network_mode: "host"
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /root/.Xauthority:/root/.Xauthority:rw
+      # Runtime settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/medm/start_medm_screens.sh:/opt/epics/start_medm_screens.sh
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/medm/all_adl:/opt/epics/extra_adl
+    command: ["bash", "-c", "ln -sf /opt/epics/extra_adl/*.adl /opt/epics/all_adl && ./start_medm_screens.sh; /bin/bash"]

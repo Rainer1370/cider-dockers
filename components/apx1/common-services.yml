@@ -1,0 +1,49 @@
+services:
+  apx1-common:
+    # Allow us to attach and run commands in the container
+    tty: true
+    stdin_open: true
+    
+    # Build arguments
+    build:
+      dockerfile: $CIDER_REPO/components/apx1/Dockerfile.apx1_ioc
+      target: apx1-variation
+      context: $CIDER_REPO/components/apx1/common
+      args:
+        REMOTE_TAG: $REMOTE_TAG
+
+    # Run arguments     
+    privileged: true
+    network_mode: "host"
+    ports:
+      - $PXM1_PORT:$PXM1_PORT
+      - $PXM1_PORT:$PXM1_PORT/udp
+      - $MOTION_TL_PORT:$MOTION_TL_PORT
+    env_file:
+      - $CIDER_REPO/settings/base_environment.config
+      - $CIDER_REPO/settings/current_machine/environment.config
+    environment:
+      DEV_NAME: DMC
+    volumes:
+      - /data1:/data1
+      - /dev:/dev
+      - $IOC_DATA/apx1/autosave:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/autosave
+      - $IOC_DATA/apx1/iocInfo:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/iocInfo
+      # Runtime settings
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/apx1/st.cmd:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/st.cmd
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/apx1/post.cfg:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/post.cfg
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/apx1/auto_positions.req:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/auto_positions.req
+      - $CIDER_REPO/settings/machines/$MACHINE_SERIAL/components/apx1/auto_settings.req:/opt/epics/synApps/iocs/apx1/iocBoot/iocapx1/auto_settings.req
+    command:
+      [
+        "bash",
+        "-c",
+        "$PROCSERV_CMD apx1 $MOTION_TL_PORT ../../bin/linux-x86_64/apx1 st.cmd; /bin/bash"
+      ]
+    healthcheck:
+      test: "echo -e '\x1dclose\x0d' | telnet localhost $MOTION_TL_PORT"
+      interval: 5s
+      timeout: 5s
+      retries: 1
+    depends_on:
+      - apx1-base

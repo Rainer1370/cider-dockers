@@ -1,0 +1,37 @@
+<h2>
+	<a href="#mca">MCA</a>
+</h2>
+
+<section class="config">
+	<ol class="steps">
+		<li class="clearfix">
+			<a class="button r" title="Repeat"><label><i class="fa fa-repeat"></i> <input type="checkbox" name="repeat" value="1" /></label></a>
+
+			<a href="#" class="button test"><i class="fa fa-cog"></i></a> 
+			<a href="#" class="button stop"><i class="fa fa-stop"></i></a> 
+			Collect Data 
+			<input type="text" name="cswt" value="1" /> seconds <br />
+		</li>
+		<li>
+			<a href="#" class="button res"><i class="fa fa-cog"></i></a> Measure Resolution <br />
+			&nbsp; Custom Peak: <input type="text" name="peak" /> keV
+		</li>
+		<li>
+			<a href="#" class="button sel"><i class="fa fa-arrows"></i></a> Select Peaks 
+			<a href="#" class="button sca"><i class="fa fa-cog"></i></a> Scale MCA
+		</li>
+		<li>
+			<label><input type="checkbox" name="log" value="1" /> Log Scale</label>
+		</li>
+	</ol>
+	<div class="table res"></div>
+
+	<div>
+		<a href="/api/mca/save" class="button save"><i class="fa fa-save"></i> Save MCA</a>
+		<div class="table saved"></div>
+	</div>
+</section>
+
+<section class="plot">
+	<figure></figure>
+</section>
